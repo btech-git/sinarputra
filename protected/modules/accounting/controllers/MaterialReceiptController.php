@@ -4,28 +4,25 @@ class MaterialReceiptController extends Controller {
 
     public function filters() {
         return array(
-//            'access',
+            'access',
         );
     }
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('materialReceiptCreate')))
-                $this->redirect(array('/site/login'));
-        }
-        if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('materialReceiptEdit'))) {
+            if (!(Yii::app()->user->checkAccess('saleReceiptCreate'))) {
                 $this->redirect(array('/site/login'));
             }
         }
-        if ($filterChain->action->id === 'admin'
-                || $filterChain->action->id === 'ajaxHtmlRemoveDetail' 
-                || $filterChain->action->id === 'ajaxHtmlAddSaleInvoice'
-                || $filterChain->action->id === 'ajaxJsonCustomer'
-                || $filterChain->action->id === 'memo' 
-                || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('materialReceiptCreate') || Yii::app()->user->checkAccess('materialReceiptEdit')))
+        if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
+            if (!(Yii::app()->user->checkAccess('saleReceiptEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
+        }
+        if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
+            if (!(Yii::app()->user->checkAccess('saleReceiptCreate') || Yii::app()->user->checkAccess('saleReceiptEdit') || Yii::app()->user->checkAccess('saleReceiptView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

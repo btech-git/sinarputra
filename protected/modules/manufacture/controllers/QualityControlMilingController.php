@@ -10,18 +10,19 @@ class QualityControlMilingController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('qcMilingCreate')))
+            if (!(Yii::app()->user->checkAccess('qcMilingCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('qcMilingEdit')))
+            if (!(Yii::app()->user->checkAccess('qcMilingEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'view'
-                || $filterChain->action->id === 'memo'
-                || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('qcMilingCreate') || Yii::app()->user->checkAccess('qcMilingEdit')))
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('qcMilingCreate') || Yii::app()->user->checkAccess('qcMilingEdit') || Yii::app()->user->checkAccess('qcCuttingView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -100,8 +101,9 @@ class QualityControlMilingController extends Controller {
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
             $this->loadState($qualityControl);
             
-            if ($qualityControl->save(Yii::app()->db))
+            if ($qualityControl->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $qualityControl->header->id));
+            }
         }
 
         $this->render('create', array(

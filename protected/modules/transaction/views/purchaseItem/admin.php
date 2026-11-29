@@ -1,4 +1,4 @@
-<h1>Kelola Data Pembelian Item</h1>
+<h1>Kelola Data Pembelian Bahan Penunjang</h1>
 <div id="link">
     <?php echo CHtml::link('Create', array('create'), array('target' => '_blank')); ?>
 </div>

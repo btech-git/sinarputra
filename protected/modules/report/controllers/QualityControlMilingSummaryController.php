@@ -10,16 +10,17 @@ class QualityControlMilingSummaryController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('qcMilingReport')))
+            if (!(Yii::app()->user->checkAccess('qualityControlMilingReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
         $qualityControlMiling = Search::bind(new QualityControlMilingHeader('search'), isset($_GET['QualityControlMilingHeader']) ? $_GET['QualityControlMilingHeader'] : array());
 
@@ -55,8 +56,8 @@ class QualityControlMilingSummaryController extends Controller {
     }
 
     protected function saveToExcel($qualityControlMilingSummary, $startDate, $endDate) {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
         $startDate = (empty($startDate)) ? date('Y-m-d') : $startDate;
         $endDate = (empty($endDate)) ? date('Y-m-d') : $endDate;
@@ -146,7 +147,6 @@ class QualityControlMilingSummaryController extends Controller {
                 $worksheet->setCellValue("W{$counter}", CHtml::encode(CHtml::value($header, 'admin.name')));
 
                 $counter ++;
-
             }
         }
 
@@ -168,4 +168,3 @@ class QualityControlMilingSummaryController extends Controller {
         Yii::app()->end();
     }
 }
-

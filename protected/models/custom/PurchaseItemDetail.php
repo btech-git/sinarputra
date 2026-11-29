@@ -35,11 +35,16 @@ class PurchaseItemDetail extends PurchaseItemDetailBase {
     }
 
     public function getReportTaxItem() {
-        return ((int) $this->purchaseItemHeader->is_tax == 1) ? $this->reportTotalAfterDiscountItem * 10 / 100 : 0.00;
+        return ((int) $this->purchaseItemHeader->is_tax == 1) ? $this->reportTotalAfterDiscountItem * $this->purchaseItemHeader->tax_percentage / 100 : 0.00;
+    }
+
+    public function getReportTaxService() {
+        
+        return ((int) $this->purchaseItemHeader->is_tax_income == 1 && $this->is_service_category == 1) ? $this->reportTotalAfterDiscountItem * 2 / 100 : 0.00;
     }
 
     public function getReportTotalAfterTaxItem() {
-        return $this->reportTotalAfterDiscountItem + $this->reportTaxItem - $this->discount_amount;
+        return $this->reportTotalAfterDiscountItem + $this->reportTaxItem - $this->discount_amount - $this->reportTaxService;
     }
 
 }

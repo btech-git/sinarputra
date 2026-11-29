@@ -19,10 +19,8 @@ class PurchaseReceiptController extends Controller {
                 $this->redirect(array('/site/login'));
             }
         }
-        if ($filterChain->action->id === 'admin'
-            || $filterChain->action->id === 'memo'
-            || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('purchaseReceiptCreate') || Yii::app()->user->checkAccess('purchaseReceiptEdit'))) {
+        if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
+            if (!(Yii::app()->user->checkAccess('purchaseReceiptCreate') || Yii::app()->user->checkAccess('purchaseReceiptEdit') || Yii::app()->user->checkAccess('purchaseReceiptView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

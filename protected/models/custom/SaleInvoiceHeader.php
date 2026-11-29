@@ -107,17 +107,15 @@ class SaleInvoiceHeader extends SaleInvoiceHeaderBase {
     }
 
     public function getPayment() {
-        if ($this->salePaymentDetails == null) {
-            return 0.00;
-        } else {
-            $total = 0.00;
+        $total = '0.00';
 
-            foreach ($this->salePaymentDetails as $detail) {
+        foreach ($this->salePaymentDetails as $detail) {
+            if ((int) $detail->is_inactive == 0) {
                 $total += $detail->amount + $detail->additional_payment_1 + $detail->additional_payment_2;
             }
-
-            return $total;
         }
+
+        return $total;
     }
 
     public function getRemaining() {
@@ -141,9 +139,9 @@ class SaleInvoiceHeader extends SaleInvoiceHeaderBase {
 
         $dataProvider->criteria->addCondition("
             t.id NOT IN (
-                SELECT saleReceiptDetail.sale_invoice_header_id
-                FROM " . SaleReceiptDetail::model()->tableName() . " saleReceiptDetail
-                WHERE saleReceiptDetail.is_inactive = 0
+                SELECT sale_invoice_header_id
+                FROM " . SaleReceiptDetail::model()->tableName() . " 
+                WHERE is_inactive = 0 AND sale_invoice_header_id IS NOT NULL
             )
         ");
 

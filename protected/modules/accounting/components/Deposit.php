@@ -17,29 +17,30 @@ class Deposit extends CComponent {
             'order' => 'cn_year DESC, cn_month DESC, cn_ordinal DESC',
         ));
 
-        if ($depositHeader !== null)
+        if ($depositHeader !== null) {
             $this->header->setCodeNumber($depositHeader->cn_ordinal, $depositHeader->cn_month, $depositHeader->cn_year);
+        }
 
         $this->header->setCodeNumberByNext($currentMonth, $currentYear);
     }
 
     public function addDetail($accountId) {
-        $account = Account::model()->findByPk($accountId);
-        if ($account != NULL) {
-            $exist = FALSE;
-            foreach ($this->details as $detail) {
-                if ($detail->account_id === $accountId) {
-                    $exist = TRUE;
-                    break;
-                }
-            }
-
-            if (!$exist) {
+//        $account = Account::model()->findByPk($accountId);
+//        if ($account != NULL) {
+//            $exist = FALSE;
+//            foreach ($this->details as $detail) {
+//                if ($detail->account_id === $accountId) {
+//                    $exist = TRUE;
+//                    break;
+//                }
+//            }
+//
+//            if (!$exist) {
                 $detail = new DepositDetail();
                 $detail->account_id = $accountId;
                 $this->details[] = $detail;
-            }
-        }
+//            }
+//        }
     }
 
     public function removeDetailAt($index) {
@@ -66,23 +67,27 @@ class Deposit extends CComponent {
 
     public function validate() {
         $valid = $this->header->validate();
-        if (!$valid)
+        if (!$valid) {
             $this->header->addError('error', 'Header Error');
+        }
 
         $valid = $valid && $this->validateDetailsCount();
-        if (!$valid)
+        if (!$valid) {
             $this->header->addError('error', 'Details Count Error');
+        }
 
         if (count($this->details) > 0) {
             foreach ($this->details as $detail) {
                 $fields = array('amount', 'memo', 'account_id');
                 $valid = $valid && $detail->validate($fields);
-                if (!$valid)
+                
+                if (!$valid) {
                     $this->header->addError('error', 'Details Error');
-            }
-        }
-        else
+                }
+            } 
+        } else {
             $valid = false;
+        }
 
         return $valid;
     }
@@ -106,8 +111,9 @@ class Deposit extends CComponent {
         $valid = $this->header->save(false);
 
         foreach ($this->details as $detail) {
-            if ($detail->amount <= 0)
-                continue;
+//            if ($detail->amount <= 0) {
+//                continue;
+//            }
 
             if ($detail->isNewRecord) {
                 $detail->deposit_header_id = $this->header->id;
@@ -116,9 +122,9 @@ class Deposit extends CComponent {
                 if ($detail->is_inactive == 1) {
                     $detail->delete();
                     continue;
-                }
-                else
+                } else {
                     $valid = $valid && $detail->save(false);
+                }
             }
             
             if ((int)$detail->is_inactive === 0) {
@@ -154,12 +160,11 @@ class Deposit extends CComponent {
     }
 
     public function getGrandTotal() {
-        $total = 0.00;
-        foreach ($this->details as $detail)
+        $total = '0.00';
+        foreach ($this->details as $detail) {
             $total += $detail->amount;
+        }
 
         return $total;
     }
-
 }
-

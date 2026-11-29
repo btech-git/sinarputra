@@ -35,11 +35,11 @@
         </tr>
         <tr>
             <td>
-                <?php echo CHtml::checkBox("Admin[roles][purchaseHead]", CHtml::resolveValue($model, "roles[purchaseHead]"), array(
+                <?php echo CHtml::checkBox("Admin[roles][transactionHead]", CHtml::resolveValue($model, "roles[transactionHead]"), array(
                     'id' => 'Admin_roles_' . $counter, 
-                    'value' => 'purchaseHead'
+                    'value' => 'transactionHead'
                 )); ?>
-                <?php echo CHtml::label('All Purchasing', 'Admin_roles_' . $counter++, array('style' => 'display: inline')); ?>
+                <?php echo CHtml::label('All Transaction', 'Admin_roles_' . $counter++, array('style' => 'display: inline')); ?>
             </td>
             <td>
                 <?php echo CHtml::checkBox("Admin[roles][accountingHead]", CHtml::resolveValue($model, "roles[accountingHead]"), array(
@@ -101,13 +101,13 @@
             'Report' => array(
                 'content' => $this->renderPartial('_roleReport', array(
                     'model' => $model, 
-                    'counter' => $counter+75,
+                    'counter' => $counter+78,
                 ), true),
             ),
             'Master' => array(
                 'content' => $this->renderPartial('_roleMaster', array(
                     'model' => $model, 
-                    'counter' => $counter+99,
+                    'counter' => $counter+109,
                 ), true),
             ),
         ),

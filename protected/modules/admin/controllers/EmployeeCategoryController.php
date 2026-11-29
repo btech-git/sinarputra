@@ -12,18 +12,19 @@ class EmployeeCategoryController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('hrgaCreateMaster'))
+            if (!Yii::app()->user->checkAccess('masterEmployeeCategoryCreate')) {
                 $this->redirect(array('/site/login'));
+            }
         } 
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('hrgaEditMaster'))
+            if (!Yii::app()->user->checkAccess('masterEmployeeCategoryEdit')) {
                 $this->redirect(array('/site/login'));            
+            }
         } 
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('hrgaCreateMaster') || 
-            Yii::app()->user->checkAccess('hrgaEditMaster') || 
-            Yii::app()->user->checkAccess('hrgaViewMaster')))
-                $this->redirect(array('/site/login'));            
+            if (!(Yii::app()->user->checkAccess('masterEmployeeCategoryCreate') || Yii::app()->user->checkAccess('masterEmployeeCategoryEdit') || Yii::app()->user->checkAccess('masterEmployeeCategoryView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

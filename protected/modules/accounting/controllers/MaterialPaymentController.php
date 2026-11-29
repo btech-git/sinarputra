@@ -4,29 +4,25 @@ class MaterialPaymentController extends Controller {
 
     public function filters() {
         return array(
-//            'access',
+            'access',
         );
     }
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('materialPaymentCreate')))
+            if (!(Yii::app()->user->checkAccess('salePaymentCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('materialPaymentEdit')))
+            if (!(Yii::app()->user->checkAccess('salePaymentEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'admin'
-                || $filterChain->action->id === 'ajaxHtmlResetPayment' 
-                || $filterChain->action->id === 'ajaxHtmlRemovePayment'
-                || $filterChain->action->id === 'ajaxHtmlAddAccount' 
-                || $filterChain->action->id === 'ajaxJsonTotal'
-                || $filterChain->action->id === 'ajaxJsonSaleReceipt' 
-                || $filterChain->action->id === 'memo' 
-                || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('materialPaymentCreate') || Yii::app()->user->checkAccess('materialPaymentEdit')))
+        if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
+            if (!(Yii::app()->user->checkAccess('salePaymentCreate') || Yii::app()->user->checkAccess('salePaymentEdit') || Yii::app()->user->checkAccess('salePaymentView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

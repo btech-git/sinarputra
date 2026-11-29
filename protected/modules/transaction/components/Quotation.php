@@ -19,23 +19,24 @@ class Quotation extends CComponent {
             'order' => 'cn_year DESC, cn_month DESC, cn_ordinal DESC',
         ));
 
-        if ($quotationHeader !== null)
+        if ($quotationHeader !== null) {
             $this->header->setCodeNumber($quotationHeader->cn_ordinal, $quotationHeader->cn_month, $quotationHeader->cn_year);
+        }
 
         $this->header->setCodeNumberByNext($currentMonth, $currentYear);
     }
 
-    public function addQuotationDetailProduct($id) {
-        $productSize = ProductSize::model()->findByPk($id);
-
-        if ($productSize !== null) {
-            $detail = new QuotationDetailProduct();
-            $detail->product_id = $productSize->product_id;
-            $detail->height_quote = $productSize->height;
-            $detail->width_quote = $productSize->width;
-            $this->quotationDetailProducts[] = $detail;
-        }
-    }
+//    public function addQuotationDetailProduct($id) {
+//        $productSize = ProductSize::model()->findByPk($id);
+//
+//        if ($productSize !== null) {
+//            $detail = new QuotationDetailProduct();
+//            $detail->product_id = $productSize->product_id;
+//            $detail->height_quote = $productSize->height;
+//            $detail->width_quote = $productSize->width;
+//            $this->quotationDetailProducts[] = $detail;
+//        }
+//    }
 
     public function removeQuotationDetailProductAt($index) {
         array_splice($this->quotationDetailProducts, $index, 1);

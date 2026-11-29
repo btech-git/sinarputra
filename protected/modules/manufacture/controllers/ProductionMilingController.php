@@ -10,18 +10,19 @@ class ProductionMilingController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('poMilingCreate')))
+            if (!(Yii::app()->user->checkAccess('poMilingCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('poMilingEdit')))
+            if (!(Yii::app()->user->checkAccess('poMilingEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'view'
-                || $filterChain->action->id === 'memo'
-                || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('poMilingCreate') || Yii::app()->user->checkAccess('poMilingEdit')))
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('poMilingCreate') || Yii::app()->user->checkAccess('poMilingEdit') || Yii::app()->user->checkAccess('poMilingView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -29,37 +30,40 @@ class ProductionMilingController extends Controller {
 
     public function loadModel($id) {
         $model = ProductionMilingHeader::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 
     public function loadState($model) {
-        if (isset($_POST['ProductionMilingHeader']))
+        if (isset($_POST['ProductionMilingHeader'])) {
             $model->header->attributes = $_POST['ProductionMilingHeader'];
+        }
 
         if (isset($_POST['ProductionMilingDetail'])) {
             foreach ($_POST['ProductionMilingDetail'] as $i => $item) {
-                if (isset($model->details[$i]))
+                if (isset($model->details[$i])) {
                     $model->details[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new ProductionMilingDetail();
                     $detail->attributes = $item;
                     $model->details[] = $detail;
                 }
             }
-            if (count($_POST['ProductionMilingDetail']) < count($model->details))
+            if (count($_POST['ProductionMilingDetail']) < count($model->details)) {
                 array_splice($model->details, $i + 1);
-        }
-        else
+            }
+        } else {
             $model->details = array();
-
+        }
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $model = new ProductionMiling(new ProductionMilingHeader(), array());
-        else {
+        } else {
             $header = $this->loadModel($id);
             $model = new ProductionMiling($header, $header->productionMilingDetails);
         }
@@ -108,8 +112,8 @@ class ProductionMilingController extends Controller {
             $productionPlanningMilingHeaderDataProvider->criteria->params[':cn_year'] = $workOrderYear;
         }
 
-		$productionPlanningMilingHeaderDataProvider->criteria->addCondition("saleHeader.customer_order_number LIKE :customer_order_number");
-		$productionPlanningMilingHeaderDataProvider->criteria->params[':customer_order_number'] = "%{$customerPurchaseNumber}%";
+        $productionPlanningMilingHeaderDataProvider->criteria->addCondition("saleHeader.customer_order_number LIKE :customer_order_number");
+        $productionPlanningMilingHeaderDataProvider->criteria->params[':customer_order_number'] = "%{$customerPurchaseNumber}%";
 
         $this->render('productionPlanningList', array(
             'productionPlanningMilingHeader' => $productionPlanningMilingHeader,

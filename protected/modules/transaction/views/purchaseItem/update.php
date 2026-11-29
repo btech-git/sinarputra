@@ -5,14 +5,12 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<h1>Pembelian Item</h1>
+<h1>Update Pembelian Bahan Penunjang</h1>
 
-<?php
-echo $this->renderPartial('_form', array(
+<?php echo $this->renderPartial('_form', array(
     'purchaseItem' => $purchaseItem,
     'supplier' => $supplier,
     'supplierDataProvider' => $supplierDataProvider,
-    'item' => $item,
-    'itemDataProvider' => $itemDataProvider,
-));
-?>
+    'requestItemDetail' => $requestItemDetail,
+    'requestItemDataProvider' => $requestItemDataProvider,
+)); ?>

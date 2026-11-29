@@ -90,7 +90,7 @@
         <tr style="background-color: aquamarine">
             <td style="text-align: right; font-weight: bold" colspan="8">PPh 2%</td>
             <td style="text-align: right; font-weight: bold">
-                <span id="tax_income">
+                <span id="tax_income"></span>
                 <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->calculatedTaxIncome)); ?>
             </td>
         </tr>

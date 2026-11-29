@@ -28,7 +28,7 @@ Yii::app()->clientScript->registerCss('memo', '
     .memo-title
     {
         margin-left:15%;
-        font-size:12px;
+        font-size:11px;
     }
     
     table.memo
@@ -47,7 +47,7 @@ Yii::app()->clientScript->registerCss('memo', '
 
 <?php $count = count($materialInvoice->materialInvoiceDetails); ?>
 
-<?php $pageSize = 13; ?>
+<?php $pageSize = 15; ?>
 <?php $pageNumber = intval($count / $pageSize) + intval($count % $pageSize > 0); ?>
 <?php $pageNumber = ($pageNumber > 0) ? $pageNumber : 1; ?>
 
@@ -81,20 +81,20 @@ Yii::app()->clientScript->registerCss('memo', '
         <div class="clear"></div>
     </div>
 
-    <div id="memoheader" style="width: 80%; padding-left: 50px">
-        <h3>INVOICE NO: <?php echo $materialInvoice->getCodeNumber(MaterialInvoiceHeader::CN_CONSTANT); ?></h3>
+    <div id="memoheader" style="width: 95%;">
+        <h5>INVOICE NO: <?php echo $materialInvoice->getCodeNumber(MaterialInvoiceHeader::CN_CONSTANT); ?></h5>
     </div>
 
     <table style="width:97%; padding-left: 20px">
         <tr>
             <td style="border-left: 2px solid;border-top: 2px solid;width:13%;">Kepada Yth</td>
             <td style="border-top: 2px solid;width:2%;">:</td>
-            <td style="border-top: 2px solid;">
+            <td style="border-top: 2px solid; width: 43%;">
                 <?php echo CHtml::encode(CHtml::value($materialInvoice, 'customer.company')); ?>
             </td>
             <td style="border-left: 2px solid;border-top: 2px solid; width:15%">Tanggal</td>
             <td style="border-top: 2px solid;width:2%">:</td>
-            <td style="border-right: 2px solid;border-top: 2px solid; width:15%;">
+            <td style="border-right: 2px solid;border-top: 2px solid; width:25%;">
                 <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($materialInvoice, 'date')))); ?>
             </td>
         </tr>
@@ -129,11 +129,9 @@ Yii::app()->clientScript->registerCss('memo', '
             </td>
         </tr>
         <tr>
-            <td style="border-left: 2px solid;border-bottom: 2px solid;">
-                Catatan
+            <td style="border-left: 2px solid;border-bottom: 2px solid;" colspan="3">
+                Catatan: <?php echo nl2br(CHtml::encode(CHtml::value($materialInvoice, 'note'))); ?>
             </td>
-            <td style="border-bottom: 2px solid;">:</td>
-            <td style="border-bottom: 2px solid;"><?php echo nl2br(CHtml::encode(CHtml::value($materialInvoice, 'note'))); ?></td>
             <td style="border-left: 2px solid;border-bottom: 2px solid;">F. Pajak</td>
             <td style="border-bottom: 2px solid;">:</td>
             <td style="border-right: 2px solid;border-bottom: 2px solid;">
@@ -142,23 +140,24 @@ Yii::app()->clientScript->registerCss('memo', '
         </tr>
     </table>
 
-    <table class="memo" style="width:95%;">
+    <table class="memo" style="width:95%; font-size: 11px;">
         <tr id="theader">
             <th style="width: 3%; border-left: 2px solid">No.</th>
             <th>Nama &nbsp;&nbsp; Barang</th>
             <th style="width: 7%">Qty</th>
             <th style="width: 5%">Satuan</th>
             <th style="width: 9%">Berat (Kg)</th>
-            <th style="width: 15%">Harga Satuan (Rp)</th>
-            <th style="width: 15%; border-right: 2px solid;">Jumlah (Rp)</th>
+            <th style="width: 12%">Harga Satuan (Rp)</th>
+            <th style="width: 12%; border-right: 2px solid;">Jumlah (Rp)</th>
         </tr>
         <?php $counter = 0; ?>
+        
         <?php foreach ($materialInvoice->materialInvoiceDetails as $i => $detail): ?>
             <?php if ($detail->is_inactive == 0): ?>
                 <?php if ($i <= $num * $pageSize - 1 && $i >= ($num - 1) * $pageSize): ?>
                     <tr class="titems">
                         <td style="border-left: 2px solid; text-align: center"><?php echo $i + 1; ?></td>
-                        <td style="font-size: 11px">
+                        <td>
                             <?php echo CHtml::encode(CHtml::value($detail, 'material_name')); ?> - 
                             <?php echo CHtml::encode(CHtml::value($detail, 'height')); ?> x
                             <?php echo CHtml::encode(CHtml::value($detail, 'width')); ?> x
@@ -203,51 +202,51 @@ Yii::app()->clientScript->registerCss('memo', '
     <?php endif; ?>
 <?php endforeach; ?>
         
-<table class="memo" style="width:95%">
+<table class="memo" style="width:95%; font-size: 11px">
     <tr class="titems">
-        <td style="font-size: 11px; border-bottom: 1px solid;" rowspan="4">
+        <td style="border-bottom: 1px solid;" colspan="4">
             Keterangan
             <ul>
-                <li style="font-size: 11px">
+                <li>
                     Invoice ini tidak berlaku sebagai tanda pembayaran, Kwitansi akan diserahkan pada saat / setelah pembayaran dilakukan.
                 </li>
-                <li style="font-size: 10px">BCA KCP Ricci A/C 6440-665-665 A/N PT.SINAR PUTRA METALINDO</li>
-                <li style="font-size: 10px">BRI KC Jakarta Pantai Indah Kapuk A/C 0440.01.001445.30.0 A/N PT.SINAR PUTRA METALINDO</li>
-                <li style="font-size: 10px">OCBC NISP 5296 Tangerang - Tangerang City A/C 2968-0001-1565 A/N PT.SINAR PUTRA METALINDO</li>
-                <li style="font-size: 10px">Pembayaran cek/giro harus dicross dan ditujukan atas nama PT SINAR PUTRA METALINDO</li>
-                <li style="font-size: 10px">Pembayaran dengan cek/giro dianggap sah setelah cek/giro tersebut diuangkan atau setelah clearing oleh Bank</li>
-                <li style="font-size: 10px">Bukti Setor / Transfer mohon di email ke: <b>finance@sinarputrametalindo.com</b></li>
+                <li>BCA KCP Ricci A/C 6440-665-665 A/N PT.SINAR PUTRA METALINDO</li>
+                <li>BRI KC Jakarta Pantai Indah Kapuk A/C 0440.01.001445.30.0 A/N PT.SINAR PUTRA METALINDO</li>
+                <li>OCBC NISP 5296 Tangerang - Tangerang City A/C 2968-0001-1565 A/N PT.SINAR PUTRA METALINDO</li>
+                <li>Pembayaran cek/giro harus dicross dan ditujukan atas nama PT SINAR PUTRA METALINDO</li>
+                <li>Pembayaran dengan cek/giro dianggap sah setelah cek/giro tersebut diuangkan atau setelah clearing oleh Bank</li>
+                <li>Bukti Setor / Transfer mohon di email ke: <b>finance@sinarputrametalindo.com</b></li>
             </ul>
         </td>
-        <td style="width: 35%; border-bottom: 1px solid;">
+        <td style="border-bottom: 1px solid; vertical-align: top; padding: 0; width: 25%" colspan="2">
             <table style="width: 100%">
                 <tr>
-                    <td style="border: 0px solid; border-right: 1px solid;">Sub Total</td>
-                    <td style="border: 0px solid; text-align: right">
+                    <td style="border: 0px solid;">Sub Total</td>
+                    <td style="border-right: 0px solid; text-align: right;">
                         <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($materialInvoice, 'subTotal'))); ?>
-                    </td>
+                    </td>                        
                 </tr>
                 <tr>
-                    <td style="border: 0px solid; border-right: 1px solid;">Discount</td>
-                    <td style="border: 0px solid; text-align: right">
+                    <td style="border: 0px solid;">Discount</td>
+                    <td style="border-right: 0px solid; text-align: right;">
                         <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($materialInvoice, 'discount'))); ?>
                     </td>
                 </tr>
                 <tr>
-                    <td style="border: 0px solid; border-right: 1px solid;">PPN</td>
-                    <td style="border: 0px solid; text-align: right">
+                    <td style="border: 0px solid;">PPN</td>
+                    <td style="border-right: 0px solid; text-align: right;">
                         <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', round(CHtml::value($materialInvoice, 'calculatedTax')))); ?>
                     </td>
                 </tr>
                 <tr>
-                    <td style="border: 0px solid; border-right: 1px solid;">PPh 2%</td>
-                    <td style="border: 0px solid; text-align: right">
+                    <td style="border: 0px solid;">PPh 2%</td>
+                    <td style="border-right: 0px solid; text-align: right;">
                         <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($materialInvoice, 'calculatedTaxIncome'))); ?>
                     </td>
                 </tr>
                 <tr>
-                    <td style="border: 0px solid; border-right: 1px solid;">Grand Total</td>
-                    <td style="border: 0px solid; text-align: right">
+                    <td style="border: 0px solid;">Grand Total</td>
+                    <td style="border-right: 0px solid; text-align: right;">
                         <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($materialInvoice, 'grandTotal'))); ?>
                     </td>
                 </tr>

@@ -43,6 +43,7 @@
     <tr>
         <td>Penerimaan Material</td>
         <td style="text-align: center">
+            <?php //echo $counter; ?>
             <?php echo CHtml::checkBox("Admin[roles][receiveMaterialReportView]", CHtml::resolveValue($model, "roles[receiveMaterialReportView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
                 'value' => 'receiveMaterialReportView'
@@ -61,6 +62,36 @@
     </tr>
     
     <tr>
+        <td>Stok Sipot</td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][stockPieceReportView]", CHtml::resolveValue($model, "roles[stockPieceReportView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'stockPieceReportView'
+            )); ?>
+        </td>
+    </tr>
+    
+    <tr>
+        <td>Stok Lembaran</td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][stockMaterialReportView]", CHtml::resolveValue($model, "roles[stockMaterialReportView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'stockMaterialReportView'
+            )); ?>
+        </td>
+    </tr>
+    
+    <tr>
+        <td>Monitoring Stock</td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][monitoringStockReportView]", CHtml::resolveValue($model, "roles[monitoringStockReportView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'monitoringStockReportView'
+            )); ?>
+        </td>
+    </tr>
+    
+    <tr>
         <td colspan="2">&nbsp;</td>
     </tr>
     
@@ -71,6 +102,7 @@
     <tr>
         <td>Production Planning Cutting</td>
         <td style="text-align: center">
+            <?php //echo $counter; ?>
             <?php echo CHtml::checkBox("Admin[roles][productionPlanningCuttingReportView]", CHtml::resolveValue($model, "roles[productionPlanningCuttingReportView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
                 'value' => 'productionPlanningCuttingReportView'
@@ -107,6 +139,7 @@
     <tr>
         <td>Production and Planning Control Miling</td>
         <td style="text-align: center">
+            <?php //echo $counter; ?>
             <?php echo CHtml::checkBox("Admin[roles][productionPlanningMilingReportView]", CHtml::resolveValue($model, "roles[productionPlanningMilingReportView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
                 'value' => 'productionPlanningMilingReportView'
@@ -134,6 +167,7 @@
     <tr>
         <td>Quality Control Cutting</td>
         <td style="text-align: center">
+            <?php //echo $counter; ?>
             <?php echo CHtml::checkBox("Admin[roles][qualityControlCuttingReportView]", CHtml::resolveValue($model, "roles[qualityControlCuttingReportView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
                 'value' => 'qualityControlCuttingReportView'
@@ -161,6 +195,7 @@
     <tr>
         <td>Pengiriman</td>
         <td style="text-align: center">
+            <?php //echo $counter; ?>
             <?php echo CHtml::checkBox("Admin[roles][deliveryReportView]", CHtml::resolveValue($model, "roles[deliveryReportView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
                 'value' => 'deliveryReportView'
@@ -177,6 +212,16 @@
             )); ?>
         </td>
     </tr>
+    <tr>
+        <td>Buku Kas / Bank</td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][saleLedgerReportView]", CHtml::resolveValue($model, "roles[saleLedgerReportView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'saleLedgerReportView'
+            )); ?>
+        </td>
+    </tr>
+    
     
     <tr>
         <td>Tanda Terima Penjualan</td>
@@ -199,6 +244,7 @@
     <tr>
         <td>Pembelian</td>
         <td style="text-align: center">
+            <?php //echo $counter; ?>
             <?php echo CHtml::checkBox("Admin[roles][purchaseReportView]", CHtml::resolveValue($model, "roles[purchaseReportView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
                 'value' => 'purchaseReportView'
@@ -207,11 +253,11 @@
     </tr>
     
     <tr>
-        <td>Penerimaan Material / Item</td>
+        <td>Penerimaan Bahan Penunjang</td>
         <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][receiveReportView]", CHtml::resolveValue($model, "roles[receiveReportView]"), array(
+            <?php echo CHtml::checkBox("Admin[roles][receiveItemReportView]", CHtml::resolveValue($model, "roles[receiveItemReportView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'receiveReportView'
+                'value' => 'receiveItemReportView'
             )); ?>
         </td>
     </tr>
@@ -237,6 +283,7 @@
     <tr>
         <td>Tanda Terima Pembelian</td>
         <td style="text-align: center">
+            <?php //echo $counter; ?>
             <?php echo CHtml::checkBox("Admin[roles][purchaseReceiptReportView]", CHtml::resolveValue($model, "roles[purchaseReceiptReportView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
                 'value' => 'purchaseReceiptReportView'
@@ -295,12 +342,45 @@
     </tr>
     
     <tr>
-        <td>Kas / Bank</td>
+        <td>Buku Besar</td>
         <td style="text-align: center">
             <?php //echo $counter; ?>
-            <?php echo CHtml::checkBox("Admin[roles][accountingReportView]", CHtml::resolveValue($model, "roles[accountingReportView]"), array(
+            <?php echo CHtml::checkBox("Admin[roles][accountingLedgerReportView]", CHtml::resolveValue($model, "roles[accountingLedgerReportView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'accountingReportView'
+                'value' => 'accountingLedgerReportView'
+            )); ?>
+        </td>
+    </tr>
+    
+    <tr>
+        <td>Jurnal Penyesuaian</td>
+        <td style="text-align: center">
+            <?php //echo $counter; ?>
+            <?php echo CHtml::checkBox("Admin[roles][journalVoucherReportView]", CHtml::resolveValue($model, "roles[journalVoucherReportView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'journalVoucherReportView'
+            )); ?>
+        </td>
+    </tr>
+    
+    <tr>
+        <td>Balance Sheet</td>
+        <td style="text-align: center">
+            <?php //echo $counter; ?>
+            <?php echo CHtml::checkBox("Admin[roles][balanceSheetReportView]", CHtml::resolveValue($model, "roles[balanceSheetReportView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'balanceSheetReportView'
+            )); ?>
+        </td>
+    </tr>
+    
+    <tr>
+        <td>Profit / Loss</td>
+        <td style="text-align: center">
+            <?php //echo $counter; ?>
+            <?php echo CHtml::checkBox("Admin[roles][profitLossReportView]", CHtml::resolveValue($model, "roles[profitLossReportView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'profitLossReportView'
             )); ?>
         </td>
     </tr>

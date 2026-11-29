@@ -12,18 +12,19 @@ class PaymentTypeController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('accountingCreateMaster'))
+            if (!Yii::app()->user->checkAccess('masterPaymentTypeCreate')) {
                 $this->redirect(array('/site/login'));
-        } 
+            }
+        }
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('accountingEditMaster'))
-                $this->redirect(array('/site/login'));            
-        } 
+            if (!Yii::app()->user->checkAccess('masterPaymentTypeEdit')) {
+                $this->redirect(array('/site/login'));
+            }
+        }
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('accountingCreateMaster') || 
-            Yii::app()->user->checkAccess('accountingEditMaster') || 
-            Yii::app()->user->checkAccess('accountingViewMaster')))
-                $this->redirect(array('/site/login'));            
+            if (!(Yii::app()->user->checkAccess('masterPaymentTypeCreate') || Yii::app()->user->checkAccess('masterPaymentTypeEdit') || Yii::app()->user->checkAccess('masterPaymentTypeView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -40,8 +41,9 @@ class PaymentTypeController extends CrudController {
 
         if (isset($_POST['PaymentType'])) {
             $model->attributes = $_POST['PaymentType'];
-            if ($model->save())
+            if ($model->save()) {
                 $this->redirect(array('view', 'id' => $model->id));
+            }
         }
 
         $this->render('create', array(

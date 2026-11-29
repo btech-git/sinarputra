@@ -17,29 +17,30 @@ class Expense extends CComponent {
             'order' => 'cn_year DESC, cn_month DESC, cn_ordinal DESC',
         ));
 
-        if ($expenseHeader !== null)
+        if ($expenseHeader !== null) {
             $this->header->setCodeNumber($expenseHeader->cn_ordinal, $expenseHeader->cn_month, $expenseHeader->cn_year);
+        }
 
         $this->header->setCodeNumberByNext($currentMonth, $currentYear);
     }
 
     public function addDetail($accountId) {
-        $account = Account::model()->findByPk($accountId);
-        if ($account != NULL) {
-            $exist = FALSE;
-            foreach ($this->details as $detail) {
-                if ($detail->account_id === $accountId) {
-                    $exist = TRUE;
-                    break;
-                }
-            }
-
-            if (!$exist) {
+//        $account = Account::model()->findByPk($accountId);
+//        if ($account != NULL) {
+//            $exist = FALSE;
+//            foreach ($this->details as $detail) {
+//                if ($detail->account_id === $accountId) {
+//                    $exist = TRUE;
+//                    break;
+//                }
+//            }
+//
+//            if (!$exist) {
                 $detail = new ExpenseDetail();
                 $detail->account_id = $accountId;
                 $this->details[] = $detail;
-            }
-        }
+//            }
+//        }
     }
 
     public function removeDetailAt($index) {
@@ -66,23 +67,26 @@ class Expense extends CComponent {
 
     public function validate() {
         $valid = $this->header->validate();
-        if (!$valid)
+        if (!$valid) {
             $this->header->addError('error', 'Header Error');
+        }
 
         $valid = $valid && $this->validateDetailsCount();
-        if (!$valid)
+        if (!$valid) {
             $this->header->addError('error', 'Details Count Error');
+        }
 
         if (count($this->details) > 0) {
             foreach ($this->details as $detail) {
                 $fields = array('amount', 'memo', 'account_id');
                 $valid = $valid && $detail->validate($fields);
-                if (!$valid)
+                if (!$valid) {
                     $this->header->addError('error', 'Details Error');
+                }
             }
-        }
-        else
+        } else {
             $valid = false;
+        }
 
         return $valid;
     }
@@ -106,8 +110,8 @@ class Expense extends CComponent {
         $valid = $this->header->save(false);
         
         foreach ($this->details as $detail) {
-            if ($detail->amount <= 0)
-                continue;
+//            if ($detail->amount <= 0)
+//                continue;
             
             if ($detail->isNewRecord) {
                 $detail->expense_header_id = $this->header->id;
@@ -116,9 +120,9 @@ class Expense extends CComponent {
                 if ($detail->is_inactive == 1) {
                     $detail->delete();
                     continue;
-                }
-                else
+                } else {
                     $valid = $valid && $detail->save(false);
+                }
             }
             
             if ((int)$detail->is_inactive === 0) {
@@ -150,15 +154,28 @@ class Expense extends CComponent {
         );
         $valid = $accountingJournalCredit->save(false) && $valid;
 
+        $this->header->images = CUploadedFile::getInstances($this->header, 'images');
+        foreach ($this->header->images as $file) {
+            $contentImage = new ExpenseImage();
+            $contentImage->expense_header_id = $this->header->id;
+            $contentImage->is_inactive = 0;
+            $contentImage->extension = $file->extensionName;
+            $contentImage->filename = $file->name;
+            $valid = $contentImage->save(false) && $valid;
+
+            $originalPath = dirname(Yii::app()->request->scriptFile) . '/images/expense/' . $contentImage->fullFilename;
+            $file->saveAs($originalPath);
+        }
+        
         return $valid;
     }
 
     public function getGrandTotal() {
-        $total = 0.00;
-        foreach ($this->details as $detail)
+        $total = '0.00';
+        foreach ($this->details as $detail) {
             $total += $detail->amount;
+        }
 
         return $total;
     }
-
 }

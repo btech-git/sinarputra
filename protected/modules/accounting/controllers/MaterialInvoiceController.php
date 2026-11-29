@@ -19,8 +19,13 @@ class MaterialInvoiceController extends Controller {
                 $this->redirect(array('/site/login'));
             }
         }
-        if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('saleInvoiceCreate') || Yii::app()->user->checkAccess('saleInvoiceEdit'))) {
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'memoDelivery' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('saleInvoiceCreate') || Yii::app()->user->checkAccess('saleInvoiceEdit') || Yii::app()->user->checkAccess('saleInvoiceView'))) {
+                $this->redirect(array('/site/login'));
+            }
+        }
+        if ($filterChain->action->id === 'indexCoretax') {
+            if (!(Yii::app()->user->checkAccess('eFakturView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

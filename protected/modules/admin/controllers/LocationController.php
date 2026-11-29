@@ -12,18 +12,19 @@ class LocationController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('inventoryCreateMaster'))
+            if (!Yii::app()->user->checkAccess('inventoryCreateMaster')) {
                 $this->redirect(array('/site/login'));
+            }
         } 
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('inventoryEditMaster'))
-                $this->redirect(array('/site/login'));            
+            if (!Yii::app()->user->checkAccess('inventoryEditMaster')) {
+                $this->redirect(array('/site/login'));
+            }
         } 
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('inventoryCreateMaster') || 
-            Yii::app()->user->checkAccess('inventoryEditMaster') || 
-            Yii::app()->user->checkAccess('inventoryViewMaster')))
-                $this->redirect(array('/site/login'));            
+            if (!(Yii::app()->user->checkAccess('inventoryCreateMaster') || Yii::app()->user->checkAccess('inventoryEditMaster') || Yii::app()->user->checkAccess('inventoryViewMaster'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

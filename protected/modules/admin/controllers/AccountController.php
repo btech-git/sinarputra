@@ -12,18 +12,19 @@ class AccountController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('accountingCreateMaster'))
+            if (!Yii::app()->user->checkAccess('masterAccountCreate')) {
                 $this->redirect(array('/site/login'));
+            }
         } 
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('accountingEditMaster'))
+            if (!Yii::app()->user->checkAccess('masterAccountEdit')) {
                 $this->redirect(array('/site/login'));            
+            }
         } 
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('accountingCreateMaster') || 
-            Yii::app()->user->checkAccess('accountingEditMaster') || 
-            Yii::app()->user->checkAccess('accountingViewMaster')))
-                $this->redirect(array('/site/login'));            
+            if (!(Yii::app()->user->checkAccess('masterAccountCreate') || Yii::app()->user->checkAccess('masterAccountEdit') || Yii::app()->user->checkAccess('masterAccountView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -40,8 +41,10 @@ class AccountController extends CrudController {
 
         if (isset($_POST['Account'])) {
             $model->attributes = $_POST['Account'];
-            if ($model->save())
+            
+            if ($model->save()) {
                 $this->redirect(array('view', 'id' => $model->id));
+            }
         }
 
         $this->render('create', array(
@@ -54,8 +57,10 @@ class AccountController extends CrudController {
 
         if (isset($_POST['Account'])) {
             $model->attributes = $_POST['Account'];
-            if ($model->save())
+            
+            if ($model->save()) {
                 $this->redirect(array('view', 'id' => $model->id));
+            }
         }
 
         $this->render('update', array(
@@ -67,11 +72,12 @@ class AccountController extends CrudController {
         if (Yii::app()->request->isPostRequest) {
             $this->loadModel($id)->delete();
 
-            if (!isset($_GET['ajax']))
+            if (!isset($_GET['ajax'])) {
                 $this->redirect(isset($_POST['returnUrl']) ? $_POST['returnUrl'] : array('admin'));
-        }
-        else
+            }
+        } else {
             throw new CHttpException(400, 'Invalid request. Please do not repeat this request again.');
+        }
     }
 
     public function actionIndex() {
@@ -84,8 +90,9 @@ class AccountController extends CrudController {
     public function actionAdmin() {
         $model = new Account('search');
         $model->unsetAttributes();
-        if (isset($_GET['Account']))
+        if (isset($_GET['Account'])) {
             $model->attributes = $_GET['Account'];
+        }
 
         $this->render('admin', array(
             'model' => $model,
@@ -94,8 +101,10 @@ class AccountController extends CrudController {
 
     public function loadModel($id) {
         $model = Account::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 

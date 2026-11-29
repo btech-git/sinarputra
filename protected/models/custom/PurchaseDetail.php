@@ -19,7 +19,7 @@ class PurchaseDetail extends PurchaseDetailBase {
     }
 
     public function getUnitPrice() {
-        return ((int)$this->purchaseHeader->is_tax === 0) ? $this->unit_price : $this->unit_price / 1.1;
+        return ((int)$this->purchaseHeader->is_tax === 0) ? $this->unit_price : $this->unit_price / (1 + ($this->purchaseHeader->tax_percentage / 100));
     }
 
     public function getTotal() {
@@ -49,10 +49,14 @@ class PurchaseDetail extends PurchaseDetailBase {
     }
     
     public function getReportTaxItem() {
-        return ((int)$this->purchaseHeader->is_tax == 1) ? $this->reportTotalAfterDiscountItem * 10 / 100 : 0.00;
+        return ((int)$this->purchaseHeader->is_tax == 1) ? $this->reportTotalAfterDiscountItem * $this->purchaseHeader->tax_percentage / 100 : 0.00;
+    }
+	
+    public function getReportTaxService() {
+        return ((int)$this->purchaseHeader->is_tax_income == 1) ? $this->reportTotalAfterDiscountItem * 0.3 / 100 : 0.00;
     }
 	
     public function getReportTotalAfterTaxItem() {
-        return $this->reportTotalAfterDiscountItem + $this->reportTaxItem - $this->discount_amount;
+        return $this->reportTotalAfterDiscountItem + $this->reportTaxItem - $this->discount_amount - $this->reportTaxService;
     }
 }

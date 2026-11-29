@@ -12,21 +12,17 @@ class CustomerController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('accountingCreateMaster')) {
+            if (!Yii::app()->user->checkAccess('masterCustomerCreate')) {
                 $this->redirect(array('/site/login'));
             }
         } 
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('accountingEditMaster')) {
+            if (!Yii::app()->user->checkAccess('masterCustomerEdit')) {
                 $this->redirect(array('/site/login'));
             }
         } 
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(
-                Yii::app()->user->checkAccess('accountingCreateMaster') || 
-                Yii::app()->user->checkAccess('accountingEditMaster') || 
-                Yii::app()->user->checkAccess('accountingViewMaster')
-            )) {
+            if (!(Yii::app()->user->checkAccess('masterCustomerCreate') || Yii::app()->user->checkAccess('masterCustomerEdit') || Yii::app()->user->checkAccess('masterCustomerView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

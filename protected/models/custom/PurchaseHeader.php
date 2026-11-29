@@ -41,6 +41,8 @@ class PurchaseHeader extends PurchaseHeaderBase {
     const DAYS_90_LITERAL = '90 hari';
     const DAYS_45_LITERAL = '45 hari';
 
+    public $search_receive_dates;
+    
     public static function model($className = __CLASS__) {
         return parent::model($className);
     }
@@ -81,19 +83,55 @@ class PurchaseHeader extends PurchaseHeaderBase {
         return $status;
     }
 
+    public function getPaymentPeriod() {
+        $paymentPeriod = '';
+
+        if ($this->supplier->invoice_due_days == 0) {
+            $paymentPeriod = self::COD;
+        } else if ($this->supplier->invoice_due_days == 15) {
+            $paymentPeriod = self::DAYS_15;
+        } else if ($this->supplier->invoice_due_days == 30) {
+            $paymentPeriod = self::DAYS_30;
+        } else if ($this->supplier->invoice_due_days == 60) {
+            $paymentPeriod = self::DAYS_60;
+        } else if ($this->supplier->invoice_due_days == 90) {
+            $paymentPeriod = self::DAYS_90;
+        } else if ($this->supplier->invoice_due_days == 45) {
+            $paymentPeriod = self::DAYS_45;
+        }
+
+        return $paymentPeriod;
+    }
+
     public function getSubTotal() {
-        $total = 0.00;
-        if ($this->purchaseDetails) {
-            foreach ($this->purchaseDetails as $detail) {
-                if ((int)$detail->is_inactive == 0) {
-                    $total += $detail->total;
-                }
+        $total = '0.00';
+        foreach ($this->purchaseDetails as $detail) {
+            if ((int)$detail->is_inactive == 0) {
+                $total += $detail->total;
             }
-        } else {
-            foreach ($this->purchaseDetailServices as $detail) {
-                if ((int)$detail->is_inactive == 0) {
-                    $total += $detail->totalService;
-                }
+        }
+
+        foreach ($this->purchaseDetailServices as $detail) {
+            if ((int)$detail->is_inactive == 0) {
+                $total += $detail->totalService;
+            }
+        }
+
+        return $total;
+    }
+
+    public function getTotalWeight() {
+        $total = '0.00';
+
+        foreach ($this->purchaseDetails as $detail) {
+            if ((int)$detail->is_inactive == 0) {
+                $total += $detail->weight;
+            }
+        }
+        
+        foreach ($this->purchaseDetailServices as $detail) {
+            if ((int)$detail->is_inactive == 0) {
+                $total += $detail->weight;
             }
         }
 
@@ -101,19 +139,17 @@ class PurchaseHeader extends PurchaseHeaderBase {
     }
 
     public function getSubTotalQuantity() {
-        $total = 0.00;
+        $total = '0.00';
 
-        if ($this->purchaseDetails) {
-            foreach ($this->purchaseDetails as $detail) {
-                if ((int)$detail->is_inactive == 0) {
-                    $total += $detail->quantity;
-                }
+        foreach ($this->purchaseDetails as $detail) {
+            if ((int)$detail->is_inactive == 0) {
+                $total += $detail->quantity;
             }
-        } else {
-            foreach ($this->purchaseDetailServices as $detail) {
-                if ((int)$detail->is_inactive == 0) {
-                    $total += $detail->quantity;
-                }
+        }
+
+        foreach ($this->purchaseDetailServices as $detail) {
+            if ((int)$detail->is_inactive == 0) {
+                $total += $detail->quantity;
             }
         }
         
@@ -129,11 +165,11 @@ class PurchaseHeader extends PurchaseHeaderBase {
     }
 
     public function getCalculatedTaxIncome() {
-        return ((int)$this->is_tax_income === 1) ? $this->getTotalBeforeTax() * .003 : 0.00;
+        return ((int)$this->is_tax_income === 1) ? $this->getTotalBeforeTax() * $this->tax_income_percentage : 0.00;
     }
 
     public function getGrandTotal() {
-        return $this->getTotalBeforeTax() + $this->getCalculatedTax() + $this->getCalculatedTaxIncome() - $this->expense_amount;
+        return $this->getTotalBeforeTax() + $this->getCalculatedTax() - $this->getCalculatedTaxIncome() - $this->expense_amount;
     }
 
     public function searchByReceive() {
@@ -224,6 +260,16 @@ class PurchaseHeader extends PurchaseHeaderBase {
                 'defaultOrder' => 't.id DESC',
             ),
         ));
+    }
+
+    public function getReceiveDates() {
+        $receiveDates = array();
+
+        foreach ($this->receiveHeaders as $receiveHeader) {
+            $receiveDates[] = $receiveHeader->date . ', ';
+        }
+
+        return $this->search_receive_dates = implode('', $receiveDates);
     }
 
     public function getStatusOpenClose() {

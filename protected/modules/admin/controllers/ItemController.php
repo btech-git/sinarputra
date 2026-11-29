@@ -6,27 +6,23 @@ class ItemController extends CrudController {
 
     public function filters() {
         return array(
-            'access',
+//            'access',
         );
     }
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('purchaseCreateMaster')) {
+            if (!Yii::app()->user->checkAccess('masterItemCreate')) {
                 $this->redirect(array('/site/login'));
             }
         } 
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('purchaseEditMaster')) {
+            if (!Yii::app()->user->checkAccess('masterItemEdit')) {
                 $this->redirect(array('/site/login'));
             }
         } 
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(
-                Yii::app()->user->checkAccess('purchaseCreateMaster') || 
-                Yii::app()->user->checkAccess('purchaseEditMaster') || 
-                Yii::app()->user->checkAccess('purchaseViewMaster')
-            )) {
+            if (!(Yii::app()->user->checkAccess('masterItemCreate') || Yii::app()->user->checkAccess('masterItemEdit') || Yii::app()->user->checkAccess('masterItemView'))) {
                 $this->redirect(array('/site/login'));
             }
         }
@@ -45,6 +41,10 @@ class ItemController extends CrudController {
 
         if (isset($_POST['Item'])) {
             $model->attributes = $_POST['Item'];
+            
+            $existingCode = Item::model()->find(array('order' => 'id DESC'));
+            $newCode = $existingCode->code + 1;
+            $model->code = $newCode;
             
             if ($model->save()) {
                 $this->redirect(array('view', 'id' => $model->id));

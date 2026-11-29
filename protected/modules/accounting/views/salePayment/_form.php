@@ -143,7 +143,7 @@
     <hr />
 
     <div class="row">
-        <?php echo CHtml::button('Tambah Sale Invoice', array('name' => 'Search', 'onclick' => '$("#sale-invoice-dialog").dialog("open"); return false;', 'onkeypress' => 'if (event.keyCode == 13) { $("#sale-invoice-dialog").dialog("open"); return false; }')); ?>
+        <?php echo CHtml::button('Tambah Invoice', array('name' => 'Search', 'onclick' => '$("#sale-invoice-dialog").dialog("open"); return false;', 'onkeypress' => 'if (event.keyCode == 13) { $("#sale-invoice-dialog").dialog("open"); return false; }')); ?>
         <?php echo CHtml::hiddenField('SaleInvoiceId'); ?>
     </div>
 

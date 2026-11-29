@@ -71,6 +71,7 @@ Yii::app()->clientScript->registerScript('search', "
             'value' => 'CHtml::encode(Yii::app()->numberFormatter->format("#,##0.00", CHtml::value($data, "grandTotal")))',
             'htmlOptions' => array('style' => 'text-align: right'),
         ),
+        'note',
         array(
             'name' => 'is_inactive',
             'filter' => array(ActiveRecord::ACTIVE => 'Active', ActiveRecord::INACTIVE => 'Inactive'),

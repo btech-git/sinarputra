@@ -10,19 +10,19 @@ class ReceiveItemController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('receiveItemCreate')))
+            if (!(Yii::app()->user->checkAccess('receiveItemCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('receiveItemEdit')))
+            if (!(Yii::app()->user->checkAccess('receiveItemEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'view'
-            || $filterChain->action->id === 'memo'
-            || $filterChain->action->id === 'admin'
-        ) {
-            if (!(Yii::app()->user->checkAccess('receiveItemCreate') || Yii::app()->user->checkAccess('receiveItemEdit')))
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('receiveItemCreate') || Yii::app()->user->checkAccess('receiveItemEdit') || Yii::app()->user->checkAccess('receiveItemView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -50,8 +50,9 @@ class ReceiveItemController extends Controller {
             $this->loadState($receiveItem);
             $receiveItem->generateCodeNumber(Yii::app()->dateFormatter->format('M', strtotime($receiveItem->header->date)), Yii::app()->dateFormatter->format('yy', strtotime($receiveItem->header->date)));
             
-            if ($receiveItem->save(Yii::app()->db))
+            if ($receiveItem->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $receiveItem->header->id));
+            }
         }
 
         $this->render('create', array(
@@ -81,8 +82,10 @@ class ReceiveItemController extends Controller {
 
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
             $this->loadState($receiveItem);
-            if ($receiveItem->save(Yii::app()->db))
+            
+            if ($receiveItem->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $receiveItem->header->id));
+            }
         }
 
         $this->render('update', array(

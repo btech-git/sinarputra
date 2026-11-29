@@ -7,28 +7,6 @@ class PurchaseReceiptHeader extends PurchaseReceiptHeaderBase {
         return parent::model($className);
     }
 
-    public function searchForPurchasePayment() {
-        $criteria = new CDbCriteria;
-
-        $criteria->condition = " (grand_total - return_total - payment_total) > 0 AND t.is_inactive = 0 AND t.date > '2021-12-31'";
-        
-        $criteria->compare('t.id', $this->id);
-        $criteria->compare('t.cn_ordinal', $this->cn_ordinal);
-        $criteria->compare('t.cn_month', $this->cn_month);
-        $criteria->compare('t.cn_year', $this->cn_year);
-        $criteria->compare('t.date', $this->date, true);
-        $criteria->compare('t.grand_total', $this->grand_total, true);
-        $criteria->compare('t.payment_total', $this->payment_total, true);
-        $criteria->compare('t.return_total', $this->return_total, true);
-        $criteria->compare('t.note', $this->note, true);
-        $criteria->compare('t.supplier_id', $this->supplier_id);
-        $criteria->compare('t.is_inactive', $this->is_inactive);
-
-        return new CActiveDataProvider(get_class($this), array(
-			'criteria' => $criteria,
-		));
-    }
-
     public function searchWithPaging() {
         $criteria = new CDbCriteria;
 
@@ -73,13 +51,14 @@ class PurchaseReceiptHeader extends PurchaseReceiptHeaderBase {
     }
 
     public function getPayment() {
-        if ($this->purchasePaymentHeaders == null)
+        if ($this->purchasePaymentHeaders == null) {
             return 0.00;
-        else {
+        } else {
             $total = 0.00;
 
-            foreach ($this->purchasePaymentHeaders as $detail)
+            foreach ($this->purchasePaymentHeaders as $detail) {
                 $total += $detail->totalAmount;
+            }
 
             return $total;
         }

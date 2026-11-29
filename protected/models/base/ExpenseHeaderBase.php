@@ -21,6 +21,8 @@
  */
 class ExpenseHeaderBase extends MonthlyTransactionActiveRecord {
 
+    public $images;
+    
     public function tableName() {
         return 'tblsp_expense_header';
     }
@@ -41,6 +43,7 @@ class ExpenseHeaderBase extends MonthlyTransactionActiveRecord {
             'account' => array(self::BELONGS_TO, 'Account', 'account_id'),
             'admin' => array(self::BELONGS_TO, 'Admin', 'admin_id'),
             'adminIdUpdated' => array(self::BELONGS_TO, 'Admin', 'admin_id_updated'),
+            'expenseImages' => array(self::HAS_MANY, 'ExpenseImage', 'expense_header_id'),
         );
     }
 
@@ -81,5 +84,4 @@ class ExpenseHeaderBase extends MonthlyTransactionActiveRecord {
             ),
         ));
     }
-
 }

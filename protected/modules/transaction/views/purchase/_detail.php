@@ -23,7 +23,8 @@
                 <?php if ($detail->work_order_cutting_detail_id != NULL): ?>
                     <td>
                         <?php echo CHtml::encode(CHtml::value($detail, 'product_name')); ?>
-                        <?php echo CHtml::activeHiddenField($detail, "[$i]work_order_cutting_detail_id"); ?>
+                        <?php echo CHtml::activeHiddenField($detail, "[$i]request_material_detail_id"); ?>
+                        <?php //echo CHtml::activeHiddenField($detail, "[$i]work_order_cutting_detail_id"); ?>
                         <?php echo CHtml::activeHiddenField($detail, "[$i]product_name"); ?>
                     </td>
                     <td>
@@ -33,7 +34,7 @@
                 <?php else: ?>
                     <td>
                         <?php echo CHtml::activeTextField($detail, "[$i]product_name", array(
-                            'maxLength' => 60, 'size' => 30, 
+                            'maxLength' => 60, 'size' => 50, 
                             'class' => 'TabOnEnter', 
                             'tabindex' => $tabIndex + 1,
                         )); ?>
@@ -196,7 +197,7 @@
 
                 <td style="text-align: right">
                     <?php echo CHtml::activeTextField($detail, "[$i]discount_amount", array(
-                        'maxLength' => 18,
+                        'maxLength' => 18, 'size' => 10,
                         'onchange' => CHtml::ajax(array(
                             'type' => 'POST',
                             'dataType' => 'JSON',

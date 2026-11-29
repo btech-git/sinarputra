@@ -19,14 +19,13 @@ class SaleInvoiceController extends Controller {
                 $this->redirect(array('/site/login'));
             }
         }
-        if ($filterChain->action->id === 'view'
-                || $filterChain->action->id === 'memo'
-                || $filterChain->action->id === 'memoDelivery'
-                || $filterChain->action->id === 'admin'
-                || $filterChain->action->id === 'ajaxHtmlAddProduct'
-                || $filterChain->action->id === 'ajaxHtmlRemoveProduct'
-                || $filterChain->action->id === 'ajaxJsonDelivery') {
-            if (!(Yii::app()->user->checkAccess('saleInvoiceCreate') || Yii::app()->user->checkAccess('saleInvoiceEdit'))) {
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'memoDelivery' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('saleInvoiceCreate') || Yii::app()->user->checkAccess('saleInvoiceEdit') || Yii::app()->user->checkAccess('saleInvoiceView'))) {
+                $this->redirect(array('/site/login'));
+            }
+        }
+        if ($filterChain->action->id === 'indexCoretax') {
+            if (!(Yii::app()->user->checkAccess('eFakturView'))) {
                 $this->redirect(array('/site/login'));
             }
         }
@@ -87,7 +86,7 @@ class SaleInvoiceController extends Controller {
 
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
             $this->loadState($saleInvoice);
-			$saleInvoice->generateCodeNumber(Yii::app()->dateFormatter->format('M', strtotime($saleInvoice->header->date)), Yii::app()->dateFormatter->format('yy', strtotime($saleInvoice->header->date)));
+            $saleInvoice->generateCodeNumber(Yii::app()->dateFormatter->format('M', strtotime($saleInvoice->header->date)), Yii::app()->dateFormatter->format('yy', strtotime($saleInvoice->header->date)));
             
             if ($saleInvoice->save(Yii::app()->db)) {
                 Yii::app()->session['SaleInvoiceMemoAllowed'] = true;

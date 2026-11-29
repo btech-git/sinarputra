@@ -7,17 +7,17 @@
  * @property integer $cn_year
  * @property string $date
  * @property string $note
- * @property integer $purchase_receipt_header_id
  * @property integer $admin_id
  * @property integer $is_inactive
  * @property string $created_datetime
  * @property integer $admin_id_updated
  * @property string $updated_datetime
+ * @property integer $supplier_id
  *
  * @property PurchasePaymentDetail[] $purchasePaymentDetails
- * @property PurchaseReceiptHeader $purchaseReceiptHeader
  * @property Admin $admin
- * @property AdminIdUpdated $adminIdUpdated
+ * @property Admin $adminIdUpdated
+ * @property Supplier $supplier
  */
 class PurchasePaymentHeaderBase extends MonthlyTransactionActiveRecord {
 
@@ -27,20 +27,20 @@ class PurchasePaymentHeaderBase extends MonthlyTransactionActiveRecord {
 
     public function rules() {
         return array(
-            array('cn_ordinal, cn_month, cn_year, date, purchase_receipt_header_id', 'required'),
-            array('cn_ordinal, cn_month, cn_year, purchase_receipt_header_id, admin_id, is_inactive, admin_id_updated', 'numerical', 'integerOnly' => true),
+            array('cn_ordinal, cn_month, cn_year, date, admin_id, supplier_id', 'required'),
+            array('cn_ordinal, cn_month, cn_year, admin_id, is_inactive, admin_id_updated, supplier_id', 'numerical', 'integerOnly' => true),
             array('note, created_datetime, updated_datetime', 'safe'),
             // The following rule is used by search().
-            array('id, cn_ordinal, cn_month, cn_year, date, note, purchase_receipt_header_id, admin_id, is_inactive, admin_id_updated, created_datetime, updated_datetime', 'safe', 'on' => 'search'),
+            array('id, cn_ordinal, cn_month, cn_year, date, note, admin_id, is_inactive, created_datetime, admin_id_updated, updated_datetime, supplier_id', 'safe', 'on' => 'search'),
         );
     }
 
     public function relations() {
         return array(
             'purchasePaymentDetails' => array(self::HAS_MANY, 'PurchasePaymentDetail', 'purchase_payment_header_id'),
-            'purchaseReceiptHeader' => array(self::BELONGS_TO, 'PurchaseReceiptHeader', 'purchase_receipt_header_id'),
             'admin' => array(self::BELONGS_TO, 'Admin', 'admin_id'),
             'adminIdUpdated' => array(self::BELONGS_TO, 'Admin', 'admin_id_updated'),
+            'supplier' => array(self::BELONGS_TO, 'Supplier', 'supplier_id'),
         );
     }
 
@@ -52,9 +52,12 @@ class PurchasePaymentHeaderBase extends MonthlyTransactionActiveRecord {
             'cn_year' => 'Cn Year',
             'date' => 'Date',
             'note' => 'Note',
-            'purchase_receipt_header_id' => 'Purchase Receipt Header',
             'admin_id' => 'Admin',
             'is_inactive' => 'Is Inactive',
+            'created_datetime' => 'Created Datetime',
+            'admin_id_updated' => 'Admin Id Updated',
+            'updated_datetime' => 'Updated Datetime',
+            'supplier_id' => 'Supplier',
         );
     }
 
@@ -67,16 +70,15 @@ class PurchasePaymentHeaderBase extends MonthlyTransactionActiveRecord {
         $criteria->compare('t.cn_year', $this->cn_year);
         $criteria->compare('t.date', $this->date, true);
         $criteria->compare('t.note', $this->note, true);
-        $criteria->compare('t.purchase_receipt_header_id', $this->purchase_receipt_header_id);
         $criteria->compare('t.admin_id', $this->admin_id);
         $criteria->compare('t.is_inactive', $this->is_inactive);
+        $criteria->compare('t.created_datetime', $this->created_datetime, true);
+        $criteria->compare('t.admin_id_updated', $this->admin_id_updated);
+        $criteria->compare('t.updated_datetime', $this->updated_datetime, true);
+        $criteria->compare('t.supplier_id', $this->supplier_id);
 
         return new CActiveDataProvider($this, array(
             'criteria' => $criteria,
-            'pagination' => array(
-                'pageSize' => 100,
-            ),
         ));
     }
-
 }

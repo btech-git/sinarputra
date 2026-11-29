@@ -10,7 +10,7 @@ class GeneralLedgerController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('finance'))) {
+            if (!(Yii::app()->user->checkAccess('accountingLedgerView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

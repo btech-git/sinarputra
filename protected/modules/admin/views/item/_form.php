@@ -11,12 +11,6 @@
 
     <div class="form-row">
         <div class="form-group">
-            <?php echo $form->labelEx($model, 'code'); ?>
-            <?php echo $form->textField($model, 'code', array('size' => 60, 'maxlength' => 60)); ?>
-            <?php echo $form->error($model, 'code'); ?>
-        </div>
-        
-        <div class="form-group">
             <?php echo $form->labelEx($model, 'COA Biaya'); ?>
             <?php echo $form->dropDownList($model, 'account_id_expense', CHtml::listData(Account::model()->findAll(array(
                 'condition' => 'account_category_id IN (81, 83)',

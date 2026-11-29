@@ -10,27 +10,28 @@ class SaleController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('saleCreate')))
+            if (!(Yii::app()->user->checkAccess('saleCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('saleEdit')))
+            if (!(Yii::app()->user->checkAccess('saleEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'admin'
-                || $filterChain->action->id === 'memo'
-                || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('saleCreate') || Yii::app()->user->checkAccess('saleEdit')))
+        if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
+            if (!(Yii::app()->user->checkAccess('saleCreate') || Yii::app()->user->checkAccess('saleEdit') || Yii::app()->user->checkAccess('saleView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $sale = new Sale(new SaleHeader(), array());
-        else {
+        } else {
             $saleHeader = $this->loadModel($id);
             $sale = new Sale($saleHeader, $saleHeader->saleDetails);
         }
@@ -40,8 +41,10 @@ class SaleController extends Controller {
 
     public function loadModel($id) {
         $model = SaleHeader::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 
@@ -52,19 +55,20 @@ class SaleController extends Controller {
 
         if (isset($_POST['SaleDetail'])) {
             foreach ($_POST['SaleDetail'] as $i => $item) {
-                if (isset($sale->saleDetails[$i]))
+                if (isset($sale->saleDetails[$i])) {
                     $sale->saleDetails[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new SaleDetail();
                     $detail->attributes = $item;
                     $sale->saleDetails[] = $detail;
                 }
             }
-            if (count($_POST['SaleDetail']) < count($sale->saleDetails))
+            if (count($_POST['SaleDetail']) < count($sale->saleDetails)) {
                 array_splice($sale->saleDetails, $i + 1);
-        }
-        else
+            }
+        } else {
             $sale->saleDetails = array();
+        }
     }
 
     public function actionCreate() {
@@ -107,8 +111,9 @@ class SaleController extends Controller {
             $customer = Customer::model()->findByPk($sale->header->customer_id);
             $sale->header->employee_id_salesman = $customer->employee_id;
             
-            if ($sale->save(Yii::app()->db)) 
+            if ($sale->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $sale->header->id));
+            }
         }
 
         $this->render('create', array(

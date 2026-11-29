@@ -10,18 +10,19 @@ class ProductionPlanningMilingController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('ppcMilingCreate')))
+            if (!(Yii::app()->user->checkAccess('ppcMilingCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('ppcMilingEdit')))
+            if (!(Yii::app()->user->checkAccess('ppcMilingEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'view'
-                || $filterChain->action->id === 'memo'
-                || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('ppcMilingCreate') || Yii::app()->user->checkAccess('ppcMilingEdit')))
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('ppcMilingCreate') || Yii::app()->user->checkAccess('ppcMilingEdit') || Yii::app()->user->checkAccess('ppcMilingView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -29,37 +30,40 @@ class ProductionPlanningMilingController extends Controller {
 
     public function loadModel($id) {
         $model = ProductionPlanningMilingHeader::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 
     public function loadState($model) {
-        if (isset($_POST['ProductionPlanningMilingHeader']))
+        if (isset($_POST['ProductionPlanningMilingHeader'])) {
             $model->header->attributes = $_POST['ProductionPlanningMilingHeader'];
+        }
 
         if (isset($_POST['ProductionPlanningMilingDetail'])) {
             foreach ($_POST['ProductionPlanningMilingDetail'] as $i => $item) {
-                if (isset($model->details[$i]))
+                if (isset($model->details[$i])) {
                     $model->details[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new ProductionPlanningMilingDetail();
                     $detail->attributes = $item;
                     $model->details[] = $detail;
                 }
             }
-            if (count($_POST['ProductionPlanningMilingDetail']) < count($model->details))
+            if (count($_POST['ProductionPlanningMilingDetail']) < count($model->details)) {
                 array_splice($model->details, $i + 1);
-        }
-        else
+            }
+        } else {
             $model->details = array();
-
+        }
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $model = new ProductionPlanningMiling(new ProductionPlanningMilingHeader(), array());
-        else {
+        } else {
             $header = $this->loadModel($id);
             $model = new ProductionPlanningMiling($header, $header->productionPlanningMilingDetails);
         }
@@ -99,8 +103,8 @@ class ProductionPlanningMilingController extends Controller {
             $workOrderCuttingHeaderDataProvider->criteria->params[':customer_company'] = "%{$customerCompanyCutting}%";
         }
 
-		$workOrderCuttingHeaderDataProvider->criteria->addCondition("saleHeader.customer_order_number LIKE :customer_order_number");
-		$workOrderCuttingHeaderDataProvider->criteria->params[':customer_order_number'] = "%{$customerPurchaseNumber}%";
+        $workOrderCuttingHeaderDataProvider->criteria->addCondition("saleHeader.customer_order_number LIKE :customer_order_number");
+        $workOrderCuttingHeaderDataProvider->criteria->params[':customer_order_number'] = "%{$customerPurchaseNumber}%";
 
         $workOrderReplacementHeader = Search::bind(new WorkOrderReplacementHeader('search'), isset($_GET['WorkOrderReplacementHeader']) ? $_GET['WorkOrderReplacementHeader'] : '');
         $workOrderReplacementHeaderDataProvider = $workOrderReplacementHeader->searchForProductionPlanningMiling();

@@ -5,15 +5,12 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<h1>Purchase Payment Update</h1>
+<h1>Update Payment Supplier</h1>
 
-<?php
-$this->renderPartial('_form', array(
-    'model' => $model,
-    'purchaseReceiptHeader' => $purchaseReceiptHeader,
-    'purchaseReceiptHeaderDataProvider' => $purchaseReceiptHeaderDataProvider,
-    'supplierCompany' => $supplierCompany,
-    'account' => $account,
-    'accountDataProvider' => $accountDataProvider
-));
-?>
+<?php $this->renderPartial('_form', array(
+    'purchasePayment' => $purchasePayment,
+    'purchaseInvoice' => $purchaseInvoice,
+    'purchaseInvoiceDataProvider' => $purchaseInvoiceDataProvider,
+    'supplier' => $supplier,
+    'supplierDataProvider' => $supplierDataProvider,
+)); ?>

@@ -10,18 +10,19 @@ class ProductionCuttingController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('poCuttingCreate')))
+            if (!(Yii::app()->user->checkAccess('poCuttingCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('poCuttingEdit')))
+            if (!(Yii::app()->user->checkAccess('poCuttingEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'view'
-                || $filterChain->action->id === 'memo'
-                || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('poCuttingCreate') || Yii::app()->user->checkAccess('poCuttingEdit')))
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('poCuttingCreate') || Yii::app()->user->checkAccess('poCuttingEdit') || Yii::app()->user->checkAccess('poCuttingView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -29,36 +30,40 @@ class ProductionCuttingController extends Controller {
 
     public function loadModel($id) {
         $model = ProductionCuttingHeader::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 
     public function loadState($model) {
-        if (isset($_POST['ProductionCuttingHeader']))
+        if (isset($_POST['ProductionCuttingHeader'])) {
             $model->header->attributes = $_POST['ProductionCuttingHeader'];
+        }
 
         if (isset($_POST['ProductionCuttingDetail'])) {
             foreach ($_POST['ProductionCuttingDetail'] as $i => $item) {
-                if (isset($model->details[$i]))
+                if (isset($model->details[$i])) {
                     $model->details[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new ProductionCuttingDetail();
                     $detail->attributes = $item;
                     $model->details[] = $detail;
                 }
             }
-            if (count($_POST['ProductionCuttingDetail']) < count($model->details))
+            if (count($_POST['ProductionCuttingDetail']) < count($model->details)) {
                 array_splice($model->details, $i + 1);
-        }
-        else
+            }
+        } else {
             $model->details = array();
+        }
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $model = new ProductionCutting(new ProductionCuttingHeader(), array());
-        else {
+        } else {
             $header = $this->loadModel($id);
             $model = new ProductionCutting($header, $header->productionCuttingDetails);
         }
@@ -106,8 +111,8 @@ class ProductionCuttingController extends Controller {
             $productionPlanningCuttingHeaderDataProvider->criteria->params[':cn_year'] = $workOrderYear;
         }
 
-		$productionPlanningCuttingHeaderDataProvider->criteria->addCondition("saleHeader.customer_order_number LIKE :customer_order_number");
-		$productionPlanningCuttingHeaderDataProvider->criteria->params[':customer_order_number'] = "%{$customerPurchaseNumber}%";
+        $productionPlanningCuttingHeaderDataProvider->criteria->addCondition("saleHeader.customer_order_number LIKE :customer_order_number");
+        $productionPlanningCuttingHeaderDataProvider->criteria->params[':customer_order_number'] = "%{$customerPurchaseNumber}%";
 
         $productionPlanningReplacementHeader = Search::bind(new ProductionPlanningCuttingHeader('search'), isset($_GET['ProductionPlanningCuttingHeader']) ? $_GET['ProductionPlanningCuttingHeader'] : '');
         $productionPlanningReplacementHeaderDataProvider = $productionPlanningReplacementHeader->searchForProductionCuttingReplacement();
@@ -151,8 +156,9 @@ class ProductionCuttingController extends Controller {
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
             $this->loadState($model);
 
-            if ($model->save(Yii::app()->db))
+            if ($model->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $model->header->id));
+            }
         }
 
         $this->render('create', array(

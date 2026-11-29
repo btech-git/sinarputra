@@ -12,18 +12,19 @@ class AccountCategoryController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('accountingCreateMaster'))
+            if (!Yii::app()->user->checkAccess('masterAccountCategoryCreate')) {
                 $this->redirect(array('/site/login'));
+            }
         } 
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('accountingEditMaster'))
+            if (!Yii::app()->user->checkAccess('masterAccountCategoryEdit')) {
                 $this->redirect(array('/site/login'));            
+            }
         } 
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('accountingCreateMaster') || 
-            Yii::app()->user->checkAccess('accountingEditMaster') || 
-            Yii::app()->user->checkAccess('accountingViewMaster')))
-                $this->redirect(array('/site/login'));            
+            if (!(Yii::app()->user->checkAccess('masterAccountCategoryCreate') || Yii::app()->user->checkAccess('masterAccountCategoryEdit') || Yii::app()->user->checkAccess('masterAccountCategoryView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -40,8 +41,9 @@ class AccountCategoryController extends CrudController {
 
         if (isset($_POST['AccountCategory'])) {
             $model->attributes = $_POST['AccountCategory'];
-            if ($model->save())
+            if ($model->save()) {
                 $this->redirect(array('view', 'id' => $model->id));
+            }
         }
 
         $this->render('create', array(
@@ -54,8 +56,9 @@ class AccountCategoryController extends CrudController {
 
         if (isset($_POST['AccountCategory'])) {
             $model->attributes = $_POST['AccountCategory'];
-            if ($model->save())
+            if ($model->save()) {
                 $this->redirect(array('view', 'id' => $model->id));
+            }
         }
 
         $this->render('update', array(

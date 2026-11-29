@@ -19,13 +19,8 @@ class SaleReceiptController extends Controller {
                 $this->redirect(array('/site/login'));
             }
         }
-        if ($filterChain->action->id === 'admin'
-                || $filterChain->action->id === 'ajaxHtmlRemoveDetail' 
-                || $filterChain->action->id === 'ajaxHtmlAddSaleInvoice'
-                || $filterChain->action->id === 'ajaxJsonCustomer'
-                || $filterChain->action->id === 'memo' 
-                || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('saleReceiptCreate') || Yii::app()->user->checkAccess('saleReceiptEdit'))) {
+        if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
+            if (!(Yii::app()->user->checkAccess('saleReceiptCreate') || Yii::app()->user->checkAccess('saleReceiptEdit') || Yii::app()->user->checkAccess('saleReceiptView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

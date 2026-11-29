@@ -21,10 +21,8 @@ class PurchaseInvoiceController extends Controller {
             }
         }
         
-        if ($filterChain->action->id === 'admin'
-                || $filterChain->action->id === 'memo'
-                || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('purchaseInvoiceCreate') || Yii::app()->user->checkAccess('purchaseInoviceEdit'))) {
+        if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
+            if (!(Yii::app()->user->checkAccess('purchaseInvoiceCreate') || Yii::app()->user->checkAccess('purchaseInoviceEdit') || Yii::app()->user->checkAccess('purchaseInvoiceView'))) {
                 $this->redirect(array('/site/login'));
             }
         }
@@ -122,6 +120,7 @@ class PurchaseInvoiceController extends Controller {
         $receiveItemHeader = ReceiveItemHeader::model()->findByPk($receiveItemHeaderId);
 
         $model->date = date('Y-m-d');
+        $model->supplier_invoice_date = date('Y-m-d');
         $model->supplier_id = empty($receiveHeader) ? $receiveItemHeader->purchaseItemHeader->supplier_id : $receiveHeader->supplier_id;
         $model->receive_header_id = $receiveHeaderId;
         $model->receive_item_header_id = $receiveItemHeaderId;
@@ -189,6 +188,19 @@ class PurchaseInvoiceController extends Controller {
                 );
                 $accountingJournalCredit->save(false);
 
+                $model->images = CUploadedFile::getInstances($model, 'images');
+                foreach ($model->images as $file) {
+                    $contentImage = new PurchaseInvoiceImage();
+                    $contentImage->purchase_invoice_id = $model->id;
+                    $contentImage->is_inactive = 0;
+                    $contentImage->extension = $file->extensionName;
+                    $contentImage->filename = $file->name;
+                    $contentImage->save(false);
+
+                    $originalPath = dirname(Yii::app()->request->scriptFile) . '/images/purchaseInvoice/' . $contentImage->fullFilename;
+                    $file->saveAs($originalPath);
+                }
+                
                 $this->redirect(array('view', 'id' => $model->id));
             }
         }
@@ -219,10 +231,13 @@ class PurchaseInvoiceController extends Controller {
             ));
         }
 
+        $postImages = PurchaseInvoiceImage::model()->findAllByAttributes(array('purchase_invoice_id' => $model->id, 'is_inactive' => 0));
+        
         $this->render('view', array(
             'model' => $model,
             'transactionNumber' => $transactionNumber,
-            'detailsDataProvider' => $detailsDataProvider
+            'detailsDataProvider' => $detailsDataProvider,
+            'postImages' => $postImages,
         ));
     }
 
@@ -272,6 +287,19 @@ class PurchaseInvoiceController extends Controller {
                     $model->admin_id
                 );
                 $accountingJournalCredit->save(false);
+                
+                $model->images = CUploadedFile::getInstances($model, 'images');
+                foreach ($model->images as $file) {
+                    $contentImage = new PurchaseInvoiceImage();
+                    $contentImage->purchase_invoice_id = $model->id;
+                    $contentImage->is_inactive = 0;
+                    $contentImage->extension = $file->extensionName;
+                    $contentImage->filename = $file->name;
+                    $contentImage->save(false);
+
+                    $originalPath = dirname(Yii::app()->request->scriptFile) . '/images/purchaseInvoice/' . $contentImage->fullFilename;
+                    $file->saveAs($originalPath);
+                }
                 
                 $this->redirect(array('view', 'id' => $model->id));
             }

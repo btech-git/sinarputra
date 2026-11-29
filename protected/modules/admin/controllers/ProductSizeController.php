@@ -12,18 +12,19 @@ class ProductSizeController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('inventoryCreateMaster'))
+            if (!Yii::app()->user->checkAccess('masterMaterialSizeCreate')) {
                 $this->redirect(array('/site/login'));
-        } 
+            }
+        }
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('inventoryEditMaster'))
-                $this->redirect(array('/site/login'));            
-        } 
+            if (!Yii::app()->user->checkAccess('masterMaterialSizeEdit')) {
+                $this->redirect(array('/site/login'));
+            }
+        }
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('inventoryCreateMaster') || 
-            Yii::app()->user->checkAccess('inventoryEditMaster') || 
-            Yii::app()->user->checkAccess('inventoryViewMaster')))
-                $this->redirect(array('/site/login'));            
+            if (!(Yii::app()->user->checkAccess('masterMaterialSizeCreate') || Yii::app()->user->checkAccess('masterMaterialSizeEdit') || Yii::app()->user->checkAccess('masterMaterialSizeView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

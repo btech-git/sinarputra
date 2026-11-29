@@ -17,30 +17,30 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
 
         <div class="row">
             Tanggal Mulai
-            <?php
-            $this->widget('zii.widgets.jui.CJuiDatePicker', array(
+            <?php $this->widget('zii.widgets.jui.CJuiDatePicker', array(
                 'name' => 'StartDate',
                 'options' => array(
                     'dateFormat' => 'yy-mm-dd',
+                    'changeMonth'=>true,
+                    'changeYear'=>true,
                 ),
                 'htmlOptions' => array(
                     'readonly' => true,
                 ),
-            ));
-            ?>
+            )); ?>
 
             Sampai
-            <?php
-            $this->widget('zii.widgets.jui.CJuiDatePicker', array(
+            <?php $this->widget('zii.widgets.jui.CJuiDatePicker', array(
                 'name' => 'EndDate',
                 'options' => array(
                     'dateFormat' => 'yy-mm-dd',
+                    'changeMonth'=>true,
+                    'changeYear'=>true,
                 ),
                 'htmlOptions' => array(
                     'readonly' => true,
                 ),
-            ));
-            ?>
+            )); ?>
         </div>
 
         <div class="row button">
@@ -65,8 +65,7 @@ Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/t
 
 <div id="data_div">
     <?php $this->renderPartial('_summary', array(
-        'profitLossReportData' => $profitLossReportData,
-        'accountGroupSums' => $accountGroupSums,
+        'accountCategories' => $accountCategories,
         'startDate' => $startDate,
         'endDate' => $endDate,
     )); ?>

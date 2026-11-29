@@ -20,7 +20,7 @@ class PurchaseController extends Controller {
             }
         }
         if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('purchaseCreate') || Yii::app()->user->checkAccess('purchaseEdit'))) {
+            if (!(Yii::app()->user->checkAccess('purchaseCreate') || Yii::app()->user->checkAccess('purchaseEdit') || Yii::app()->user->checkAccess('purchaseView'))) {
                 $this->redirect(array('/site/login'));
             }
         }
@@ -38,30 +38,27 @@ class PurchaseController extends Controller {
         $purchase->header->admin_finance_id = 16;
         $purchase->header->is_confirmed = 1;
 
-        $productSize = Search::bind(new ProductSize('search'), isset($_GET['ProductSize']) ? $_GET['ProductSize'] : array());
-        //assign custom attribute for search
-        $productSize->productName = isset($_GET['ProductSize']['productName']) ? $_GET['ProductSize']['productName'] : '';
-        $productSize->productCategoryId = isset($_GET['ProductSize']['productCategoryId']) ? $_GET['ProductSize']['productCategoryId'] : '';
-        $productSizeDataProvider = $productSize->searchForPurchase();
-        $productSizeDataProvider->criteria->compare('height', $productSize->height);
-        $productSizeDataProvider->criteria->compare('width', $productSize->width);
-
         $supplier = Search::bind(new Supplier('search'), isset($_GET['Supplier']) ? $_GET['Supplier'] : array());
         $supplierDataProvider = $supplier->search();
         $supplierDataProvider->criteria->compare('t.is_inactive', 0);
 
-        //external order
-        $workOrderCuttingDetail = Search::bind(new WorkOrderCuttingDetail('search'), isset($_GET['WorkOrderCuttingDetail']) ? $_GET['WorkOrderCuttingDetail'] : array());
-        $workOrderCuttingDetailDataProvider = $workOrderCuttingDetail->searchForPurchase();
-        $workOrderCuttingDetailDataProvider->criteria->with = array(
-            'saleDetail' => array(
-                'with' => array(
-                    'saleHeader' => array(
-                        'with' => 'customer:resetScope'
-                    ),
-                ),
-            ),
+        $requestMaterialDetail = Search::bind(new RequestMaterialDetail('search'), isset($_GET['RequestMaterialDetail']) ? $_GET['RequestMaterialDetail'] : array());
+        $requestMaterialDetailDataProvider = $requestMaterialDetail->searchForPurchase();
+        $requestMaterialDetailDataProvider->criteria->with = array(
+            'requestMaterialHeader',
         );
+
+//        $workOrderCuttingDetail = Search::bind(new WorkOrderCuttingDetail('search'), isset($_GET['WorkOrderCuttingDetail']) ? $_GET['WorkOrderCuttingDetail'] : array());
+//        $workOrderCuttingDetailDataProvider = $workOrderCuttingDetail->searchForPurchase();
+//        $workOrderCuttingDetailDataProvider->criteria->with = array(
+//            'saleDetail' => array(
+//                'with' => array(
+//                    'saleHeader' => array(
+//                        'with' => 'customer:resetScope'
+//                    ),
+//                ),
+//            ),
+//        );
 
         //stock cek
         $receiveDetail = Search::bind(new ReceiveDetail(), isset($_GET['ReceiveDetail']) ? $_GET['ReceiveDetail'] : '');
@@ -89,10 +86,10 @@ class PurchaseController extends Controller {
             'purchase' => $purchase,
             'supplier' => $supplier,
             'supplierDataProvider' => $supplierDataProvider,
-            'productSize' => $productSize,
-            'productSizeDataProvider' => $productSizeDataProvider,
-            'workOrderCuttingDetail' => $workOrderCuttingDetail,
-            'workOrderCuttingDetailDataProvider' => $workOrderCuttingDetailDataProvider,
+            'requestMaterialDetail' => $requestMaterialDetail,
+            'requestMaterialDetailDataProvider' => $requestMaterialDetailDataProvider,
+//            'workOrderCuttingDetail' => $workOrderCuttingDetail,
+//            'workOrderCuttingDetailDataProvider' => $workOrderCuttingDetailDataProvider,
             'receiveDetail' => $receiveDetail,
             'receiveDetailDataProvider' => $receiveDetailDataProvider,
             'workOrderCuttingDetailMaterial' => $workOrderCuttingDetailMaterial,
@@ -105,30 +102,28 @@ class PurchaseController extends Controller {
         $purchase->header->admin_id_updated = Yii::app()->user->id;
         $purchase->header->updated_datetime = date('Y-m-d H:i:s');
 
-        $productSize = Search::bind(new ProductSize('search'), isset($_GET['ProductSize']) ? $_GET['ProductSize'] : array());
-        //assign custom attribute for search
-        $productSize->productName = isset($_GET['ProductSize']['productName']) ? $_GET['ProductSize']['productName'] : '';
-        $productSize->productCategoryId = isset($_GET['ProductSize']['productCategoryId']) ? $_GET['ProductSize']['productCategoryId'] : '';
-        $productSizeDataProvider = $productSize->searchForPurchase();
-        $productSizeDataProvider->criteria->compare('height', $productSize->height);
-        $productSizeDataProvider->criteria->compare('width', $productSize->width);
-
         $supplier = Search::bind(new Supplier('search'), isset($_GET['Supplier']) ? $_GET['Supplier'] : array());
         $supplierDataProvider = $supplier->search();
         $supplierDataProvider->criteria->compare('t.is_inactive', 0);
 
-        //external order
-        $workOrderCuttingDetail = Search::bind(new WorkOrderCuttingDetail('search'), isset($_GET['WorkOrderCuttingDetail']) ? $_GET['WorkOrderCuttingDetail'] : array());
-        $workOrderCuttingDetailDataProvider = $workOrderCuttingDetail->searchForPurchase();
-        $workOrderCuttingDetailDataProvider->criteria->with = array(
-            'saleDetail' => array(
-                'with' => array(
-                    'saleHeader' => array(
-                        'with' => 'customer:resetScope'
-                    ),
-                ),
-            ),
+        $requestMaterialDetail = Search::bind(new RequestMaterialDetail('search'), isset($_GET['RequestMaterialDetail']) ? $_GET['RequestMaterialDetail'] : array());
+        $requestMaterialDetailDataProvider = $requestMaterialDetail->searchForPurchase();
+        $requestMaterialDetailDataProvider->criteria->with = array(
+            'requestMaterialHeader',
         );
+
+        //external order
+//        $workOrderCuttingDetail = Search::bind(new WorkOrderCuttingDetail('search'), isset($_GET['WorkOrderCuttingDetail']) ? $_GET['WorkOrderCuttingDetail'] : array());
+//        $workOrderCuttingDetailDataProvider = $workOrderCuttingDetail->searchForPurchase();
+//        $workOrderCuttingDetailDataProvider->criteria->with = array(
+//            'saleDetail' => array(
+//                'with' => array(
+//                    'saleHeader' => array(
+//                        'with' => 'customer:resetScope'
+//                    ),
+//                ),
+//            ),
+//        );
 
         //stock cek
         $receiveDetail = Search::bind(new ReceiveDetail(), isset($_GET['ReceiveDetail']) ? $_GET['ReceiveDetail'] : '');
@@ -155,10 +150,10 @@ class PurchaseController extends Controller {
             'purchase' => $purchase,
             'supplier' => $supplier,
             'supplierDataProvider' => $supplierDataProvider,
-            'productSize' => $productSize,
-            'productSizeDataProvider' => $productSizeDataProvider,
-            'workOrderCuttingDetail' => $workOrderCuttingDetail,
-            'workOrderCuttingDetailDataProvider' => $workOrderCuttingDetailDataProvider,
+            'requestMaterialDetail' => $requestMaterialDetail,
+            'requestMaterialDetailDataProvider' => $requestMaterialDetailDataProvider,
+//            'workOrderCuttingDetail' => $workOrderCuttingDetail,
+//            'workOrderCuttingDetailDataProvider' => $workOrderCuttingDetailDataProvider,
             'receiveDetail' => $receiveDetail,
             'receiveDetailDataProvider' => $receiveDetailDataProvider,
             'workOrderCuttingDetailMaterial' => $workOrderCuttingDetailMaterial,
@@ -275,6 +270,7 @@ class PurchaseController extends Controller {
                 'supplier_name' => CHtml::value($supplier, 'name'),
                 'supplier_company' => CHtml::value($supplier, 'company'),
                 'supplier_address' => nl2br(CHtml::value($supplier, 'address_main')),
+                'supplier_payment_term' => CHtml::value($supplier, 'invoice_due_days'),
                 'is_tax' => CHtml::value($supplier, 'is_tax'),
                 'taxPercentage' => ($supplier->is_tax == 0) ? '0' : CHtml::encode($purchase->getTaxPercentage()),
                 'taxValue' => ($supplier->is_tax == 0) ? '0.00' : CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $purchase->getCalculatedTax())),
@@ -403,17 +399,17 @@ class PurchaseController extends Controller {
         }
     }
 
-    public function actionAjaxHtmlAddExternalOrders($id) {
+    public function actionAjaxHtmlAddRequestMaterials($id) {
         if (Yii::app()->request->isAjaxRequest) {
             $purchase = $this->instantiate($id);
             $this->loadState($purchase);
 
             if (isset($_POST['selectedIds'])) {
-                $externalOrders = array();
-                $externalOrders = $_POST['selectedIds'];
+                $requestMaterials = array();
+                $requestMaterials = $_POST['selectedIds'];
 
-                foreach ($externalOrders as $id) {
-                    $purchase->addExternalOrder($id);
+                foreach ($requestMaterials as $id) {
+                    $purchase->addRequestMaterial($id);
                 }
             }
 
@@ -422,6 +418,26 @@ class PurchaseController extends Controller {
             ));
         }
     }
+
+//    public function actionAjaxHtmlAddExternalOrders($id) {
+//        if (Yii::app()->request->isAjaxRequest) {
+//            $purchase = $this->instantiate($id);
+//            $this->loadState($purchase);
+//
+//            if (isset($_POST['selectedIds'])) {
+//                $externalOrders = array();
+//                $externalOrders = $_POST['selectedIds'];
+//
+//                foreach ($externalOrders as $id) {
+//                    $purchase->addExternalOrder($id);
+//                }
+//            }
+//
+//            $this->renderPartial('_detail', array(
+//                'purchase' => $purchase,
+//            ));
+//        }
+//    }
 
     public function actionAjaxHtmlRemoveExternalOrder($id, $index) {
         if (Yii::app()->request->isAjaxRequest) {

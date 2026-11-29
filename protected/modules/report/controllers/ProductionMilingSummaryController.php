@@ -10,8 +10,9 @@ class ProductionMilingSummaryController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('poMilingReport')))
+            if (!(Yii::app()->user->checkAccess('productionMilingReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

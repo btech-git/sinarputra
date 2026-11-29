@@ -94,7 +94,24 @@ class PurchaseInvoice extends PurchaseInvoiceBase {
     }
 
     public function getGrandTotal() {
-        return $this->getTotalBeforeTax() + $this->getCalculatedTax() + $this->getCalculatedTaxIncome();
+        return $this->getTotalBeforeTax() + $this->getCalculatedTax() - $this->getCalculatedTaxIncome();
+    }
+
+    public function getTotalPayment() {
+        $total = '0.00';
+
+        foreach ($this->purchasePaymentDetails as $detail) {
+            if ((int) $detail->is_inactive == 0) {
+                $total += $detail->amount;
+            }
+        }
+
+        return $total;
+    }
+    
+    public function getPayableAmount() {
+        
+        return $this->grand_total - $this->total_payment;
     }
 
     public function searchWithPaging() {
@@ -124,6 +141,32 @@ class PurchaseInvoice extends PurchaseInvoiceBase {
             'sort' => array(
                 'defaultOrder' => 't.id DESC',
             ),
+        ));
+    }
+    
+    public function searchForPurchasePayment() {
+        $criteria = new CDbCriteria;
+
+        $criteria->condition = " (grand_total - total_payment) > 0 AND t.is_inactive = 0 AND t.date > '2024-12-31'";
+        
+        $criteria->compare('t.id', $this->id);
+        $criteria->compare('t.cn_ordinal', $this->cn_ordinal);
+        $criteria->compare('t.cn_month', $this->cn_month);
+        $criteria->compare('t.cn_year', $this->cn_year);
+        $criteria->compare('t.date', $this->date, true);
+        $criteria->compare('t.note', $this->note, true);
+        $criteria->compare('t.rounding_nominal', $this->rounding_nominal, true);
+        $criteria->compare('t.grand_total', $this->grand_total, true);
+        $criteria->compare('t.total_payment', $this->total_payment, true);
+        $criteria->compare('t.supplier_id', $this->supplier_id);
+        $criteria->compare('t.receive_header_id', $this->receive_header_id);
+        $criteria->compare('t.receive_item_header_id', $this->receive_item_header_id);
+        $criteria->compare('t.admin_id', $this->admin_id);
+        $criteria->compare('t.is_item', $this->is_item);
+        $criteria->compare('t.is_inactive', $this->is_inactive);
+
+        return new CActiveDataProvider(get_class($this), array(
+            'criteria' => $criteria,
         ));
     }
 }

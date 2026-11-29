@@ -54,7 +54,7 @@
 </center>
 
 <?php $this->widget('zii.widgets.grid.CGridView', array(
-    'id' => 'purchaseReturn-grid',
+    'id' => 'purchase-payment-grid',
     'dataProvider' => $dataProvider,
     'filter' => $model,
     'columns' => array(
@@ -66,26 +66,24 @@
             '<div style="display: inline-block"> &nbsp; / &nbsp; </div>' .
             '<div style="display: inline-block">' . CHtml::activeTextField($model, 'cn_year', array('maxLength' => 2, 'size' => 2)) . '</div>',
             'value' => '$data->getCodeNumber(PurchasePaymentHeader::CN_CONSTANT)',
-            'htmlOptions' => array('style' => 'width: 300px'),
+            'htmlOptions' => array('style' => 'width: 200px'),
         ),
         array(
             'header' => 'Tanggal',
             'name' => 'date',
             'filter' => false,
-            'value' => 'Yii::app()->dateFormatter->format("d MMMM yyyy", $data->date)'
-        ),
-        array(
-            'header' => 'Tanda Terima #',
-            'filter' => false,
-            'value' => '$data->getCodeNumber(PurchaseReceiptHeader::CN_CONSTANT)',
-            'htmlOptions' => array('style' => 'width: 200px'),
+            'value' => 'Yii::app()->dateFormatter->format("d MMM yyyy", $data->date)'
         ),
         array(
             'header' => 'Supplier',
             'filter' => CHtml::textField('SupplierCompany', $supplierCompany, array('maxLength' => 60, 'size' => 10)),
-            'value' => '$data->purchaseReceiptHeader->supplier->company',
+            'value' => '$data->supplier->company',
         ),
         'note',
+        array(
+            'header' => 'Created By',
+            'value' => '$data->admin->name',
+        ),
         array(
             'name' => 'is_inactive',
             'header' => 'Status',

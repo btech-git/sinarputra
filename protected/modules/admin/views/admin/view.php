@@ -24,7 +24,7 @@ $this->widget('zii.widgets.CDetailView', array(
         'username',
         array(
             'label' => 'Employee',
-            'value' => empty($model->employee_id) ? 'N/A' : $model->employee->name,
+            'value' => CHtml::encode(CHtml::value($model, 'employee.name')),
         ),
         'address',
         'phone',

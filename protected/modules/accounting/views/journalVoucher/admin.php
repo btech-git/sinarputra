@@ -67,6 +67,7 @@ Yii::app()->clientScript->registerScript('search', "
             'header' => 'User Create',
             'value' => 'CHtml::encode(CHtml::value($data, "admin.username"))',
         ),
+        'note',
         array(
             'header' => 'Status',
             'name' => 'is_inactive',

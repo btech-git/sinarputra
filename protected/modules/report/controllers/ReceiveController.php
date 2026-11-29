@@ -4,14 +4,15 @@ class ReceiveController extends Controller {
 
     public function filters() {
         return array(
-            'access',
+//            'access',
         );
     }
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('receiveReport')))
+            if (!(Yii::app()->user->checkAccess('receiveMaterialReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -22,8 +23,8 @@ class ReceiveController extends Controller {
         ini_set('memory_limit', '1024M');
 		
         $receiveHeader = Search::bind(new ReceiveHeader('search'), isset($_GET['ReceiveHeader']) ? $_GET['ReceiveHeader'] : array());
+        
         $supplierName = (isset($_GET['SupplierName'])) ? $_GET['SupplierName'] : '';
-
         $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
         $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
@@ -36,7 +37,7 @@ class ReceiveController extends Controller {
         $receiveSummary->setupSorting();
         $receiveSummary->setupFilter($startDate, $endDate, $supplierName);
 
-        if (isset($_POST['SaveToExcel'])) {
+        if (isset($_GET['SaveToExcel'])) {
             $this->saveToExcel($receiveSummary, $startDate, $endDate);
         }
 
@@ -101,11 +102,11 @@ class ReceiveController extends Controller {
 
         foreach ($receiveSummary->dataProvider->data as $header) {
             foreach ($header->receiveDetails as $detail) {
-                $worksheet->setCellValue("A{$counter}", Yii::app()->dateFormatter->format('d MMM yyyy', strtotime($header->date)));
+                $worksheet->setCellValue("A{$counter}", $header->date);
                 $worksheet->setCellValue("B{$counter}", $header->getCodeNumber(ReceiveHeader::CN_CONSTANT));
                 $worksheet->setCellValue("C{$counter}", CHtml::value($header,'supplier.company'));
                 $worksheet->setCellValue("D{$counter}", CHtml::value($header,'warehouse.name'));
-                $worksheet->setCellValue("E{$counter}", $header->purchaseHeader ? $header->purchaseHeader->getCodeNumber(PurchaseHeader::CN_CONSTANT) : "");
+                $worksheet->setCellValue("E{$counter}", !empty($header->purchase_header_id) ? $header->purchaseHeader->getCodeNumber(PurchaseHeader::CN_CONSTANT) : "");
                 $worksheet->setCellValue("F{$counter}", CHtml::value($header,'note'));
                 $worksheet->setCellValue("G{$counter}", CHtml::value($detail,'product_name'));
                 $worksheet->setCellValue("H{$counter}", CHtml::value($detail,'length'));

@@ -3,8 +3,8 @@
         <th style="text-align: center; width: 10%;">Kode</th>
         <th style="text-align: center;">Nama Barang</th>
         <th style="text-align: center;">Description</th>
-        <th style="text-align: center; width: 10%;">Kategori</th>
-        <th style="text-align: center; width: 5%;">Jumlah</th>	
+        <th style="text-align: center; width: 5%;">Quantity</th>
+        <th style="text-align: center; width: 10%;">Satuan</th>	
         <th style="text-align: center; width: 10%">Harga</th>
         <th style="text-align: center; width: 10%">Disc</th>
         <th style="text-align: center; width: 10%">Total</th>
@@ -15,11 +15,12 @@
         <tr>
             <td>
                 <?php echo CHtml::activeHiddenField($detail, "[$i]item_id"); ?>
+                <?php echo CHtml::activeHiddenField($detail, "[$i]is_service_category"); ?>
+                <?php echo CHtml::activeHiddenField($detail, "[$i]request_item_detail_id"); ?>
                 <?php echo CHtml::encode(CHtml::value($detail, "item.code")); ?>
             </td>
             <td><?php echo CHtml::encode(CHtml::value($detail, "item.name")); ?></td>
             <td><?php echo CHtml::encode(CHtml::value($detail, "item.description")); ?></td>
-            <td><?php echo CHtml::encode(CHtml::value($detail, "item.itemCategory.name")); ?></td>
 
             <!--quantity-->
             <td style="text-align: center">
@@ -44,6 +45,8 @@
                 <?php echo CHtml::error($detail, 'quantity'); ?>
             </td>
 
+            <td><?php echo CHtml::encode(CHtml::value($detail, "item.unit.name")); ?></td>
+            
             <td style="text-align: center">
                 <?php echo CHtml::activeTextField($detail, "[$i]unit_price", array(
                     'size' => 10, 
@@ -146,7 +149,7 @@
     <tr style="background-color: aquamarine">
         <td style="text-align: right; font-weight: bold" colspan="7">
             PPn <?php echo CHtml::activeTextField($purchaseItem->header, "tax_percentage",array(
-                'size' => 3, 
+                'size' => 5, 
                 'maxLength' => 2,
                 'onchange' => CHtml::ajax(array(
                     'type' => 'POST',
@@ -180,8 +183,9 @@
     
     <tr style="background-color: aquamarine">
         <td style="text-align: right; font-weight: bold" colspan="7">
-            PPh 2% &nbsp;
-            <?php echo CHtml::activeCheckBox($purchaseItem->header, 'is_tax_income',array(
+            PPh <?php echo CHtml::activeTextField($purchaseItem->header, "tax_income_percentage",array(
+                'size' => 5, 
+                'maxLength' => 10,
                 'onchange' => CHtml::ajax(array(
                     'type' => 'POST',
                     'dataType' => 'JSON',
@@ -191,7 +195,7 @@
                         $("#grand_total").html(data.grandTotal);
                     }',
                 )),
-            )); ?>
+            )); ?>% &nbsp;
         </td>
         <td style="text-align: right; font-weight: bold">
             <span id="tax_income">

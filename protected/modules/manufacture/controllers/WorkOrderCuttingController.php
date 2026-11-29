@@ -20,7 +20,7 @@ class WorkOrderCuttingController extends Controller {
             }
         }
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('workOrderCreate') || Yii::app()->user->checkAccess('workOrderEdit'))) {
+            if (!(Yii::app()->user->checkAccess('workOrderCreate') || Yii::app()->user->checkAccess('workOrderEdit') || Yii::app()->user->checkAccess('workOrderView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

@@ -25,11 +25,14 @@ class PurchaseItem extends CComponent {
     }
 
     public function addDetail($id) {
-        $item = Item::model()->findByPk($id);
+        $requestItemDetail = RequestItemDetail::model()->findByPk($id);
 
-        if ($item !== null) {
+        if ($requestItemDetail !== null) {
             $detail = new PurchaseItemDetail();
-            $detail->item_id = $item->id;
+            $detail->item_id = $requestItemDetail->item_id;
+            $detail->request_item_detail_id = $id;
+            $detail->quantity = $requestItemDetail->quantity;
+            $detail->is_service_category = $requestItemDetail->item->itemCategory->is_service_category;
             $this->details[] = $detail;
         }
     }
@@ -95,6 +98,9 @@ class PurchaseItem extends CComponent {
 
     public function flush() {
         //save header
+        $this->header->payment_period = $this->header->getPaymentPeriod();
+        $this->header->is_tax = $this->header->tax_percentage > 0 ? 1 : 0;
+        $this->header->is_tax_income = $this->header->tax_income_percentage > 0 ? 1 : 0;
         $valid = $this->header->save(false);
 
         //save details
@@ -140,11 +146,19 @@ class PurchaseItem extends CComponent {
     }
 
     public function getCalculatedTaxIncome() {
-        return ((int)$this->header->is_tax_income === 1) ? $this->getTotalBeforeTax() * .003 : 0.00;
+        $taxIncomeAmount = '0.00'; 
+        
+        foreach ($this->details as $detail) {
+            if ($detail->is_service_category == 1) {
+                $taxIncomeAmount += $detail->getReportTotalAfterDiscountItem() * $this->header->tax_income_percentage / 100;
+            }
+        }
+        
+        return $taxIncomeAmount;
     }
 
     public function getGrandTotal() {
-        return $this->getTotalBeforeTax() + $this->getCalculatedTax() + $this->getCalculatedTaxIncome() - $this->header->expense_amount;
+        return $this->getTotalBeforeTax() + $this->getCalculatedTax() - $this->getCalculatedTaxIncome() - $this->header->expense_amount;
     }
 
 }

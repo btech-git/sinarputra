@@ -12,18 +12,19 @@ class ItemCategoryController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('purchaseCreateMaster'))
+            if (!Yii::app()->user->checkAccess('masterItemCategoryCreate')) {
                 $this->redirect(array('/site/login'));
+            }
         } 
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('purchaseEditMaster'))
-                $this->redirect(array('/site/login'));            
+            if (!Yii::app()->user->checkAccess('masterItemCategoryEdit')) {
+                $this->redirect(array('/site/login'));
+            }
         } 
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('purchaseCreateMaster') || 
-            Yii::app()->user->checkAccess('purchaseEditMaster') || 
-            Yii::app()->user->checkAccess('purchaseViewMaster')))
-                $this->redirect(array('/site/login'));            
+            if (!(Yii::app()->user->checkAccess('masterItemCategoryCreate') || Yii::app()->user->checkAccess('masterItemCategoryEdit') || Yii::app()->user->checkAccess('masterItemCategoryView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

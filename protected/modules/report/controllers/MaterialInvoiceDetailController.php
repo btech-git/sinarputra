@@ -4,13 +4,13 @@ class MaterialInvoiceDetailController extends Controller {
 
     public function filters() {
         return array(
-//            'access',
+            'access',
         );
     }
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('saleInvoiceReport'))) {
+            if (!(Yii::app()->user->checkAccess('saleInvoiceReportView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

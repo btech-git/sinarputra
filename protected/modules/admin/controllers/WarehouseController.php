@@ -12,18 +12,19 @@ class WarehouseController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('accountingCreateMaster'))
+            if (!Yii::app()->user->checkAccess('masterWarehouseCreate')) {
                 $this->redirect(array('/site/login'));
+            }
         } 
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('accountingEditMaster'))
-                $this->redirect(array('/site/login'));            
+            if (!Yii::app()->user->checkAccess('masterWarehouseEdit')) {
+                $this->redirect(array('/site/login'));
+            }
         } 
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('accountingCreateMaster') || 
-            Yii::app()->user->checkAccess('accountingEditMaster') || 
-            Yii::app()->user->checkAccess('accountingViewMaster')))
-                $this->redirect(array('/site/login'));            
+            if (!(Yii::app()->user->checkAccess('masterWarehouseCreate') || Yii::app()->user->checkAccess('masterWarehouseEdit') || Yii::app()->user->checkAccess('masterWarehouseView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

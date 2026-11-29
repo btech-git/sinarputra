@@ -10,16 +10,17 @@ class QuotationController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('quotationReport')))
+            if (!(Yii::app()->user->checkAccess('quotationReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
         $quotationHeader = Search::bind(new QuotationHeader('search'), isset($_GET['QuotationHeader']) ? $_GET['QuotationHeader'] : array());
 
@@ -68,8 +69,8 @@ class QuotationController extends Controller {
     }
 
     protected function saveToExcel($quotationSummary, $startDate, $endDate) {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
 //        $startDate = (empty($startDate)) ? date('Y-m-d') : $startDate;
 //        $endDate = (empty($endDate)) ? date('Y-m-d') : $endDate;

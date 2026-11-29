@@ -10,8 +10,9 @@ class PurchaseReceiptSupplierController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('purchaseReceiptReport')))
+            if (!(Yii::app()->user->checkAccess('purchaseReceiptReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

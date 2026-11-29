@@ -10,27 +10,28 @@ class QuotationController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('quotationCreate')))
+            if (!(Yii::app()->user->checkAccess('quotationCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('quotationEdit')))
+            if (!(Yii::app()->user->checkAccess('quotationEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'admin'
-            || $filterChain->action->id === 'memo'
-            || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('quotationCreate') || Yii::app()->user->checkAccess('quotationEdit')))
+        if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
+            if (!(Yii::app()->user->checkAccess('quotationCreate') || Yii::app()->user->checkAccess('quotationEdit') || Yii::app()->user->checkAccess('quotationView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $quotation = new Quotation(new QuotationHeader(), array(), array());
-        else {
+        } else {
             $quotationHeader = $this->loadModel($id);
             $quotation = new Quotation($quotationHeader, $quotationHeader->quotationDetailProducts, $quotationHeader->quotationDetailServices);
         }
@@ -40,8 +41,10 @@ class QuotationController extends Controller {
 
     public function loadModel($id) {
         $model = QuotationHeader::model()->resetScope()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 
@@ -52,35 +55,37 @@ class QuotationController extends Controller {
         
         if (isset($_POST['QuotationDetailProduct'])) {
             foreach ($_POST['QuotationDetailProduct'] as $i => $item) {
-                if (isset($quotation->quotationDetailProducts[$i]))
+                if (isset($quotation->quotationDetailProducts[$i])) {
                     $quotation->quotationDetailProducts[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new QuotationDetailProduct();
                     $detail->attributes = $item;
                     $quotation->quotationDetailProducts[] = $detail;
                 }
             }
-            if (count($_POST['QuotationDetailProduct']) < count($quotation->quotationDetailProducts))
+            if (count($_POST['QuotationDetailProduct']) < count($quotation->quotationDetailProducts)) {
                 array_splice($quotation->quotationDetailProducts, $i + 1);
-        }
-        else
+            }
+        } else {
             $quotation->quotationDetailProducts = array();
+        }
 
         if (isset($_POST['QuotationDetailService'])) {
             foreach ($_POST['QuotationDetailService'] as $i => $item) {
-                if (isset($quotation->quotationDetailServices[$i]))
+                if (isset($quotation->quotationDetailServices[$i])) {
                     $quotation->quotationDetailServices[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new QuotationDetailService();
                     $detail->attributes = $item;
                     $quotation->quotationDetailServices[] = $detail;
                 }
             }
-            if (count($_POST['QuotationDetailService']) < count($quotation->quotationDetailServices))
+            if (count($_POST['QuotationDetailService']) < count($quotation->quotationDetailServices)) {
                 array_splice($quotation->quotationDetailServices, $i + 1);
-        }
-        else
+            }
+        } else {
             $quotation->quotationDetailServices = array();
+        }
     }
 
     public function actionCreate() {

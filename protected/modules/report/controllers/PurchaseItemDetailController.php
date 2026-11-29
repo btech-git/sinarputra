@@ -85,74 +85,86 @@ class PurchaseItemDetailController extends Controller {
         $worksheet = $objPHPExcel->setActiveSheetIndex(0);
         $worksheet->setTitle('Laporan Pembelian Penunjang');
 
-        $worksheet->mergeCells('A1:S1');
-        $worksheet->mergeCells('A2:S2');
-        $worksheet->mergeCells('A3:S3');
+        $worksheet->mergeCells('A1:Y1');
+        $worksheet->mergeCells('A2:Y2');
+        $worksheet->mergeCells('A3:Y3');
         
-        $worksheet->getStyle('A1:S5')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
-        $worksheet->getStyle('A1:S5')->getFont()->setBold(true);
+        $worksheet->getStyle('A1:Y5')->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_CENTER);
+        $worksheet->getStyle('A1:Y5')->getFont()->setBold(true);
         
         $worksheet->setCellValue('A1', 'Sinar Putra Metalindo');
         $worksheet->setCellValue('A2', 'Laporan Pembelian Penunjang');
         $worksheet->setCellValue('A3', Yii::app()->dateFormatter->format('d MMMM yyyy', $startDate) . ' - ' . Yii::app()->dateFormatter->format('d MMMM yyyy', $endDate));
 
-        $worksheet->getStyle("A5:S5")->getBorders()->getBottom()->setBorderStyle(PHPExcel_Style_Border::BORDER_THICK);
-        $worksheet->getStyle("A5:S5")->getBorders()->getTop()->setBorderStyle(PHPExcel_Style_Border::BORDER_THICK);
+        $worksheet->getStyle("A5:Y5")->getBorders()->getBottom()->setBorderStyle(PHPExcel_Style_Border::BORDER_THICK);
+        $worksheet->getStyle("A5:Y5")->getBorders()->getTop()->setBorderStyle(PHPExcel_Style_Border::BORDER_THICK);
         
         $worksheet->setCellValue('A5', 'Tanggal');
-        $worksheet->setCellValue('B5', 'Pembelian #');
-        $worksheet->setCellValue('C5', 'Supplier');
-        $worksheet->setCellValue('D5', 'Nama Barang');
-        $worksheet->setCellValue('E5', 'Deskripsi');
-        $worksheet->setCellValue('F5', 'Kategori');
-        $worksheet->setCellValue('G5', 'Qty PO');
-        $worksheet->setCellValue('H5', 'Qty Terima');
-        $worksheet->setCellValue('I5', 'Outstanding');
-        $worksheet->setCellValue('J5', 'Satuan');
-        $worksheet->setCellValue('K5', 'Harga Satuan');
-        $worksheet->setCellValue('L5', 'Discount');
-        $worksheet->setCellValue('M5', 'DPP');
-        $worksheet->setCellValue('N5', 'PPN');
-        $worksheet->setCellValue('O5', 'Total');
-        $worksheet->setCellValue('P5', 'Catatan');
-        $worksheet->setCellValue('Q5', 'Tgl Dibutuhkan');
-        $worksheet->setCellValue('R5', 'Tgl Terima');
-        $worksheet->setCellValue('S5', 'User');
+        $worksheet->setCellValue('B5', 'PO #');
+        $worksheet->setCellValue('C5', 'Divisi');
+        $worksheet->setCellValue('D5', 'Payment');
+        $worksheet->setCellValue('E5', 'Supplier');
+        $worksheet->setCellValue('F5', 'Nama Barang');
+        $worksheet->setCellValue('G5', 'Ukuran/Type');
+        $worksheet->setCellValue('H5', 'Kategori');
+        $worksheet->setCellValue('I5', 'Qty PO');
+        $worksheet->setCellValue('J5', 'Qty Terima');
+        $worksheet->setCellValue('K5', 'Outstanding');
+        $worksheet->setCellValue('L5', 'Satuan');
+        $worksheet->setCellValue('M5', 'Berat');
+        $worksheet->setCellValue('N5', 'Harga Satuan');
+        $worksheet->setCellValue('O5', 'Jumlah');
+        $worksheet->setCellValue('P5', 'Discount');
+        $worksheet->setCellValue('Q5', 'DPP');
+        $worksheet->setCellValue('R5', 'PPN');
+        $worksheet->setCellValue('S5', 'PPH');
+        $worksheet->setCellValue('T5', 'Total');
+        $worksheet->setCellValue('U5', 'Tgl Dibutuhkan');
+        $worksheet->setCellValue('V5', 'Tgl Terima');
+        $worksheet->setCellValue('W5', 'Catatan');
+        $worksheet->setCellValue('X5', 'Keterangan');
+        $worksheet->setCellValue('Y5', 'User');
 
         $counter = 6;
 
+        $totalPriceSum = '0.00';
         foreach ($purchaseItemDetailSummary->dataProvider->data as $header) {
             foreach ($header->purchaseItemDetails as $detail) {
+                $totalPrice = CHtml::value($detail, 'reportTotalAfterTaxItem');
                 $worksheet->setCellValue("A{$counter}", $header->date);
                 $worksheet->setCellValue("B{$counter}", $header->getCodeNumber(PurchaseItemHeader::CN_CONSTANT));
-                $worksheet->setCellValue("C{$counter}", CHtml::value($header, 'supplier.company'));
-                $worksheet->setCellValue("D{$counter}", CHtml::value($detail, 'item.name'));
-                $worksheet->setCellValue("E{$counter}", CHtml::value($detail, 'item.description'));
-                $worksheet->setCellValue("F{$counter}", CHtml::value($detail, 'item.itemCategory.name'));
-                $worksheet->setCellValue("G{$counter}", CHtml::value($detail, 'quantity'));
-                $worksheet->setCellValue("H{$counter}", CHtml::value($detail, 'totalReceived'));
-                $worksheet->setCellValue("I{$counter}", CHtml::value($detail, 'remainingQuantity'));
-                $worksheet->setCellValue("J{$counter}", CHtml::value($detail,'item.unit.name'));
-                $worksheet->setCellValue("K{$counter}", CHtml::value($detail, 'unit_price'));
-                $worksheet->setCellValue("L{$counter}", CHtml::value($detail, 'discount_amount'));
-                $worksheet->setCellValue("M{$counter}", CHtml::value($detail, 'reportTotalAfterDiscountItem'));
-                $worksheet->setCellValue("N{$counter}", CHtml::value($detail, 'reportTaxItem'));
-                $worksheet->setCellValue("O{$counter}", CHtml::value($detail, 'reportTotalAfterTaxItem'));
-                $worksheet->setCellValue("P{$counter}", CHtml::value($header, 'note'));
-                $worksheet->setCellValue("Q{$counter}", CHtml::value($header, 'estimate_receive_date'));
-                $worksheet->setCellValue("R{$counter}", empty($header->receiveItemHeaders) ? '' : $header->receiveItemHeaders[0]->date);
-                $worksheet->setCellValue("S{$counter}", CHtml::value($header,'admin.name'));
+                $worksheet->setCellValue("E{$counter}", CHtml::value($header, 'supplier.company'));
+                $worksheet->setCellValue("F{$counter}", CHtml::value($detail, 'item.name'));
+                $worksheet->setCellValue("G{$counter}", CHtml::value($detail, 'item.description'));
+                $worksheet->setCellValue("H{$counter}", CHtml::value($detail, 'item.itemCategory.name'));
+                $worksheet->setCellValue("I{$counter}", CHtml::value($detail, 'quantity'));
+                $worksheet->setCellValue("J{$counter}", CHtml::value($detail, 'totalReceived'));
+                $worksheet->setCellValue("K{$counter}", CHtml::value($detail, 'remainingQuantity'));
+                $worksheet->setCellValue("L{$counter}", CHtml::value($detail, 'item.unit.name'));
+                $worksheet->setCellValue("N{$counter}", CHtml::value($detail, 'unit_price'));
+                $worksheet->setCellValue("O{$counter}", CHtml::value($detail, 'total'));
+                $worksheet->setCellValue("P{$counter}", CHtml::value($detail, 'discount_amount'));
+                $worksheet->setCellValue("Q{$counter}", CHtml::value($detail, 'reportTotalAfterDiscountItem'));
+                $worksheet->setCellValue("R{$counter}", CHtml::value($detail, 'reportTaxItem'));
+                $worksheet->setCellValue("S{$counter}", CHtml::value($detail, 'reportTaxService'));
+                $worksheet->setCellValue("T{$counter}", $totalPrice);
+                $worksheet->setCellValue("U{$counter}", CHtml::value($header, 'estimate_receive_date'));
+                $worksheet->setCellValue("V{$counter}", $header->getReceiveDates());
+                $worksheet->setCellValue("W{$counter}", CHtml::value($header, 'note'));
+                $worksheet->setCellValue("Y{$counter}", CHtml::value($header,'admin.name'));
+                
+                $totalPriceSum += $totalPrice;
                 $counter++;
             }
 
         }
         
-        $worksheet->getStyle("A{$counter}:S{$counter}")->getFont()->setBold(true);
-        $worksheet->getStyle("A{$counter}:S{$counter}")->getBorders()->getTop()->setBorderStyle(PHPExcel_Style_Border::BORDER_THICK);
-        $worksheet->getStyle("J{$counter}:S{$counter}")->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_RIGHT);
+        $worksheet->getStyle("A{$counter}:Y{$counter}")->getFont()->setBold(true);
+        $worksheet->getStyle("A{$counter}:Y{$counter}")->getBorders()->getTop()->setBorderStyle(PHPExcel_Style_Border::BORDER_THICK);
+        $worksheet->getStyle("J{$counter}:Y{$counter}")->getAlignment()->setHorizontal(PHPExcel_Style_Alignment::HORIZONTAL_RIGHT);
         
-        $worksheet->setCellValue("N{$counter}", 'Total Pembelian ');
-        $worksheet->setCellValue("O{$counter}", Yii::app()->numberFormatter->format('#,##0', CHtml::encode($this->reportGrandTotal($purchaseItemDetailSummary->dataProvider))));
+        $worksheet->setCellValue("S{$counter}", 'Total Pembelian ');
+        $worksheet->setCellValue("T{$counter}", $totalPriceSum);
 
         $counter++;
 

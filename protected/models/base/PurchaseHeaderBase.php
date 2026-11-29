@@ -32,6 +32,7 @@
  * @property string $updated_datetime
  * @property string $expense_amount
  * @property integer $account_id_expense
+ * @property string $tax_income_percentage
  *
  * @property PurchaseDetail[] $purchaseDetails
  * @property PurchaseDetailService[] $purchaseDetailServices
@@ -56,9 +57,10 @@ class PurchaseHeaderBase extends MonthlyTransactionActiveRecord {
             array('cn_ordinal, cn_month, cn_year, date, supplier_id, currency_id, admin_id, admin_purchasing_id, admin_accounting_id, admin_finance_id', 'required'),
             array('cn_ordinal, cn_month, cn_year, delivery_period, payment_period, valid_period, supplier_id, currency_id, admin_id, is_import, is_tax, is_tax_income, is_confirmed, is_service, is_inactive, tax_percentage, admin_purchasing_id, admin_accounting_id, admin_finance_id, admin_id_updated, account_id_expense', 'numerical', 'integerOnly' => true),
             array('discount, downpayment, exchange_rate, expense_amount', 'length', 'max' => 18),
+            array('tax_income_percentage', 'length', 'max' => 10),
             array('estimate_receive_date, note, created_datetime, updated_datetime', 'safe'),
             // The following rule is used by search().
-            array('id, cn_ordinal, cn_month, cn_year, date, estimate_receive_date, discount, downpayment, exchange_rate, note, delivery_period, payment_period, valid_period, supplier_id, currency_id, admin_id, is_import, is_tax, is_tax_income, is_confirmed, is_service, is_inactive, tax_percentage, admin_purchasing_id, admin_accounting_id, admin_finance_id, created_datetime, admin_id_updated, updated_datetime, expense_amount, account_id_expense', 'safe', 'on' => 'search'),
+            array('id, cn_ordinal, cn_month, cn_year, date, estimate_receive_date, discount, downpayment, exchange_rate, note, delivery_period, payment_period, valid_period, supplier_id, currency_id, admin_id, is_import, is_tax, is_tax_income, is_confirmed, is_service, is_inactive, tax_percentage, admin_purchasing_id, admin_accounting_id, admin_finance_id, created_datetime, admin_id_updated, updated_datetime, expense_amount, account_id_expense, tax_income_percentage', 'safe', 'on' => 'search'),
         );
     }
 
@@ -148,6 +150,7 @@ class PurchaseHeaderBase extends MonthlyTransactionActiveRecord {
         $criteria->compare('t.updated_datetime', $this->updated_datetime, true);
         $criteria->compare('t.expense_amount', $this->expense_amount, true);
         $criteria->compare('t.account_id_expense', $this->account_id_expense);
+        $criteria->compare('t.tax_income_percentage', $this->tax_income_percentage);
 
         return new CActiveDataProvider($this, array(
             'criteria' => $criteria,

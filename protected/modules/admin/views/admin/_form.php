@@ -16,20 +16,20 @@ Yii::app()->clientScript->registerScript('userRoles', "
     }
 
     $(document).ready(function(){
-        checkRoles(0, 1, 162);
+        checkRoles(0, 1, 169);
         checkRoles(1, 10, 16);
         checkRoles(2, 17, 26);
         checkRoles(3, 27, 44);
-        checkRoles(4, 45, 53);
-        checkRoles(5, 54, 63);
-        checkRoles(6, 64, 84);
-        checkRoles(7, 85, 108);
-        checkRoles(8, 109, 132);
-        checkRoles(9, 133, 162);
+        checkRoles(4, 45, 59);
+        checkRoles(5, 60, 66);
+        checkRoles(6, 67, 87);
+        checkRoles(7, 88, 118);
+        checkRoles(8, 119, 148);
+        checkRoles(9, 149, 169);
     });
 
     $('#" . CHtml::activeId($model, 'roles') . "_0').click(function(){
-        checkRoles(0, 1, 162);
+        checkRoles(0, 1, 169);
     });
 
     $('#" . CHtml::activeId($model, 'roles') . "_1').click(function(){
@@ -45,27 +45,27 @@ Yii::app()->clientScript->registerScript('userRoles', "
     });
 
     $('#" . CHtml::activeId($model, 'roles') . "_4').click(function(){
-        checkRoles(4, 45, 53);
+        checkRoles(4, 45, 59);
     });
 
     $('#" . CHtml::activeId($model, 'roles') . "_5').click(function(){
-        checkRoles(5, 54, 63);
+        checkRoles(5, 60, 66);
     });
 
     $('#" . CHtml::activeId($model, 'roles') . "_6').click(function(){
-        checkRoles(6, 64, 84);
+        checkRoles(6, 67, 87);
     });
 
     $('#" . CHtml::activeId($model, 'roles') . "_7').click(function(){
-        checkRoles(7, 85, 108);
+        checkRoles(7, 88, 118);
     });
 
     $('#" . CHtml::activeId($model, 'roles') . "_8').click(function(){
-        checkRoles(8, 109, 132);
+        checkRoles(8, 119, 148);
     });
 
     $('#" . CHtml::activeId($model, 'roles') . "_9').click(function(){
-        checkRoles(9, 133, 162);
+        checkRoles(9, 149, 169);
     });
 ");
 ?>

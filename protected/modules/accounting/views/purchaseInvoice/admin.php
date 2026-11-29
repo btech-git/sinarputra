@@ -71,25 +71,25 @@
             'htmlOptions' => array('style' => 'width: 200px'),
         ),
         array(
-            'header' => 'Tanggal',
-            'name' => 'date',
-            'filter' => false,
-            'value' => 'Yii::app()->dateFormatter->format("d MMMM yyyy", $data->date)'
+            'header' => 'Dok/Inv #',
+            'name' => 'supplier_document_number',
+            'value' => '$data->supplier_document_number',
         ),
         array(
-            'header' => 'Penerimaan',
+            'header' => 'Tanggal Dok/Inv',
+            'name' => 'supplier_invoice_date',
             'filter' => false,
-            'value' => 'empty($data->receiveItemHeader) ? $data->receiveHeader->getCodeNumber(ReceiveHeader::CN_CONSTANT) : $data->receiveItemHeader->getCodeNumber(ReceiveItemHeader::CN_CONSTANT)'
-        ),
-        array(
-            'header' => 'PO #',
-            'filter' => false,
-            'value' => 'empty($data->receiveItemHeader) ? "" : $data->receiveItemHeader->purchaseItemHeader->getCodeNumber(PurchaseItemHeader::CN_CONSTANT)'
+            'value' => 'Yii::app()->dateFormatter->format("d MMM yyyy", $data->supplier_invoice_date)'
         ),
         array(
             'header' => 'Supplier',
             'filter' => CHtml::textField('SupplierCompany', $supplierCompany, array('maxLength' => 60, 'size' => 10)),
             'value' => '$data->supplier->company',
+        ),
+        array(
+            'header' => 'F. Pajak #',
+            'filter' => false,
+            'value' => '$data->supplier_invoice_tax_number',
         ),
         array(
             'header' => 'Total',
@@ -99,7 +99,12 @@
                 'style' => 'text-align: right',
             ),
         ),
-        'note',
+        array(
+            'header' => 'Catatan',
+            'name' => 'note',
+            'filter' => false,
+            'value' => 'substr($data->note, 0, 100)',
+        ),
         array(
             'name' => 'is_inactive',
             'header' => 'Status', 

@@ -10,25 +10,25 @@ class InventoryController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('inventoryReport')))
+            if (!(Yii::app()->user->checkAccess('monitoringStockReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
         $inventory = Search::bind(new Inventory('search'), isset($_GET['Inventory']) ? $_GET['Inventory'] : array());
 
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
         $pageSize = (isset($_GET['PageSize'])) ? $_GET['PageSize'] : '';
         $currentPage = (isset($_GET['page'])) ? $_GET['page'] : '';
         $currentSort = (isset($_GET['sort'])) ? $_GET['sort'] : '';
-        //$status = (isset($_GET['Status'])) ? $_GET['Status'] : '';
         $customerId = (isset($_GET['customerId'])) ? $_GET['customerId'] : '';
 
         $inventorySummary = new InventorySummary($inventory->search());
@@ -39,7 +39,6 @@ class InventoryController extends Controller {
             'startDate' => $startDate,
             'endDate' => $endDate,
             'customerId' => $customerId,
-                //'status' => $status
         );
         $inventorySummary->setupFilter($filters);
 
@@ -54,28 +53,23 @@ class InventoryController extends Controller {
             'endDate' => $endDate,
             'currentSort' => $currentSort,
             'customerId' => $customerId,
-                //'status' => $status
         ));
     }
 
     protected function reportGrandTotal($dataProvider) {
         $grandTotal = 0.00;
 
-        foreach ($dataProvider->data as $data)
+        foreach ($dataProvider->data as $data) {
             $grandTotal += $data->grandTotalTransaction;
+        }
 
         return $grandTotal;
     }
 
     protected function saveToExcel($inventorySummary, $startDate, $endDate) {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
-        $startDate = (empty($startDate)) ? date('Y-m-d') : $startDate;
-        $endDate = (empty($endDate)) ? date('Y-m-d') : $endDate;
-        $startDate = Yii::app()->dateFormatter->format('d MMMM yyyy', $startDate);
-        $endDate = Yii::app()->dateFormatter->format('d MMMM yyyy', $endDate);
-
         spl_autoload_unregister(array('YiiBase', 'autoload'));
         include_once Yii::getPathOfAlias('ext.phpexcel.Classes') . DIRECTORY_SEPARATOR . 'PHPExcel.php';
         spl_autoload_register(array('YiiBase', 'autoload'));
@@ -96,7 +90,7 @@ class InventoryController extends Controller {
         $worksheet->getStyle('A1:S3')->getFont()->setBold(true);
         $worksheet->setCellValue('A1', 'Sinar Putra System');
         $worksheet->setCellValue('A2', 'Laporan Inventory');
-        $worksheet->setCellValue('A3', $startDate . ' - ' . $endDate);
+        $worksheet->setCellValue('A3', Yii::app()->dateFormatter->format('d MMMM yyyy', $startDate) . ' - ' . Yii::app()->dateFormatter->format('d MMMM yyyy', $endDate));
 
         $worksheet->mergeCells('A4:S4');
         //$worksheet->mergeCells('A5:K5');
@@ -135,13 +129,9 @@ class InventoryController extends Controller {
             $worksheet->setCellValue("C{$counter}", CHtml::encode(CHtml::value($header, 'customer.company')));
             $worksheet->setCellValue("D{$counter}", CHtml::encode(CHtml::value($header, 'customer_order_number')));
             $worksheet->setCellValue("E{$counter}", CHtml::encode(CHtml::value($header, 'note')));
-                    
 
             $counter++;
-
-            
         }
-
 
         $counter++;
 
@@ -160,5 +150,4 @@ class InventoryController extends Controller {
 
         Yii::app()->end();
     }
-
 }

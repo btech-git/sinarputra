@@ -12,21 +12,17 @@ class EmployeeController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('hrgaCreateMaster')) {
+            if (!Yii::app()->user->checkAccess('masterEmployeeCreate')) {
                 $this->redirect(array('/site/login'));
             }
         } 
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('hrgaEditMaster')) {
+            if (!Yii::app()->user->checkAccess('masterEmployeeEdit')) {
                 $this->redirect(array('/site/login'));            
             }
         } 
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(
-                Yii::app()->user->checkAccess('hrgaCreateMaster') || 
-                Yii::app()->user->checkAccess('hrgaEditMaster') || 
-                Yii::app()->user->checkAccess('hrgaViewMaster')
-            )) {
+            if (!(Yii::app()->user->checkAccess('masterEmployeeCreate') || Yii::app()->user->checkAccess('masterEmployeeEdit') || Yii::app()->user->checkAccess('masterEmployeeView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

@@ -10,8 +10,9 @@ class ProductionOutstandingController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('workOrderReport')))
+            if (!(Yii::app()->user->checkAccess('productionOutstandingCuttingReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

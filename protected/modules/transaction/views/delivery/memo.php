@@ -80,16 +80,16 @@ Yii::app()->clientScript->registerCss('memo', '
 
         </div>
 
-        <table width="100%">
+        <table width="99%">
             <tr>
-                <td style="border-left: 2px solid;border-top: 2px solid;width:12%;">Kepada Yth</td>
+                <td style="border-left: 2px solid;border-top: 2px solid;width:23%;">Kepada Yth</td>
                 <td style="border-top: 2px solid;width:2%;">:</td>
-                <td style="border-top: 2px solid; width:38%;">
+                <td style="border-top: 2px solid;">
                     <?php echo CHtml::encode(CHtml::value($delivery, 'workOrderCuttingHeader.saleHeader.customer.company')); ?>
                 </td>
-                <td style="border-left: 2px solid;border-top: 2px solid; width:15%">Tanggal</td>
+                <td style="border-left: 2px solid;border-top: 2px solid; width:20%">Tanggal</td>
                 <td style="border-top: 2px solid;width:2%">:</td>
-                <td style="border-right: 2px solid;border-top: 2px solid; width:33%;">
+                <td style="border-right: 2px solid;border-top: 2px solid; width:20%;">
                     <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($delivery, 'date')))); ?>
                 </td>
             </tr>
@@ -115,12 +115,12 @@ Yii::app()->clientScript->registerCss('memo', '
                 </td>
             </tr>
             <tr>
-                <td style="border-left: 2px solid;border-top: 2px solid;width:10%;">Remark C3 / Sales Order</td>
-                <td style="border-top: 2px solid;width:2%;">:</td>
-                <td style="border-top: 2px solid; width:38%;">
+                <td style="border-left: 2px solid; border-top: 2px solid; border-bottom: 2px solid;">Remark C3 / Sales Order</td>
+                <td style="border-top: 2px solid; border-bottom: 2px solid;">:</td>
+                <td style="border-top: 2px solid; border-bottom: 2px solid;">
                     <?php echo CHtml::encode(CHtml::value($delivery, 'workOrderCuttingHeader.saleHeader.note')); ?>
                 </td>
-                <td style="border-left: 2px solid;border-bottom: 2px solid;">No. SPK</td>
+                <td style="border-left: 2px solid; border-bottom: 2px solid;">No. SPK</td>
                 <td style="border-bottom: 2px solid;">:</td>
                 <td style="border-right: 2px solid;border-bottom: 2px solid;">
                     <?php echo CHtml::encode($delivery->workOrderCuttingHeader->getCodeNumber(WorkOrderCuttingHeader::CN_CONSTANT)); ?>

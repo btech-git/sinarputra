@@ -10,7 +10,7 @@ class JournalVoucherController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create' || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('adjustmentCreate'))) {
+            if (!(Yii::app()->user->checkAccess('journalVoucherCreate') || Yii::app()->user->checkAccess('journalVoucherView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

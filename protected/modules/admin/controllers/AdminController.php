@@ -6,18 +6,25 @@ class AdminController extends CrudController {
 
     public function filters() {
         return array(
-//            'access',
+            'access',
         );
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'view'
-                || $filterChain->action->id === 'create'
-                || $filterChain->action->id === 'update'
-                || $filterChain->action->id === 'delete'
-                || $filterChain->action->id === 'admin') {
-            if (!Yii::app()->user->checkAccess('master'))
+        if ($filterChain->action->id === 'create') {
+            if (!Yii::app()->user->checkAccess('masterUserCreate')) {
                 $this->redirect(array('/site/login'));
+            }
+        }
+        if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
+            if (!Yii::app()->user->checkAccess('masterUserEdit')) {
+                $this->redirect(array('/site/login'));
+            }
+        }
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('masterUserCreate') || Yii::app()->user->checkAccess('masterUserEdit') || Yii::app()->user->checkAccess('masterUserView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

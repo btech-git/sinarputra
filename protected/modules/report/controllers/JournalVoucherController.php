@@ -10,16 +10,17 @@ class JournalVoucherController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('finance')))
+            if (!(Yii::app()->user->checkAccess('journalVoucherReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
         $journalVoucherHeader = Search::bind(new JournalVoucherHeader('search'), isset($_GET['JournalVoucherHeader']) ? $_GET['JournalVoucherHeader'] : array());
 
@@ -43,5 +44,4 @@ class JournalVoucherController extends Controller {
             'currentSort' => $currentSort,
         ));
     }
-
 }

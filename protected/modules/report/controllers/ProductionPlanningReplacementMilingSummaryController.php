@@ -10,16 +10,17 @@ class ProductionPlanningReplacementMilingSummaryController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('ppcMilingReport')))
+            if (!(Yii::app()->user->checkAccess('productionCuttingReportView') || Yii::app()->user->checkAccess('productionPlanningMilingReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
         $productionPlanningMiling = Search::bind(new ProductionPlanningMilingHeader('search'), isset($_GET['ProductionPlanningMilingHeader']) ? $_GET['ProductionPlanningMilingHeader'] : array());
 

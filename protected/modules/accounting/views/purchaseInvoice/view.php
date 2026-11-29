@@ -14,16 +14,44 @@ $this->breadcrumbs = array(
             'value' => $transactionNumber,
         ),
         array(
-            'label' => 'Tanggal',
+            'label' => 'Tanggal Transaksi',
             'value' => Yii::app()->dateFormatter->format("d MMMM yyyy", $model->date),
+        ),
+        array(
+            'label' => 'Material / Barang Penunjang',
+            'value' => CHtml::encode(CHtml::value($model, 'purchasingStatus')),
+        ),
+        array(
+            'label' => 'Supplier',
+            'value' => CHtml::encode(CHtml::value($model, 'supplier.company')),
+        ),
+        array(
+            'label' => 'TOP (days)',
+            'value' => CHtml::encode(CHtml::value($model, 'supplier.invoice_due_days')),
+        ),
+        array(
+            'label' => 'No. Dok / Inv',
+            'value' => CHtml::encode(CHtml::value($model, 'supplier_document_number')),
+        ),
+        array(
+            'label' => 'Tanggal Dok / Inv',
+            'value' => Yii::app()->dateFormatter->format("d MMMM yyyy", $model->supplier_invoice_date),
+        ),
+        array(
+            'label' => 'F. Pajak #',
+            'value' => CHtml::encode(CHtml::value($model, 'supplier_invoice_tax_number')),
         ),
         array(
             'label' => 'Penerimaan #',
             'value' => isset($model->receiveHeader) ? $model->receiveHeader->getCodeNumber(ReceiveHeader::CN_CONSTANT) : $model->receiveItemHeader->getCodeNumber(ReceiveItemHeader::CN_CONSTANT)
         ),
         array(
-            'label' => 'Supplier',
-            'value' => isset($model->receiveHeader) ? $model->receiveHeader->supplier->company : $model->receiveItemHeader->purchaseItemHeader->supplier->company,
+            'label' => 'Tanggal Terima',
+            'value' => Yii::app()->dateFormatter->format("d MMMM yyyy", isset($model->receiveHeader) ? $model->receiveHeader->date : $model->receiveItemHeader->date),
+        ),
+        array(
+            'label' => 'Note Penerimaan',
+            'value' => isset($model->receiveHeader) ? $model->receiveHeader->note : $model->receiveItemHeader->note,
         ),
         array(
             'label' => 'Catatan',
@@ -34,7 +62,7 @@ $this->breadcrumbs = array(
 
 <?php if ($model->is_item) : ?>
     <?php $this->widget('zii.widgets.grid.CGridView', array(
-        'id' => 'purchase-return-detail-grid',
+        'id' => 'purchase-invoice-detail-grid',
         'dataProvider' => $detailsDataProvider,
         'columns' => array(
             array(
@@ -124,11 +152,7 @@ $this->breadcrumbs = array(
     <tr style="background-color: skyblue">
         <td style="font-weight: bold; width: 80%; text-align:right">Sub Total:</td>
         <td style="text-align: right; font-weight: bold">
-            <?php //if (empty($model->receiveHeader)): ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->subTotal)); ?>
-            <?php /*else: ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->receiveHeader->purchaseHeader->subTotal)); ?>
-            <?php endif;*/ ?>
+            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->subTotal)); ?>
         </td>
     </tr>
     <tr style="background-color: skyblue">
@@ -136,44 +160,53 @@ $this->breadcrumbs = array(
             Disc: <?php echo empty($model->receiveHeader) ? CHtml::encode($model->receiveItemHeader->purchaseItemHeader->discount) : 0; ?>%
         </td>
         <td style="text-align: right; font-weight: bold">
-            <?php //if (empty($model->receiveHeader)): ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->discount_amount)); ?>
-            <?php /*else: ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->receiveHeader->purchaseHeader->discountAmount)); ?>
-            <?php endif;*/ ?>
+            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->discount_amount)); ?>
         </td>
     </tr>
     <tr style="background-color: skyblue">
         <td style="font-weight: bold; width: 80%; text-align:right">PPN 11 %:</td>
         <td style="text-align: right; font-weight: bold">
-            <?php //if (empty($model->receiveHeader)): ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->calculatedTax)); ?>
-            <?php /*else: ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->receiveHeader->purchaseHeader->calculatedTax)); ?>
-            <?php endif;*/ ?>
+            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->calculatedTax)); ?>
         </td>
     </tr>
     <tr style="background-color: skyblue">
         <td style="font-weight: bold; width: 80%; text-align:right">PPh 2 %:</td>
         <td style="text-align: right; font-weight: bold">
-            <?php //if (empty($model->receiveHeader)): ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->calculatedTaxIncome)); ?>
-            <?php /*else: ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->receiveHeader->purchaseHeader->calculatedTaxIncome)); ?>
-            <?php endif;*/ ?>
+            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->calculatedTaxIncome)); ?>
         </td>
     </tr>
     <tr style="background-color: skyblue">
         <td style="font-weight: bold; width: 80%; text-align:right">Grand Total:</td>
         <td style="text-align: right; font-weight: bold">
-            <?php //if (empty($model->receiveHeader)): ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->grandTotal)); ?>
-            <?php /*else: ?>
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->receiveHeader->purchaseHeader->grandTotal)); ?>
-            <?php endif;*/ ?>
+            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->grandTotal)); ?>
         </td>
     </tr>
 </table>
+
+<br /><hr />
+
+<fieldset>
+    <legend>Attached Files</legend>
+
+    <?php if (!empty($postImages)): ?>
+        <?php foreach ($postImages as $postImage): ?>
+            <?php $src = Yii::app()->baseUrl . '/images/purchaseInvoice/' . $postImage->fullFilename; ?>
+            <?php if ($postImage->extension == 'pdf'): ?>
+                <div class="row" style="font-size: 24px; margin: 16px 0">
+                    <?php echo CHtml::link($postImage->filename, $src, array('target' => '_blank')); ?>
+                </div>
+            <?php else: ?>
+                <div class="row">
+                    <div class="small-3 columns">
+                        <div style="margin-bottom:.5rem">
+                            <?php echo CHtml::image($src, "Files # " . $postImage->id, array('width' => 500, 'height' => 300,)); ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    <?php endif; ?>
+</fieldset>
 
 <div id="link">
     <?php echo CHtml::link('Create', array('receiveList')); ?>

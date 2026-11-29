@@ -27,259 +27,274 @@ Yii::app()->clientScript->registerCss('memo', '
 ');
 ?>
 
-<div id="memoheader">
-    <div class="memo-logo"><img src="<?php echo Yii::app()->request->baseUrl; ?>/images/SPM LOGO FINAL.jpg" alt="" width="100%"/></div>
-    <div class="memo-title">
-        <div style="font-size: 16px">PT. SINAR PUTRA METALINDO</div>
-        <div style="font-size: 14px">PURCHASE ORDER</div>
-    </div>
-    <div class="clear"></div>
-</div>
+<?php $count = count($purchase->purchaseDetails); ?>
 
-<br /><br /><br /><br />
+<?php $pageSize = 20; ?>
+<?php $pageNumber = intval($count / $pageSize) + intval($count % $pageSize > 0); ?>
+<?php $pageNumber = ($pageNumber > 0) ? $pageNumber : 1; ?>
 
-<div class="memonote">
-    <div class="divtable">
-        <div class="divtablecell hcolumn1">
-            <div class="divtable">
-                <div class="divtablerow">
-                    <div class="divtablecell info hcolumn1header">PO </div>
-                    <div class="divtablecell info hcolumn1value">: <?php echo CHtml::encode($purchase->getCodeNumber(PurchaseHeader::CN_CONSTANT)); ?></div>
-                </div>
-                <div class="divtablerow">
-                    <div class="divtablecell info hcolumn1header">Tanggal</div>
-                    <div class="divtablecell info hcolumn1value">: <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($purchase, 'date')))); ?></div>
-                </div>
-                <div class="divtablerow">
-                    <div class="divtablecell info hcolumn2header">Phone</div>
-                    <div class="divtablecell info hcolumn2value">: <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.phone')); ?></div>
-                </div>
-                <div class="divtablerow">
-                    <div class="divtablecell info hcolumn2header">Fax</div>
-                    <div class="divtablecell info hcolumn2value">: <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.fax')); ?></div>
-                </div>
-            </div>
+<?php foreach (range(1, $pageNumber) as $num): ?>
+    <div id="memoheader">
+        <div class="memo-logo"><img src="<?php echo Yii::app()->request->baseUrl; ?>/images/SPM LOGO FINAL.jpg" alt="" width="100%"/></div>
+        <div class="memo-title">
+            <div style="font-size: 16px">PT. SINAR PUTRA METALINDO</div>
+            <div style="font-size: 14px">PURCHASE ORDER</div>
         </div>
-        <div class="divtablecell hcolumn2">
-            <div class="divtable">
-                <div class="divtablerow">
-                    <div class="divtablecell info hcolumn2header">Supplier</div>
-                    <div class="divtablecell info hcolumn2value" style="font-weight: bold">: <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.company')); ?></div>
-                </div>
-                <div class="divtablerow">
-                    <div class="divtablecell info hcolumn2header">Address</div>
-                    <div class="divtablecell info hcolumn2value">
-                        : 
-                        <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.address_main')); ?> 
-                        <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.address_secondary')); ?>
+        <div class="clear"></div>
+    </div>
+
+    <br /><br /><br /><br />
+
+    <div class="memonote">
+        <div class="divtable">
+            <div class="divtablecell hcolumn1">
+                <div class="divtable">
+                    <div class="divtablerow">
+                        <div class="divtablecell info hcolumn1header">PO </div>
+                        <div class="divtablecell info hcolumn1value">: <?php echo CHtml::encode($purchase->getCodeNumber(PurchaseHeader::CN_CONSTANT)); ?></div>
+                    </div>
+                    <div class="divtablerow">
+                        <div class="divtablecell info hcolumn1header">Tanggal</div>
+                        <div class="divtablecell info hcolumn1value">: <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($purchase, 'date')))); ?></div>
+                    </div>
+                    <div class="divtablerow">
+                        <div class="divtablecell info hcolumn2header">Phone</div>
+                        <div class="divtablecell info hcolumn2value">: <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.phone')); ?></div>
+                    </div>
+                    <div class="divtablerow">
+                        <div class="divtablecell info hcolumn2header">Fax</div>
+                        <div class="divtablecell info hcolumn2value">: <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.fax')); ?></div>
                     </div>
                 </div>
-                <div class="divtablerow">
-                    <div class="divtablecell info hcolumn1header">Up.</div>
-                    <div class="divtablecell info hcolumn1value">: <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.name')); ?></div>
+            </div>
+            <div class="divtablecell hcolumn2">
+                <div class="divtable">
+                    <div class="divtablerow">
+                        <div class="divtablecell info hcolumn2header">Supplier</div>
+                        <div class="divtablecell info hcolumn2value" style="font-weight: bold">
+                            : <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.company')); ?>
+                        </div>
+                    </div>
+                    <div class="divtablerow">
+                        <div class="divtablecell info hcolumn2header">Address</div>
+                        <div class="divtablecell info hcolumn2value">
+                            : 
+                            <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.address_main')); ?> 
+                            <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.address_secondary')); ?>
+                        </div>
+                    </div>
+                    <div class="divtablerow">
+                        <div class="divtablecell info hcolumn1header">Up.</div>
+                        <div class="divtablecell info hcolumn1value">: <?php echo CHtml::encode(CHtml::value($purchase, 'supplier.name')); ?></div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<br />
-<?php if ($purchase->is_service == 0): ?> 
-    <table class="memo">
-        <tr id="theader">
-            <th style="width: 3%">No.</th>
-            <th>Nama Barang</th>
-            <th style="width: 8%">Tebal/Dmtr</th>
-            <?php if ($purchase->purchaseDetails[0]->product_category_id != 2): ?>
-                <th style="width: 8%">Lebar</th>
-            <?php endif; ?>
-            <th style="width: 8%">Panjang</th>
-            <th style="width: 8%">Quantity</th>
-            <th style="width: 5%">Satuan</th>
-            <th style="width: 8%">Berat</th>
-            <th style="width: 15%">Harga</th>
-            <th style="width: 10%">Disc</th>
-            <th style="width: 15%">Total</th>
-        </tr>
-
-        <?php foreach ($purchase->purchaseDetails as $i => $detail): ?>
-            <tr class="titems">
-                <td style="text-align: center"><?php echo $i+1; ?></td>
-                <td><?php echo CHtml::encode(CHtml::value($detail, 'product_name')); ?></td>
-                <td style="text-align: right"><?php echo CHtml::encode(CHtml::value($detail, 'height')); ?></td>
-                <?php if ($detail->product_category_id != 2): ?>
-                    <td style="text-align: right"><?php echo CHtml::encode(CHtml::value($detail, 'width')); ?></td>
+    <br />
+    <?php if ($purchase->is_service == 0): ?> 
+        <table class="memo" style="width: 90%">
+            <tr id="theader">
+                <th style="width: 3%">No.</th>
+                <th>Nama Barang</th>
+                <th style="width: 8%">Tebal/Dmtr</th>
+                <?php if ($purchase->purchaseDetails[0]->product_category_id != 2): ?>
+                    <th style="width: 8%">Lebar</th>
                 <?php endif; ?>
-                <td style="text-align: right"><?php echo CHtml::encode(CHtml::value($detail, 'length')); ?></td>
-                <td style="text-align: center">
-                    <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($detail, 'quantity'))); ?>
-                </td>
-                <td style="text-align: center"><?php echo 'Pcs'; ?></td>
-                <td style="text-align: right">
-                    <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'weight'))); ?>
-                </td>
-                <td style="text-align: right">
-                    <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'unit_price'))); ?> 
-                </td>
-                <td style="text-align: right">
-                    <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'discount_amount'))); ?> 
-                </td>
-                <td style="text-align: right">
-                    <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'total'))); ?>
-                </td>
-            </tr>	
-        <?php endforeach; ?>
-        <?php for ($j = 15, $i = $i % $j + 1; $j > $i; $j--): ?>
-            <tr class="titems">
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <?php if ($detail->product_category_id != 2): ?>
+                <th style="width: 8%">Panjang</th>
+                <th style="width: 8%">Quantity</th>
+                <th style="width: 5%">Satuan</th>
+                <th style="width: 8%">Berat</th>
+                <th style="width: 15%">Harga</th>
+                <th style="width: 10%">Disc</th>
+                <th style="width: 15%">Total</th>
+            </tr>
+
+            <?php $counter = 0; ?>
+            <?php foreach ($purchase->purchaseDetails as $i => $detail): ?>
+                <?php if ($i <= $num * $pageSize - 1 && $i >= ($num - 1) * $pageSize): ?>
+                    <tr class="titems">
+                        <td style="text-align: center"><?php echo $i+1; ?></td>
+                        <td><?php echo CHtml::encode(CHtml::value($detail, 'product_name')); ?></td>
+                        <td style="text-align: right"><?php echo CHtml::encode(CHtml::value($detail, 'height')); ?></td>
+                        <?php if ($detail->product_category_id != 2): ?>
+                            <td style="text-align: right"><?php echo CHtml::encode(CHtml::value($detail, 'width')); ?></td>
+                        <?php endif; ?>
+                        <td style="text-align: right"><?php echo CHtml::encode(CHtml::value($detail, 'length')); ?></td>
+                        <td style="text-align: center">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($detail, 'quantity'))); ?>
+                        </td>
+                        <td style="text-align: center"><?php echo 'Pcs'; ?></td>
+                        <td style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'weight'))); ?>
+                        </td>
+                        <td style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'unit_price'))); ?> 
+                        </td>
+                        <td style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'discount_amount'))); ?> 
+                        </td>
+                        <td style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'total'))); ?>
+                        </td>
+                    </tr>	
+                    <?php $counter++; ?>
+                <?php endif; ?>
+            <?php endforeach; ?>
+            <?php for ($i = 0; $i < $pageSize - $counter; $i++): ?>
+                <tr class="titems">
                     <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <?php if ($detail->product_category_id != 2): ?>
+                        <td>&nbsp;</td>
+                    <?php endif; ?>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+            <?php endfor; ?>
+        </table>
+    <?php else: ?>
+        <table class="memo" style="width: 95%">
+            <tr id="theader">
+                <th>GRADE</th>
+                <th style="text-align:center;">Tebal Awal</th>
+                <th style="text-align:center;">Tebal Akhir</th>
+                <th style="text-align:center;">Lebar Awal</th>
+                <th style="text-align:center;">Lebar Akhir</th>
+                <th style="text-align:center;">Panjang Awal</th>
+                <th style="text-align:center;">Panjang Akhir</th>
+                <th style="text-align:center;">Quantity Final</th>
+                <th style="text-align:center;">Berat</th>
+                <th style="text-align:center;">M</th>
+                <th style="text-align:center;">G</th>
+                <th style="text-align:center;">FH</th>
+                <th style="text-align:center;">ANNL</th>
+                <th style="text-align:center;">SM</th>
+                <th style="width: 10%">Harga</th>
+                <th style="width: 10%">Disc</th>
+                <th style="width: 15%">Total</th>
+            </tr>
+            <?php foreach ($purchase->purchaseDetailServices as $i => $detail): ?>
+                <?php if ($i <= $num * $pageSize - 1 && $i >= ($num - 1) * $pageSize): ?>
+                    <tr class="titems">
+                        <td><?php echo CHtml::encode(CHtml::value($detail, 'name')); ?><br /></td>
+                        <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->height_initial)); ?></td>
+                        <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->height_final)); ?></td>
+                        <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->width_initial)); ?></td>
+                        <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->width_final)); ?></td>
+                        <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->length_initial)); ?></td>
+                        <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->length_final)); ?></td>
+                        <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', $detail->quantity)); ?></td>
+                        <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->weight)); ?></td>
+                        <td style="text-align: center">
+                            <?php echo CHtml::checkBox('IsMiling', CHtml::value($detail, 'is_miling'), array(
+                                'disabled' => 'disabled'
+                            )); ?>
+                        </td>
+                        <td style="text-align: center">
+                            <?php echo CHtml::checkBox('IsGrinding', CHtml::value($detail, 'is_grinding'), array(
+                                'disabled' => 'disabled'
+                            )); ?>
+                        </td>
+                        <td style="text-align: center">
+                            <?php echo CHtml::checkBox('IsHardness', CHtml::value($detail, 'is_hardness'), array(
+                                'disabled' => 'disabled'
+                            )); ?>
+                        </td>
+                        <td style="text-align: center">
+                            <?php echo CHtml::checkBox('IsAnnelying', CHtml::value($detail, 'is_annelying'), array(
+                                'disabled' => 'disabled'
+                            )); ?>
+                        </td>
+                        <td style="text-align: center">
+                            <?php echo CHtml::checkBox('IsAnnelying', CHtml::value($detail, 'is_sidemiling'), array(
+                                'disabled' => 'disabled'
+                            )); ?>
+                        </td>
+                        <?php //if ($purchase->is_tax) : ?>
+                            <td style="text-align: right; ">
+                                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'amount'))); ?>
+                            </td>
+                            <td style="text-align: right">
+                                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'discount_amount'))); ?> 
+                            </td>
+                            <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', $detail->totalService)); ?></td>
+                        <?php /*else: ?>
+                            <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'amountTax'))); ?></td>
+                            <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', $detail->totalServiceTax)); ?></td>
+                        <?php endif;*/ ?>
+                    </tr>
+                    <?php $counter++; ?>
                 <?php endif; ?>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-            </tr>
-        <?php endfor; ?>
-        <tr>
-            <td style="border-top: 1px solid; text-align:right" colspan=<?php echo ($detail->product_category_id != 2) ? "5" : "4"; ?>>Total Quantity</td>
-            <td style="border-top: 1px solid; border-right: 1px solid; text-align: center">
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($purchase, 'subTotalQuantity'))); ?>
-            </td>
-            <td style="border-top: 1px solid; text-align: right" colspan="3">Sub Total</td>
-            <td style="border-top: 1px solid; text-align: right">Rp. </td>
-            <td style="border-top: 1px solid; text-align: right">
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($purchase, 'subTotal'))); ?>
-            </td>
-        </tr>
-    </table>
-<?php else: ?>
-    <table class="memo">
-        <tr id="theader">
-            <th>GRADE</th>
-            <th style="text-align:center;">Tebal Awal</th>
-            <th style="text-align:center;">Tebal Akhir</th>
-            <th style="text-align:center;">Lebar Awal</th>
-            <th style="text-align:center;">Lebar Akhir</th>
-            <th style="text-align:center;">Panjang Awal</th>
-            <th style="text-align:center;">Panjang Akhir</th>
-            <th style="text-align:center;">Quantity Final</th>
-            <th style="text-align:center;">Berat</th>
-            <th style="text-align:center;">M</th>
-            <th style="text-align:center;">G</th>
-            <th style="text-align:center;">FH</th>
-            <th style="text-align:center;">ANNL</th>
-            <th style="text-align:center;">SM</th>
-            <th style="width: 10%">Harga</th>
-            <th style="width: 10%">Disc</th>
-            <th style="width: 15%">Total</th>
-        </tr>
-        <?php foreach ($purchase->purchaseDetailServices as $i => $detail): ?>
-            <tr class="titems">
-                <td><?php echo CHtml::encode(CHtml::value($detail, 'name')); ?><br /></td>
-                <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->height_initial)); ?></td>
-                <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->height_final)); ?></td>
-                <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->width_initial)); ?></td>
-                <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->width_final)); ?></td>
-                <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->length_initial)); ?></td>
-                <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->length_final)); ?></td>
-                <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', $detail->quantity)); ?></td>
-                <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $detail->weight)); ?></td>
-                <td style="text-align: center">
-                    <?php echo CHtml::checkBox('IsMiling', CHtml::value($detail, 'is_miling'), array(
-                        'disabled' => 'disabled'
-                    )); ?>
-                </td>
-                <td style="text-align: center">
-                    <?php echo CHtml::checkBox('IsGrinding', CHtml::value($detail, 'is_grinding'), array(
-                        'disabled' => 'disabled'
-                    )); ?>
-                </td>
-                <td style="text-align: center">
-                    <?php echo CHtml::checkBox('IsHardness', CHtml::value($detail, 'is_hardness'), array(
-                        'disabled' => 'disabled'
-                    )); ?>
-                </td>
-                <td style="text-align: center">
-                    <?php echo CHtml::checkBox('IsAnnelying', CHtml::value($detail, 'is_annelying'), array(
-                        'disabled' => 'disabled'
-                    )); ?>
-                </td>
-                <td style="text-align: center">
-                    <?php echo CHtml::checkBox('IsAnnelying', CHtml::value($detail, 'is_sidemiling'), array(
-                        'disabled' => 'disabled'
-                    )); ?>
-                </td>
-                <?php //if ($purchase->is_tax) : ?>
-                    <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'amount'))); ?></td>
-                    <td style="text-align: right">
-                        <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'discount_amount'))); ?> 
-                    </td>
-                    <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', $detail->totalService)); ?></td>
-                <?php /*else: ?>
-                    <td style="text-align: right; "><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'amountTax'))); ?></td>
-                    <td style="text-align: right;"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', $detail->totalServiceTax)); ?></td>
-                <?php endif;*/ ?>
-            </tr>
-        <?php endforeach; ?>
-        <?php for ($j = 15, $i = $i % $j + 1; $j > $i; $j--): ?>
-            <tr class="titems">
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-                <td>&nbsp;</td>
-            </tr>
-        <?php endfor; ?>
-        <tr>    
-            <td style="border-left: 1px solid; border-top: 2px solid; text-align:right" colspan="7">Total Quantity</td>
-            <td style="border-top: 2px solid; border-right: 1px solid; text-align: right">
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($purchase, 'serviceSubTotalQuantity'))); ?>
-            </td>
-            <td style="border-left: 1px solid; border-top: 2px solid; text-align:right" colspan="7">Sub Total</td>
-            <td style="border-top: 2px solid">Rp. </td>
-            <td style="border-top: 2px solid; border-right: 1px solid; text-align: right">
-                <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($purchase, 'serviceSubTotal'))); ?>
-            </td>
-        </tr>
-    </table>
-<?php endif; ?>
-<table class="memo">
+            <?php endforeach; ?>
+            <?php for ($i = 0; $i < $pageSize - $counter; $i++): ?>
+                <tr class="titems">
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+            <?php endfor; ?>
+        </table>
+    <?php endif; ?>
+
+    <?php if ($num < $pageNumber): ?>
+        <div style="page-break-after: always"></div>
+    <?php endif; ?>
+<?php endforeach; ?>
+        
+<table class="memo" style="width: 90%">
     <tr>
-        <td style="text-align: right; border-left: 1px solid; border-top: 1px solid; width: 75%;">
-            Diskon 
+        <td style="border-top: 1px solid; border-left: 1px solid; text-align:right">Total Quantity</td>
+        <td style="border-top: 1px solid; text-align: center">
+            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($purchase, 'subTotalQuantity'))); ?>
         </td>
-        <td style="border-top: 1px solid; width: 20%">Rp. </td>
-        <td style="text-align: right; border-right: 1px solid;border-top: 1px solid; width: 5%">
+        <td style="border-top: 1px solid; text-align:right">Total Berat</td>
+        <td style="border-top: 1px solid; text-align: right;">
+            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($purchase, 'totalWeight'))); ?>
+        </td>
+        <td style="border-top: 1px solid; text-align: right">Sub Total</td>
+        <td style="border-top: 1px solid; width: 5%">Rp. </td>
+        <td style="border-top: 1px solid; border-right: 1px solid; text-align: right; width: 15%">
+            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($purchase, 'subTotal'))); ?>
+        </td>
+    </tr>
+    <tr>
+        <td style="border-left: 1px solid; text-align:right" colspan="5">Discount</td>
+        <td style="width: 5%">Rp. </td>
+        <td style="text-align: right; border-right: 1px solid; width: 15%">
             (<?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($purchase, 'discount'))); ?>)
         </td>
     </tr>
     <tr>
-        <td style="border-left: 1px solid; text-align:right">DPP</td>
+        <td style="border-left: 1px solid; text-align:right" colspan="5">DPP</td>
         <td>Rp. </td>
         <td style="border-right: 1px solid; text-align: right">
         <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($purchase, 'totalBeforeTax'))); ?>
         </td>
     </tr>
     <tr>
-        <td style="text-align: right; border-left: 1px solid; width: 75%;">
+        <td style="text-align: right; border-left: 1px solid;" colspan="5">
             PPn <?php echo CHtml::encode(CHtml::value($purchase, 'tax_percentage')); ?>%                        
         </td>
         <td>Rp. </td>
@@ -288,7 +303,7 @@ Yii::app()->clientScript->registerCss('memo', '
         </td>
     </tr>
     <tr>
-        <td style="text-align: right; border-left: 1px solid; width: 75%;">
+        <td style="text-align: right; border-left: 1px solid;" colspan="5">
             PPh <?php echo ((int)$purchase->is_tax_income === 1) ? 0.3 : 0; ?>%                        
         </td>
         <td>Rp. </td>
@@ -297,7 +312,7 @@ Yii::app()->clientScript->registerCss('memo', '
         </td>
     </tr>
     <tr>
-        <td style="text-align: right; border-left: 1px solid" >
+        <td style="text-align: right; border-left: 1px solid" colspan="5">
             Ongkos <?php echo CHtml::encode(CHtml::value($purchase, 'accountIdExpense.name')); ?>
         </td>
         <td>Rp. </td>
@@ -306,7 +321,7 @@ Yii::app()->clientScript->registerCss('memo', '
         </td>
     </tr>
     <tr>
-        <td style="text-align: right; font-weight: bold; border-left: 1px solid; width: 75%; border-bottom: 1px solid" >Grand Total</td>
+        <td style="text-align: right; font-weight: bold; border-left: 1px solid; border-bottom: 1px solid" colspan="5">Grand Total</td>
         <td style="border-bottom: 1px solid">Rp. </td>
         <td style="text-align: right; border-right: 1px solid; font-weight: bold; border-bottom: 1px solid">
             <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($purchase, 'grandTotal'))); ?>
@@ -314,15 +329,15 @@ Yii::app()->clientScript->registerCss('memo', '
     </tr>
 </table>
 
-<div>
-    <p>
+<div class="memo" style="width: 90%">
+    <p style="margin-left: 40px">
         Catatan: <?php echo CHtml::encode(CHtml::value($purchase, 'note')); ?><br />
-        Tanggal Dibutuhkan: <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($purchase, 'estimate_receive_date')))); ?><br />
+        Tanggal DLV: <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($purchase, 'estimate_receive_date')))); ?><br />
         Payment <?php echo CHtml::encode(CHtml::value($purchase, 'paymentStatus')); ?> setelah tukar faktur
     </p>
 </div>
 
-<div class="memosig">
+<div class="memosig" style="width: 90%">
     <div style="font-style: italic;" class="divtable">
         <div class="divtablecell sig1">
             <div style="font-weight:bold; border-bottom: 1px solid">Dibuat,</div>
@@ -334,7 +349,7 @@ Yii::app()->clientScript->registerCss('memo', '
             <div style="font-weight:bold; border-bottom: 1px solid; border-left: none">Diketahui,</div>
             <div style="height: 80px;"></div>
             <div><?php echo CHtml::encode(CHtml::value($purchase, 'adminAccounting.name')); ?></div>
-            <div>Accounting Koord</div>
+            <div>Supervisor</div>
         </div>
         <div class="divtablecell sig3">
             <div style="font-weight:bold; border-bottom: 1px solid">Disetujui,</div>

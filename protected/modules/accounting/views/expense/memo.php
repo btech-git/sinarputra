@@ -80,7 +80,9 @@ Yii::app()->clientScript->registerCss('memo', '
     <?php endfor; ?>
     <tr>
         <td style="border-top: 2px solid; font-weight: bold">Total</td>
-        <td style="border-top: 2px solid; font-weight: bold; text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($expense, 'grandTotal'))); ?></td>
+        <td style="border-top: 2px solid; font-weight: bold; text-align: right">
+            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($expense, 'grandTotal'))); ?>
+        </td>
         <td style="border-top: 2px solid"></td>
     </tr>
 </table>
@@ -98,29 +100,24 @@ Yii::app()->clientScript->registerCss('memo', '
 <br />
 
 <div class="memosig">
-    <div class="divtable">
+    <div style="font-style: italic;" class="divtable">
         <div class="divtablecell sig1">
-            <div>Dibuat,</div>
+            <div style="font-weight:bold; border-bottom: 1px solid">Dibuat,</div>
+            <div style="height: 80px;"></div>
+            <div><?php echo CHtml::encode(CHtml::value($expense, 'admin.name')); ?></div>
+            <div>Finance</div>
         </div>
-
-        <div class="divtablecell sig2">
-            <div>Disetujui,</div>
+        <div class="divtablecell sig1">
+            <div style="font-weight:bold; border-bottom: 1px solid">Diketahui,</div>
+            <div style="height: 80px;"></div>
+            <div><?php echo 'Lita Yuliani'; ?></div>
+            <div>Supervisor</div>
         </div>
-
-        <div class="divtablecell sig3">
-            <div>Diketahui,</div>
-        </div>
-
-        <div class="divtablecell sig4">
-            <div>Dibukukan,</div>
-        </div>
-
-        <div class="divtablecell sig5">
-            <div>Diterima Oleh,</div>
-        </div>
-
-        <div class="divtablecell sig6">
-            <div>Diketahui,</div>
+        <div class="divtablecell sig1">
+            <div style="font-weight:bold; border-bottom: 1px solid">Disetujui,</div>
+            <div style="height: 80px;"></div>
+            <div><?php echo 'Erlang Sigit'; ?></div>
+            <div>Manager</div>
         </div>
     </div>
 </div>

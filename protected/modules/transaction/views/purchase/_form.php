@@ -93,6 +93,7 @@
                             $("#supplier_company").html("");
                             $("#supplier_address").html("");
                             $("#supplier_is_tax").html("");
+                            $("#supplier_payment_term").html("");
                         } else {
                             $.ajax({
                                 type: "POST",
@@ -103,8 +104,9 @@
                                     $("#supplier_name").html(data.supplier_name);
                                     $("#supplier_company").html(data.supplier_company);
                                     $("#supplier_address").html(data.supplier_address); 
-                                    $("#taxPercentage").html(data.taxPercentage);                                                             
-                                    $("#taxValue").html(data.taxValue);                                                                         
+                                    $("#taxPercentage").html(data.taxPercentage);
+                                    $("#taxValue").html(data.taxValue);
+                                    $("#supplier_payment_term").html(data.supplier_payment_term);
                                 },
                             });
                         }
@@ -138,12 +140,15 @@
                 <?php echo CHtml::encode(CHtml::value($purchase->header, 'supplier.address_main')); ?>
                 <?php echo CHtml::closeTag('span'); ?>
             </div>
-
+            
             <div class="row">
-                <?php echo CHtml::label('Catatan', ''); ?>
-                <?php echo CHtml::activeTextArea($purchase->header, 'note', array('rows' => 5, 'cols' => 30)); ?>
-                <?php echo CHtml::error($purchase->header, 'note'); ?>
+                <?php echo CHtml::label('T O P', false); ?>
+                <?php echo CHtml::openTag('span', array('id' => 'supplier_payment_term')); ?>
+                <?php echo CHtml::encode(CHtml::value($purchase->header, 'payment_period')); ?> 
+                <?php echo CHtml::closeTag('span'); ?>
+                <?php echo 'hari setelah tukar faktur'; ?>
             </div>
+
         </div>
 
         <div class="span-12 last">
@@ -158,19 +163,6 @@
                     6 => '6',
                 )); ?> hari PO diterima
                 <?php echo CHtml::error($purchase->header, 'delivery_period'); ?>
-            </div>
-
-            <div class="row">
-                <?php echo CHtml::label('Payment', false); ?>
-                <?php echo CHtml::activeDropDownList($purchase->header, 'payment_period', array(
-                    PurchaseHeader::COD => PurchaseHeader::COD_LITERAL,
-                    PurchaseHeader::DAYS_15 => PurchaseHeader::DAYS_15_LITERAL,
-                    PurchaseHeader::DAYS_30 => PurchaseHeader::DAYS_30_LITERAL,
-                    PurchaseHeader::DAYS_60 => PurchaseHeader::DAYS_60_LITERAL,
-                    PurchaseHeader::DAYS_90 => PurchaseHeader::DAYS_90_LITERAL,
-                    PurchaseHeader::DAYS_45 => PurchaseHeader::DAYS_45_LITERAL,
-                )); ?> setelah tukar faktur
-                <?php echo CHtml::error($purchase->header, 'payment_period'); ?>
             </div>
 
             <div class="row">
@@ -216,6 +208,12 @@
                 <?php echo CHtml::activeTextField($purchase->header, 'exchange_rate', array('maxLength' => 18)); ?>
                 <?php echo CHtml::error($purchase->header, 'exchange_rate'); ?>
             </div>
+
+            <div class="row">
+                <?php echo CHtml::label('Catatan', ''); ?>
+                <?php echo CHtml::activeTextArea($purchase->header, 'note', array('rows' => 8, 'cols' => 50)); ?>
+                <?php echo CHtml::error($purchase->header, 'note'); ?>
+            </div>
         </div>
     </div>
 
@@ -233,12 +231,19 @@
         })'
     )); ?>
     
-    <?php echo CHtml::button('Add Order Luar', array(
+    <?php echo CHtml::button('Add FPP', array(
+        'id' => 'btn_request_material',
+        'onclick' => '$("#request-material-dialog").dialog("open"); return false;',
+        'onkeypress' => 'if (event.keyCode == 13) { $("#request-material-dialog").dialog("open"); return false; }'
+    )); ?>
+    <?php echo CHtml::hiddenField('RequestMaterialDetailId'); ?>
+
+    <?php /*echo CHtml::button('Add Order Luar', array(
         'id' => 'btn_external_order',
         'onclick' => '$("#external-order-dialog").dialog("open"); return false;',
         'onkeypress' => 'if (event.keyCode == 13) { $("#external-order-dialog").dialog("open"); return false; }'
     )); ?>
-    <?php echo CHtml::hiddenField('WorkOrderCuttingDetailId'); ?>
+    <?php echo CHtml::hiddenField('WorkOrderCuttingDetailProductId');*/ ?>
 
     <?php echo CHtml::button('Cek Stock', array(
         'id' => 'btn_check_stock',
@@ -290,7 +295,7 @@
         <tr style="background-color: aquamarine">
             <td style="font-weight: bold; text-align:right">
                 PPN <?php echo CHtml::activeTextField($purchase->header, "tax_percentage",array(
-                    'size' => 3, 
+                    'size' => 5, 
                     'maxLength' => 2,
                     'onchange' => CHtml::ajax(array(
                         'type' => 'POST',
@@ -298,7 +303,6 @@
                         'url' => CController::createUrl('ajaxJsonTaxTotal', array('id' => $purchase->header->id)),
                         'success' => 'function(data) {
                             $("#tax_value").html(data.taxValue);
-                            $("#tax_income_value").html(data.taxIncomeValue);
                             $("#grand_total").html(data.grandTotal);
                         }',
                     )),
@@ -314,8 +318,9 @@
         
         <tr style="background-color: aquamarine">
             <td style="font-weight: bold; text-align:right">
-                PPh 0.3% &nbsp;
-                <?php echo CHtml::activeCheckBox($purchase->header, 'is_tax_income',array(
+                PPh <?php echo CHtml::activeTextField($purchase->header, "tax_income_percentage",array(
+                    'size' => 5, 
+                    'maxLength' => 10,
                     'onchange' => CHtml::ajax(array(
                         'type' => 'POST',
                         'dataType' => 'JSON',
@@ -325,7 +330,7 @@
                             $("#grand_total").html(data.grandTotal);
                         }',
                     )),
-                )); ?>   
+                )); ?>% &nbsp;
             </td>
             <td style="text-align: right; font-weight: bold">
                 <span id="tax_income_value">
@@ -381,6 +386,98 @@
 </div> <!-- form -->
 
 <?php $this->beginWidget('zii.widgets.jui.CJuiDialog', array(
+    'id' => 'request-material-dialog',
+    // additional javascript options for the dialog plugin
+    'options' => array(
+        'title' => 'List Permintaan Material',
+        'autoOpen' => false,
+        'width' => 'auto',
+        'modal' => true,
+    ),
+)); ?>
+
+<?php echo CHtml::beginForm('', 'post'); ?>
+<?php $this->widget('zii.widgets.grid.CGridView', array(
+    'id' => 'request-material-grid',
+    'dataProvider' => $requestMaterialDetailDataProvider,
+    'filter' => $requestMaterialDetail,
+    'selectionChanged' => 'js:function(id) {
+        $("#RequestMaterialDetailId").val($.fn.yiiGridView.getSelection(id));
+        $("#request-material-dialog").dialog("close");
+        $.ajax({
+            type: "POST",
+            url: "' . CController::createUrl('ajaxHtmlAddRequestMaterial', array('id' => $purchase->header->id,)) . '",
+            data: $("form").serialize(),
+            success: function(html) { $("#detail_div").html(html); },
+        });
+    }',
+    'columns' => array(
+        array(
+            'id' => 'selectedIds',
+            'class' => 'CCheckBoxColumn',
+            'selectableRows' => '50',
+        ),
+        array(
+            'header' => 'Permintaan #',
+            'filter' => FALSE,
+            'value' => 'CHtml::encode($data->requestMaterialHeader->getCodeNumber(RequestMaterialHeader::CN_CONSTANT))'
+        ),
+        array(
+            'header' => 'Tanggal',
+            'filter' => FALSE,
+            'value' => 'CHtml::encode(CHtml::value($data, "requestMaterialHeader.transaction_date"))'
+        ),
+        array(
+            'header' => 'Catatan',
+            'value' => 'CHtml::encode(CHtml::value($data, "requestMaterialHeader.note"))'
+        ),
+        array(
+            'header' => 'Material',
+            'value' => 'CHtml::encode(CHtml::value($data, "material_name"))'
+        ),
+        array(
+            'header' => 'Category',
+            'filter' => CHtml::activeDropDownList($requestMaterialDetail, 'product_category_id', CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'), array(
+                'empty' => ''
+            )),
+            'value' => 'CHtml::encode(CHtml::value($data, "productCategory.name"))'
+        ),
+        array(
+            'header' => 'Tebal',
+            'value' => 'CHtml::encode(CHtml::value($data, "height"))'
+        ),
+        array(
+            'header' => 'Lebar',
+            'value' => 'CHtml::encode(CHtml::value($data, "width"))'
+        ),
+        array(
+            'header' => 'Panjang',
+            'value' => 'CHtml::encode(CHtml::value($data, "length"))'
+        ),
+        array(
+            'header' => 'Berat',
+            'value' => 'CHtml::encode(CHtml::value($data, "weight"))'
+        ),
+        array(
+            'header' => 'Qty',
+            'value' => 'CHtml::encode(CHtml::value($data, "quantity"))'
+        ),
+    ),
+)); ?>
+
+<?php echo CHtml::ajaxSubmitButton('Add Permintaan', CController::createUrl('ajaxHtmlAddRequestMaterials', array('id' => $purchase->header->id)), array(
+    'type' => 'POST',
+    'data' => 'js:$("form").serialize()',
+    'success' => 'js:function(html) {
+        $("#detail_div").html(html);
+        $("#request-material-dialog").dialog("close");
+    }'
+)); ?>
+
+<?php echo CHtml::endForm(); ?>
+<?php $this->endWidget('zii.widgets.jui.CJuiDialog'); ?>
+
+<?php /*$this->beginWidget('zii.widgets.jui.CJuiDialog', array(
     'id' => 'external-order-dialog',
     // additional javascript options for the dialog plugin
     'options' => array(
@@ -470,8 +567,7 @@
 )); ?>
 
 <?php echo CHtml::endForm(); ?>
-<?php $this->endWidget('zii.widgets.jui.CJuiDialog'); ?>
-
+<?php $this->endWidget('zii.widgets.jui.CJuiDialog');*/ ?>
 
 <?php $this->beginWidget('zii.widgets.jui.CJuiDialog', array(
     'id' => 'stock-dialog',

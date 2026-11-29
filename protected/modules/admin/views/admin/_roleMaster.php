@@ -6,6 +6,28 @@
         <th style="text-align: center">View</th>
     </tr>
     <tr>
+        <td>User Data</td>
+        <td style="text-align: center">
+            <?php //echo $counter; ?>
+            <?php echo CHtml::checkBox("Admin[roles][masterUserCreate]", CHtml::resolveValue($model, "roles[masterUserCreate]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'masterUserCreate'
+            )); ?>
+        </td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][masterUserEdit]", CHtml::resolveValue($model, "roles[masterUserEdit]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'masterUserEdit'
+            )); ?>
+        </td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][masterUserView]", CHtml::resolveValue($model, "roles[masterUserView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'masterUserView'
+            )); ?>
+        </td>
+    </tr>
+    <tr>
         <td>COA</td>
         <td style="text-align: center">
             <?php //echo $counter; ?>
@@ -175,6 +197,27 @@
         </td>
     </tr>
     <tr>
+        <td>Kendaraan Operasional</td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][masterDeliveryVehicleCreate]", CHtml::resolveValue($model, "roles[masterDeliveryVehicleCreate]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'masterDeliveryVehicleCreate'
+            )); ?>
+        </td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][masterDeliveryVehicleEdit]", CHtml::resolveValue($model, "roles[masterDeliveryVehicleEdit]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'masterDeliveryVehicleEdit'
+            )); ?>
+        </td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][masterDeliveryVehicleView]", CHtml::resolveValue($model, "roles[masterDeliveryVehicleView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'masterDeliveryVehicleView'
+            )); ?>
+        </td>
+    </tr>
+    <tr>
         <th style="text-align: center; width: 50%">Sub Main</th>
         <th style="text-align: center">Create</th>
         <th style="text-align: center">Edit</th>
@@ -287,27 +330,6 @@
         </td>
     </tr>
     <tr>
-        <td>Jenis Mesin</td>
-        <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][masterMachineTypeCreate]", CHtml::resolveValue($model, "roles[masterMachineTypeCreate]"), array(
-                'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'masterMachineTypeCreate'
-            )); ?>
-        </td>
-        <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][masterMachineTypeEdit]", CHtml::resolveValue($model, "roles[masterMachineTypeEdit]"), array(
-                'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'masterMachineTypeEdit'
-            )); ?>
-        </td>
-        <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][masterMachineTypeView]", CHtml::resolveValue($model, "roles[masterMachineTypeView]"), array(
-                'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'masterMachineTypeView'
-            )); ?>
-        </td>
-    </tr>
-    <tr>
         <td>Jenis Pembayaran</td>
         <td style="text-align: center">
             <?php echo CHtml::checkBox("Admin[roles][masterPaymentTypeCreate]", CHtml::resolveValue($model, "roles[masterPaymentTypeCreate]"), array(
@@ -325,48 +347,6 @@
             <?php echo CHtml::checkBox("Admin[roles][masterPaymentTypeView]", CHtml::resolveValue($model, "roles[masterPaymentTypeView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
                 'value' => 'masterPaymentTypeView'
-            )); ?>
-        </td>
-    </tr>
-    <tr>
-        <td>Kategori Material</td>
-        <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][masterMaterialCategoryCreate]", CHtml::resolveValue($model, "roles[masterMaterialCategoryCreate]"), array(
-                'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'masterMaterialCategoryCreate'
-            )); ?>
-        </td>
-        <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][masterMaterialCategoryEdit]", CHtml::resolveValue($model, "roles[masterMaterialCategoryEdit]"), array(
-                'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'masterMaterialCategoryEdit'
-            )); ?>
-        </td>
-        <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][masterMaterialCategoryView]", CHtml::resolveValue($model, "roles[masterMaterialCategoryView]"), array(
-                'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'masterMaterialCategoryView'
-            )); ?>
-        </td>
-    </tr>
-    <tr>
-        <td>Ukuran Material</td>
-        <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][masterMaterialSizeCreate]", CHtml::resolveValue($model, "roles[masterMaterialSizeCreate]"), array(
-                'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'masterMaterialSizeCreate'
-            )); ?>
-        </td>
-        <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][masterMaterialSizeEdit]", CHtml::resolveValue($model, "roles[masterMaterialSizeEdit]"), array(
-                'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'masterMaterialSizeEdit'
-            )); ?>
-        </td>
-        <td style="text-align: center">
-            <?php echo CHtml::checkBox("Admin[roles][masterMaterialSizeView]", CHtml::resolveValue($model, "roles[masterMaterialSizeView]"), array(
-                'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'masterMaterialSizeView'
             )); ?>
         </td>
     </tr>

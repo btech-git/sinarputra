@@ -10,8 +10,9 @@ class ManualSaleReceiptController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('saleReceiptReport')))
+            if (!(Yii::app()->user->checkAccess('saleReceiptReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

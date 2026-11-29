@@ -10,25 +10,22 @@ class ExpenseController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('expenseCreate')))
+            if (!(Yii::app()->user->checkAccess('expenseCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('expenseEdit')))
+            if (!(Yii::app()->user->checkAccess('expenseEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
-        if ($filterChain->action->id === 'ajaxHtmlAddPayment'
-            || $filterChain->action->id === 'ajaxJsonCustomer'
-            || $filterChain->action->id === 'ajaxHtmlRemoveDetail'
-            || $filterChain->action->id === 'ajaxJsonTotal'
-            || $filterChain->action->id === 'view'
-            || $filterChain->action->id === 'memo'
-            || $filterChain->action->id === 'admin'
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin'
         ) {
-            if (!(Yii::app()->user->checkAccess('expenseCreate') || Yii::app()->user->checkAccess('expenseEdit')))
+            if (!(Yii::app()->user->checkAccess('expenseCreate') || Yii::app()->user->checkAccess('expenseEdit') || Yii::app()->user->checkAccess('expenseView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -36,8 +33,10 @@ class ExpenseController extends Controller {
 
     public function loadModel($id) {
         $model = ExpenseHeader::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 
@@ -47,25 +46,26 @@ class ExpenseController extends Controller {
         }
         if (isset($_POST['ExpenseDetail'])) {
             foreach ($_POST['ExpenseDetail'] as $i => $item) {
-                if (isset($expense->details[$i]))
+                if (isset($expense->details[$i])) {
                     $expense->details[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new ExpenseDetail();
                     $detail->attributes = $item;
                     $expense->details[] = $detail;
                 }
             }
-            if (count($_POST['ExpenseDetail']) < count($expense->details))
+            if (count($_POST['ExpenseDetail']) < count($expense->details)) {
                 array_splice($expense->details, $i + 1);
-        }
-        else
+            }
+        } else {
             $expense->details = array();
+        }
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $expense = new Expense(new ExpenseHeader(), array());
-        else {
+        } else {
             $expenseHeader = $this->loadModel($id);
             $expense = new Expense($expenseHeader, $expenseHeader->expenseDetails);
         }
@@ -91,8 +91,9 @@ class ExpenseController extends Controller {
             $this->loadState($expense);
             $expense->generateCodeNumber(Yii::app()->dateFormatter->format('M', strtotime($expense->header->date)), Yii::app()->dateFormatter->format('yy', strtotime($expense->header->date)));
             
-            if ($expense->save(Yii::app()->db))
+            if ($expense->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $expense->header->id));
+            }
         }
 
         $this->render('create', array(
@@ -109,12 +110,15 @@ class ExpenseController extends Controller {
         $criteria = new CDbCriteria;
         $criteria->compare('expense_header_id', $expense->id);
         $detailsDataProvider = new CActiveDataProvider('ExpenseDetail', array(
-                    'criteria' => $criteria,
-                ));
+            'criteria' => $criteria,
+        ));
 
+        $postImages = ExpenseImage::model()->findAllByAttributes(array('expense_header_id' => $expense->id, 'is_inactive' => 0));
+        
         $this->render('view', array(
             'expense' => $expense,
-            'detailsDataProvider' => $detailsDataProvider
+            'detailsDataProvider' => $detailsDataProvider,
+            'postImages' => $postImages,
         ));
     }
 
@@ -162,8 +166,9 @@ class ExpenseController extends Controller {
 
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
             $this->loadState($expense);
-            if ($expense->save(Yii::app()->db))
+            if ($expense->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $expense->header->id));
+            }
         }
 
         $this->render('update', array(

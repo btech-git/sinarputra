@@ -10,7 +10,7 @@ class DeliveryBackupController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('deliveryReport'))) {
+            if (!(Yii::app()->user->checkAccess('deliveryReportView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

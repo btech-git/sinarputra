@@ -4,29 +4,25 @@ class SalePaymentController extends Controller {
 
     public function filters() {
         return array(
-			'access',
+            'access',
         );
     }
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('salePaymentCreate')))
+            if (!(Yii::app()->user->checkAccess('salePaymentCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('salePaymentEdit')))
+            if (!(Yii::app()->user->checkAccess('salePaymentEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'admin'
-                || $filterChain->action->id === 'ajaxHtmlResetPayment' 
-                || $filterChain->action->id === 'ajaxHtmlRemovePayment'
-                || $filterChain->action->id === 'ajaxHtmlAddAccount' 
-                || $filterChain->action->id === 'ajaxJsonTotal'
-                || $filterChain->action->id === 'ajaxJsonSaleReceipt' 
-                || $filterChain->action->id === 'memo' 
-                || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('salePaymentCreate') || Yii::app()->user->checkAccess('salePaymentEdit')))
+        if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
+            if (!(Yii::app()->user->checkAccess('salePaymentCreate') || Yii::app()->user->checkAccess('salePaymentEdit') || Yii::app()->user->checkAccess('salePaymentView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -87,7 +83,7 @@ class SalePaymentController extends Controller {
         $salePayment->header->updated_datetime = date('Y-m-d H:i:s');
 
         $saleInvoice = Search::bind(new SaleInvoiceHeader('search'), isset($_GET['SaleInvoiceHeader']) ? $_GET['SaleInvoiceHeader'] : array());
-        $saleInvoiceDataProvider = $saleInvoice->searchForSaleReceipt();
+        $saleInvoiceDataProvider = $saleInvoice->searchForSalePayment();
 
         $saleInvoiceDataProvider->criteria->with = array(
             'workOrderCuttingHeader' => array(
@@ -107,8 +103,9 @@ class SalePaymentController extends Controller {
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
             $this->loadState($salePayment);
 
-            if ($salePayment->save(Yii::app()->db))
+            if ($salePayment->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $salePayment->header->id));
+            }
         }
 
         $this->render('update', array(
@@ -238,8 +235,9 @@ class SalePaymentController extends Controller {
                 $invoices = array();
                 $invoices = $_POST['selectedIds'];
 
-                foreach ($invoices as $invoice)
+                foreach ($invoices as $invoice) {
                     $salePayment->addInvoice($invoice);
+                }
             }
 
             $this->renderPartial('_detail', array(
@@ -275,9 +273,9 @@ class SalePaymentController extends Controller {
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $salePayment = new SalePaymentComponent(new SalePaymentHeader(), array());
-        else {
+        } else {
             $salePaymentHeader = $this->loadModel($id);
             $salePayment = new SalePaymentComponent($salePaymentHeader, $salePaymentHeader->salePaymentDetails);
         }
@@ -288,8 +286,9 @@ class SalePaymentController extends Controller {
     public function loadModel($id) {
         $model = SalePaymentHeader::model()->findByPk($id);
 
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
 
         return $model;
     }
@@ -300,19 +299,19 @@ class SalePaymentController extends Controller {
         }
         if (isset($_POST['SalePaymentDetail'])) {
             foreach ($_POST['SalePaymentDetail'] as $i => $item) {
-                if (isset($salePayment->details[$i]))
+                if (isset($salePayment->details[$i])) {
                     $salePayment->details[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new SalePaymentDetail();
                     $detail->attributes = $item;
                     $salePayment->details[] = $detail;
                 }
             }
-            if (count($_POST['SalePaymentDetail']) < count($salePayment->details))
+            if (count($_POST['SalePaymentDetail']) < count($salePayment->details)) {
                 array_splice($salePayment->details, $i + 1);
-        }
-        else
+            }
+        } else {
             $salePayment->details = array();
+        }
     }
-
 }

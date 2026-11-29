@@ -90,10 +90,7 @@ Yii::app()->clientScript->registerCss('memo', '
 <br />
 
 <div id="memoheader" style="width: 80%; padding-left: 50px">
-    <h3>
-        Delivery NO 
-        <?php echo $saleInvoice->getCodeNumber(SaleInvoiceHeader::CN_CONSTANT_DELIVERY); ?>
-    </h3>
+    <h5> Delivery NO <?php echo $saleInvoice->getCodeNumber(SaleInvoiceHeader::CN_CONSTANT_DELIVERY); ?></h5>
 </div>
 
 <br />

@@ -138,6 +138,7 @@
             </td>
         </tr>
     <?php endforeach; ?>
+        
     <tr style="background-color: aquamarine">
         <td colspan="11" style="text-align: right; font-weight: bold">Total Piutang:</td>
         <td style="text-align: right; font-weight: bold">

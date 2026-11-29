@@ -1,6 +1,5 @@
 <div class="form">
-
-    <?php echo CHtml::beginForm(); ?>
+    <?php echo CHtml::beginForm('', 'post', array('enctype' => 'multipart/form-data')); ?>
 
     <div class="container">
         <div class="span-12">
@@ -44,8 +43,21 @@
         <div class="span-12 last">
             <div class="row">
                 <?php echo CHtml::label('Catatan', ''); ?>
-                <?php echo CHtml::activeTextArea($expense->header, 'note'); ?>
+                <?php echo CHtml::activeTextArea($expense->header, 'note', array('rows' => 5, 'cols' => 50)); ?>
                 <?php echo CHtml::error($expense->header, 'note'); ?>
+            </div>
+
+            <div class="row">
+                Attach Files (Upload size max 10MB) : 
+                <?php $this->widget('CMultiFileUpload', array(
+                    'model' => $expense->header,
+                    'attribute' => 'images',
+                    'accept' => 'jpg|jpeg|png|pdf',
+                    'denied' => 'Only jpg, jpeg, png and pdf are allowed',
+                    'max' => 10,
+                    'remove' => '[x]',
+                    'duplicate' => 'Already Selected',
+                )); ?>
             </div>
         </div>
     </div>

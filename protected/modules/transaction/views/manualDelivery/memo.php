@@ -66,7 +66,7 @@ Yii::app()->clientScript->registerCss('memo', '
     </div>
 </div>
 
-<table width="100%">
+<table width="99%">
     <tr>
         <td style="border-left: 2px solid;border-top: 2px solid;width:10%;">Kepada Yth</td>
         <td style="border-top: 2px solid;width:2%;">:</td>

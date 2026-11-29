@@ -9,17 +9,23 @@ class ProductionPlanningReplacementController extends Controller {
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'view'
-        || $filterChain->action->id === 'create'
-        || $filterChain->action->id === 'memo'
-        || $filterChain->action->id === 'update'
-        || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('jobOrderCreate') || Yii::app()->user->checkAccess('jobOrderEdit')))
+        if ($filterChain->action->id === 'create') {
+            if (!(Yii::app()->user->checkAccess('ppcCuttingCreate') || Yii::app()->user->checkAccess('ppcMilingCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'delete') {
-            if (!(Yii::app()->user->checkAccess('jobOrderEdit')))
+        if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
+            if (!(Yii::app()->user->checkAccess('ppcCuttingEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
+        }
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
+            if (!(
+            Yii::app()->user->checkAccess('ppcCuttingCreate') || Yii::app()->user->checkAccess('ppcMilingCreate') || 
+            Yii::app()->user->checkAccess('ppcCuttingEdit') || Yii::app()->user->checkAccess('ppcMilingEdit') ||
+            Yii::app()->user->checkAccess('ppcCuttingView') || Yii::app()->user->checkAccess('ppcMilingView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -27,36 +33,40 @@ class ProductionPlanningReplacementController extends Controller {
 
     public function loadModel($id) {
         $model = ProductionPlanningCuttingHeader::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 
     public function loadState($model) {
-        if (isset($_POST['ProductionPlanningCuttingHeader']))
+        if (isset($_POST['ProductionPlanningCuttingHeader'])) {
             $model->header->attributes = $_POST['ProductionPlanningCuttingHeader'];
+        }
 
         if (isset($_POST['ProductionPlanningCuttingDetail'])) {
             foreach ($_POST['ProductionPlanningCuttingDetail'] as $i => $item) {
-                if (isset($model->details[$i]))
+                if (isset($model->details[$i])) {
                     $model->details[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new ProductionPlanningCuttingDetail();
                     $detail->attributes = $item;
                     $model->details[] = $detail;
                 }
             }
-            if (count($_POST['ProductionPlanningCuttingDetail']) < count($model->details))
+            if (count($_POST['ProductionPlanningCuttingDetail']) < count($model->details)) {
                 array_splice($model->details, $i + 1);
-        }
-        else
+            }
+        } else {
             $model->details = array();
+        }
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $model = new ProductionPlanningReplacement(new ProductionPlanningCuttingHeader(), array());
-        else {
+        } else {
             $header = $this->loadModel($id);
             $model = new ProductionPlanningReplacement($header, $header->productionPlanningCuttingDetails);
         }
@@ -83,16 +93,10 @@ class ProductionPlanningReplacementController extends Controller {
         );
         $workOrderReplacementHeaderDataProvider->criteria->order = 't.id DESC';
         
-        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
-        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
+        $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : date('Y-m-d');
+        $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : date('Y-m-d');
 
-        if ($startDate != '' || $endDate != '') {
-            $startDate = (empty($startDate)) ? date('Y-m-d') : $startDate;
-            $endDate = (empty($endDate)) ? date('Y-m-d') : $endDate;
-
-            $workOrderReplacementHeaderDataProvider->criteria->addBetweenCondition('t.date', $startDate, $endDate);
-        }        
-        
+        $workOrderReplacementHeaderDataProvider->criteria->addBetweenCondition('t.date', $startDate, $endDate);
         
         if (!empty($customerCompany)) {
             $workOrderReplacementHeaderDataProvider->criteria->addCondition('customer.company LIKE :customer_company');

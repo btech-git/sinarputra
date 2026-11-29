@@ -11,11 +11,7 @@ class PurchaseDetailService extends PurchaseDetailServiceBase {
     }
 
     public function getAmountTax() {
-        return $this->amount / 1.1;
-    }
-
-    public function getTotalServiceTax() {
-        return $this->weight * $this->getAmountTax() - $this->discount_amount;
+        return $this->amount / (1 + ($this->purchaseHeader->tax_percentage / 100));
     }
 
     public function getReportDiscountItem() {
@@ -27,10 +23,14 @@ class PurchaseDetailService extends PurchaseDetailServiceBase {
     }
     
     public function getReportTaxItem() {
-        return ((int)$this->purchaseHeader->is_tax == 1) ? $this->reportTotalAfterDiscountItem * 10 / 100 : 0.00;
+        return ((int)$this->purchaseHeader->is_tax == 1) ? $this->reportTotalAfterDiscountItem * $this->purchaseHeader->tax_percentage / 100 : 0.00;
     }
 	
+    public function getTotalServiceTax() {
+        return ((int)$this->purchaseHeader->is_tax_income == 1) ? $this->reportTotalAfterDiscountItem * 0.003 / 100 : 0.00;
+    }
+
     public function getReportTotalAfterTaxItem() {
-        return $this->reportTotalAfterDiscountItem + $this->reportTaxItem;
+        return $this->reportTotalAfterDiscountItem + $this->reportTaxItem - $this->totalServiceTax;
     }
 }

@@ -10,7 +10,7 @@ class StockCheckController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('stockCheck'))) {
+            if (!(Yii::app()->user->checkAccess('monitoringStockReportView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

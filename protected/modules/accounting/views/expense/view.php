@@ -61,6 +61,31 @@ $this->widget('zii.widgets.grid.CGridView', array(
     </tr>
 </table>
 
+<br /><hr />
+
+<fieldset>
+    <legend>Attached Files</legend>
+
+    <?php if (!empty($postImages)): ?>
+        <?php foreach ($postImages as $postImage): ?>
+            <?php $src = Yii::app()->baseUrl . '/images/expense/' . $postImage->fullFilename; ?>
+            <?php if ($postImage->extension == 'pdf'): ?>
+                <div class="row" style="font-size: 24px; margin: 16px 0">
+                    <?php echo CHtml::link($postImage->filename, $src, array('target' => '_blank')); ?>
+                </div>
+            <?php else: ?>
+                <div class="row">
+                    <div class="small-3 columns">
+                        <div style="margin-bottom:.5rem">
+                            <?php echo CHtml::image($src, "Files # " . $postImage->id, array('width' => 500, 'height' => 300,)); ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    <?php endif; ?>
+</fieldset>
+
 <div id="link">
     <?php echo CHtml::link('Create', array('create')); ?>
     <?php echo CHtml::link('Manage', array('admin')); ?>

@@ -14,7 +14,7 @@ $this->breadcrumbs = array(
     }
 </style>
 
-<h1><?php echo $this->id . '/' . $this->action->id; ?></h1>
+<h1>View Pembelian Material #<?php echo $purchase->id; ?></h1>
 
 <?php $this->widget('zii.widgets.CDetailView', array(
     'data' => $purchase,
@@ -40,7 +40,7 @@ $this->breadcrumbs = array(
             'value' => $purchase->delivery_period . ' hari PO diterima',
         ),
         array(
-            'label' => 'Payment',
+            'label' => 'T O P',
             'value' => $purchase->paymentStatus . ' setelah tukar faktur',
         ),
         array(
@@ -136,7 +136,7 @@ $this->breadcrumbs = array(
             ),
             array(
                 'header' => 'Order Luar',
-                'value' => '($data->workOrderCuttingDetail === null) ? "N/A" : $data->workOrderCuttingDetail->workOrderCuttingHeader->getCodeNumber(WorkOrderCuttingHeader::CN_CONSTANT)',
+                'value' => '($data->workOrderCuttingDetail == null) ? "N/A" : $data->workOrderCuttingDetail->workOrderCuttingHeader->getCodeNumber(WorkOrderCuttingHeader::CN_CONSTANT)',
                 'htmlOptions' => array(
                     'style' => 'text-align: right',
                 ),
@@ -145,8 +145,11 @@ $this->breadcrumbs = array(
     )); ?>
 
     <br/>
+    
 <?php else: ?>
+    
     <br/>
+    
     <h2>Service</h2>
     <?php $this->widget('zii.widgets.grid.CGridView', array(
         'id' => 'purchase-detail-service-grid',

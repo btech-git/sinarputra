@@ -1,6 +1,7 @@
 <div class="form">
 
     <?php echo CHtml::beginForm(); ?>
+    <?php echo CHtml::errorSummary($purchaseItem->header); ?>
 
     <div class="container">
         <div class="span-12">
@@ -79,6 +80,7 @@
                             $("#supplier_name").html("");
                             $("#supplier_company").html("");
                             $("#supplier_address").html("");
+                            $("#supplier_payment_term").html("");
 
                         } else {
                             $.ajax({
@@ -90,6 +92,7 @@
                                     $("#supplier_name").html(data.supplier_name);
                                     $("#supplier_company").html(data.supplier_company);
                                     $("#supplier_address").html(data.supplier_address);
+                                    $("#' . CHtml::activeId($purchaseItem->header, 'payment_period') . '").val(data.supplier_payment_term);
                                 },
                             });
                         }
@@ -126,17 +129,9 @@
             </div>
             
             <div class="row">
-                <?php echo CHtml::label('Payment', false); ?>
-                <?php echo CHtml::activeDropDownList($purchaseItem->header, 'payment_period', array(
-                    PurchaseItemHeader::COD => PurchaseItemHeader::COD_LITERAL,
-                    PurchaseItemHeader::DAYS_15 => PurchaseItemHeader::DAYS_15_LITERAL,
-                    PurchaseItemHeader::DAYS_30 => PurchaseItemHeader::DAYS_30_LITERAL,
-                    PurchaseItemHeader::DAYS_60 => PurchaseItemHeader::DAYS_60_LITERAL,
-                    PurchaseItemHeader::DAYS_90 => PurchaseItemHeader::DAYS_90_LITERAL,
-                    PurchaseItemHeader::DAYS_45 => PurchaseItemHeader::DAYS_45_LITERAL,
-                )); ?>
-                setelah tukar faktur
-                <?php echo CHtml::error($purchaseItem->header, 'payment_period'); ?>
+                <?php echo CHtml::label('T O P', false); ?>
+                <?php echo CHtml::activeTextField($purchaseItem->header, 'payment_period'); ?> 
+                <?php echo 'hari setelah tukar faktur'; ?>
             </div>
 
         </div>
@@ -145,16 +140,12 @@
     <hr />
 
     <?php echo CHtml::button('Cari Item', array(
-        'id' => 'btn_product',
+        'id' => 'btn_request_item',
         'name' => 'Search',
         'onclick' => '$("#search-dialog").dialog("open"); return false;',
         'onkeypress' => 'if (event.keyCode == 13) { $("#search-dialog").dialog("open"); return false; }'
     )); ?>
-    <?php echo CHtml::hiddenField('ItemId'); ?>
-
-    <div class="row">
-        <?php echo CHtml::error($purchaseItem->header, 'error'); ?>
-    </div>
+    <?php echo CHtml::hiddenField('RequestItemId'); ?>
 
     <div id="detail_div">
         <?php $this->renderPartial('_detail', array('purchaseItem' => $purchaseItem)); ?>
@@ -173,7 +164,7 @@
     'id' => 'search-dialog',
     // additional javascript options for the dialog plugin
     'options' => array(
-        'title' => 'Product',
+        'title' => 'Request Bahan Penunjang',
         'autoOpen' => false,
         'width' => 'auto',
         'modal' => true,
@@ -182,32 +173,54 @@
 
 <?php $this->widget('zii.widgets.grid.CGridView', array(
     'id' => 'product-grid',
-    'dataProvider' => $itemDataProvider,
-    'filter' => $item,
+    'dataProvider' => $requestItemDataProvider,
+    'filter' => $requestItemDetail,
     'selectionChanged' => 'js:function(id) {
-			$("#ItemId").val($.fn.yiiGridView.getSelection(id));
-			$("#search-dialog").dialog("close");
-			$.ajax({
-				type: "POST",
-				url: "' . CController::createUrl('ajaxHtmlAddItem', array('id' => $purchaseItem->header->id,)) . '",
-				data: $("form").serialize(),
-				success: function(html) { $("#detail_div").html(html); },
-			});
-		}',
+        $("#RequestItemId").val($.fn.yiiGridView.getSelection(id));
+        $("#search-dialog").dialog("close");
+        $.ajax({
+            type: "POST",
+            url: "' . CController::createUrl('ajaxHtmlAddItem', array('id' => $purchaseItem->header->id,)) . '",
+            data: $("form").serialize(),
+            success: function(html) { $("#detail_div").html(html); },
+        });
+    }',
     'columns' => array(
-        'code',
+        array(
+            'header' => 'Request #',
+            'value' => 'CHtml::encode($data->requestItemHeader->getCodeNumber(RequestItemHeader::CN_CONSTANT))'
+        ),
+        array(
+            'header' => 'Tanggal',
+            'value' => 'CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy", CHtml::value($data, "requestItemHeader.transaction_date")))'
+        ),
+        array(
+            'header' => 'Catatan',
+            'value' => 'CHtml::encode(CHtml::value($data, "requestItemHeader.note"))'
+        ),
+        array(
+            'header' => 'User Request',
+            'value' => 'CHtml::encode(CHtml::value($data, "requestItemHeader.admin.username"))'
+        ),
+        array(
+            'header' => 'Code',
+            'value' => 'CHtml::encode(CHtml::value($data, "item.code"))'
+        ),
         array(
             'header' => 'Item Name',
-            'filter' => CHtml::activeTextField($item, 'name'),
-            'value' => 'CHtml::encode(CHtml::value($data, "name"))'
+            'value' => 'CHtml::encode(CHtml::value($data, "item.name"))'
         ),
-        'description',
+        array(
+            'header' => 'Description',
+            'value' => 'CHtml::encode(CHtml::value($data, "item.description"))'
+        ),
         array(
             'header' => 'Category',
-            'filter' => CHtml::activeDropDownList($item, 'item_category_id', CHtml::listData(ItemCategory::model()->findAll(array('order' => 't.name ASC')), 'id', 'name'), array(
-                'empty' => ''
-            )),
-            'value' => 'CHtml::encode(CHtml::value($data, "itemCategory.name"))'
+            'value' => 'CHtml::encode(CHtml::value($data, "item.itemCategory.name"))'
+        ),
+        array(
+            'header' => 'Item / Jasa',
+            'value' => 'CHtml::encode(CHtml::value($data, "item.itemCategory.serviceCategory"))'
         ),
     ),
 )); ?>

@@ -13,7 +13,7 @@
         <th style="text-align: center;">Quantity</th>
         <th style="text-align: center;">Unit Price</th>
         <th style="text-align: center;">Pembulatan</th>
-        <th style="text-align: center; width: 15%">Total</th>
+        <th style="text-align: center; width: 10%">Total</th>
     </tr>
     <?php foreach ($saleInvoice->details as $i => $detail): ?>	
         <?php $workOrderCuttingDetail = WorkOrderCuttingDetail::model()->findByPk($detail->deliveryDetail->work_order_cutting_detail_id); ?>

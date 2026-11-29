@@ -20,7 +20,7 @@ class ManualSalePaymentController extends Controller {
             }
         }
         if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('salePaymentCreate') || Yii::app()->user->checkAccess('salePaymentEdit'))) {
+            if (!(Yii::app()->user->checkAccess('salePaymentCreate') || Yii::app()->user->checkAccess('salePaymentEdit') || Yii::app()->user->checkAccess('salePaymentView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

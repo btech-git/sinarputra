@@ -10,16 +10,17 @@ class QualityControlCuttingSummaryController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('qcCuttingReport')))
+            if (!(Yii::app()->user->checkAccess('qualityControlCuttingReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
         $qualityControlCutting = Search::bind(new QualityControlCuttingHeader('search'), isset($_GET['QualityControlCuttingHeader']) ? $_GET['QualityControlCuttingHeader'] : array());
 
@@ -60,8 +61,8 @@ class QualityControlCuttingSummaryController extends Controller {
     }
 
     protected function saveToExcel($qualityControlCuttingSummary, $startDate, $endDate) {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
         $startDate = (empty($startDate)) ? date('Y-m-d') : $startDate;
         $endDate = (empty($endDate)) ? date('Y-m-d') : $endDate;
@@ -113,7 +114,6 @@ class QualityControlCuttingSummaryController extends Controller {
             $worksheet->setCellValue("E{$counter}", CHtml::encode($header->productionCuttingHeader->getCodeNumber(ProductionCuttingHeader::CN_CONSTANT)));
  
             $counter ++;
-
         }
 
         $counter ++;
@@ -134,4 +134,3 @@ class QualityControlCuttingSummaryController extends Controller {
         Yii::app()->end();
     }
 }
-

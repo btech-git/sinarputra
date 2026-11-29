@@ -1,9 +1,31 @@
 <table>
     <tr>
-        <th style="text-align: center; width: 50%">Purchasing</th>
+        <th style="text-align: center; width: 50%">Pembelian</th>
         <th style="text-align: center">Create</th>
         <th style="text-align: center">Edit</th>
         <th style="text-align: center">View</th>
+    </tr>
+    <tr>
+        <td>Form Permintaan Pembelian</td>
+        <td style="text-align: center">
+            <?php //echo $counter; ?>
+            <?php echo CHtml::checkBox("Admin[roles][purchaseRequestCreate]", CHtml::resolveValue($model, "roles[purchaseRequestCreate]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'requestItemCreate'
+            )); ?>
+        </td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][purchaseRequestEdit]", CHtml::resolveValue($model, "roles[purchaseRequestEdit]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'requestItemEdit'
+            )); ?>
+        </td>
+        <td style="text-align: center">
+            <?php echo CHtml::checkBox("Admin[roles][purchaseRequestView]", CHtml::resolveValue($model, "roles[purchaseRequestView]"), array(
+                'id' => 'Admin_roles_' . $counter++, 
+                'value' => 'requestItemView'
+            )); ?>
+        </td>
     </tr>
     <tr>
         <td>Purchase Order Material</td>
@@ -73,7 +95,7 @@
 
 <table>
     <tr>
-        <th style="text-align: center; width: 50%">Accounting</th>
+        <th style="text-align: center; width: 50%">Penjualan</th>
         <th style="text-align: center">Create</th>
         <th style="text-align: center">Edit</th>
         <th style="text-align: center">View</th>
@@ -99,6 +121,15 @@
                 'value' => 'deliveryView'
             )); ?>
         </td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <th style="text-align: center; width: 50%">Accounting</th>
+        <th style="text-align: center">Create</th>
+        <th style="text-align: center">Edit</th>
+        <th style="text-align: center">View</th>
     </tr>
     <tr>
         <td>Invoice Customer</td>

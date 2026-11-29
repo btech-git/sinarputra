@@ -13,7 +13,7 @@ $this->breadcrumbs = array(
     }
 </style>
 
-<h1><?php echo $this->id . '/' . $this->action->id; ?></h1>
+<h1>View Pembelian Bahan Penunjang #<?php echo $purchaseItem->id; ?></h1>
 
 <?php $this->widget('zii.widgets.CDetailView', array(
     'data' => $purchaseItem,
@@ -35,13 +35,29 @@ $this->breadcrumbs = array(
             'value' => $purchaseItem->supplier->company,
         ),
         array(
+            'label' => 'T O P',
+            'value' => $purchaseItem->paymentStatus . ' setelah tukar faktur',
+        ),
+        array(
             'label' => 'Catatan',
             'value' => $purchaseItem->note,
+        ),
+        array(
+            'label' => 'Pembuat',
+            'value' => CHtml::encode(CHtml::value($purchaseItem, 'admin.username')),
+        ),
+        array(
+            'label' => 'Purchasing',
+            'value' => CHtml::encode(CHtml::value($purchaseItem, 'adminPurchasing.username')),
+            ),
+        array(
+            'label' => 'Finance',
+            'value' => CHtml::encode(CHtml::value($purchaseItem, 'adminFinance.username')),
         ),
     ),
 )); ?>
 
-<h2>Item</h2>
+<h2>Bahan Penunjang</h2>
 
 <?php $this->widget('zii.widgets.grid.CGridView', array(
     'id' => 'purchase-detail-grid',
@@ -53,7 +69,6 @@ $this->breadcrumbs = array(
         'item.code: Kode Barang',
         'item.name: Nama Barang',
         'item.description: Deskipsi',
-        'item.itemCategory.name: Category',
         array(
             'header' => 'Quantity',
             'value' => 'number_format($data->quantity, 0)',
@@ -61,6 +76,7 @@ $this->breadcrumbs = array(
                 'style' => 'text-align: right',
             ),
         ),
+        'item.unit.name: Satuan',
         array(
             'header' => 'Harga',
             'value' => 'number_format($data->unit_price, 2)',

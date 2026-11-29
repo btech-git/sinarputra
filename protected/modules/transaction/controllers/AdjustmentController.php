@@ -4,16 +4,12 @@ class AdjustmentController extends Controller {
 
     public function filters() {
         return array(
-			'access',
+            'access',
         );
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'view'
-                || $filterChain->action->id === 'create'
-                || $filterChain->action->id === 'ajaxHtmlAddProduct'
-                || $filterChain->action->id === 'ajaxHtmlRemoveProduct'
-                || $filterChain->action->id === 'updateAllProduct') {
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'create' || $filterChain->action->id === 'ajaxHtmlAddProduct' || $filterChain->action->id === 'ajaxHtmlRemoveProduct' || $filterChain->action->id === 'updateAllProduct') {
             if (!(Yii::app()->user->checkAccess('adjustmentCreate')))
                 $this->redirect(array('/site/login'));
         }

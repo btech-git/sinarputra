@@ -10,23 +10,21 @@ class DepositController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('depositCreate')))
+            if (!(Yii::app()->user->checkAccess('depositCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('depositEdit')))
+            if (!(Yii::app()->user->checkAccess('depositEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         
-        if ($filterChain->action->id === 'ajaxHtmlAddPayment'
-            || $filterChain->action->id === 'ajaxHtmlRemoveDetail'
-            || $filterChain->action->id === 'ajaxJsonTotal'
-            || $filterChain->action->id === 'view'
-            || $filterChain->action->id === 'memo'
-            || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('depositCreate') || Yii::app()->user->checkAccess('depositEdit')))
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('depositCreate') || Yii::app()->user->checkAccess('depositEdit') || Yii::app()->user->checkAccess('depositView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -34,8 +32,10 @@ class DepositController extends Controller {
 
     public function loadModel($id) {
         $model = DepositHeader::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 
@@ -45,25 +45,26 @@ class DepositController extends Controller {
         }
         if (isset($_POST['DepositDetail'])) {
             foreach ($_POST['DepositDetail'] as $i => $item) {
-                if (isset($deposit->details[$i]))
+                if (isset($deposit->details[$i])) {
                     $deposit->details[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new DepositDetail();
                     $detail->attributes = $item;
                     $deposit->details[] = $detail;
                 }
             }
-            if (count($_POST['DepositDetail']) < count($deposit->details))
+            if (count($_POST['DepositDetail']) < count($deposit->details)) {
                 array_splice($deposit->details, $i + 1);
-        }
-        else
+            }
+        } else {
             $deposit->details = array();
+        }
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $deposit = new Deposit(new DepositHeader(), array());
-        else {
+        } else {
             $depositHeader = $this->loadModel($id);
             $deposit = new Deposit($depositHeader, $depositHeader->depositDetails);
         }
@@ -82,8 +83,6 @@ class DepositController extends Controller {
         $accountDataProvider->criteria->with = array(
             'with' => 'accountCategory:resetScope'
         );
-
-//        $deposit->generateCodeNumber(date('m'), date('y'));
 
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
             $this->loadState($deposit);

@@ -20,7 +20,7 @@ class PurchasePaymentController extends Controller {
             }
         }
         if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('purchasePaymentCreate') || Yii::app()->user->checkAccess('purchasePaymentEdit'))) {
+            if (!(Yii::app()->user->checkAccess('purchasePaymentCreate') || Yii::app()->user->checkAccess('purchasePaymentEdit') || Yii::app()->user->checkAccess('purchasePaymentView'))) {
                 $this->redirect(array('/site/login'));
             }
         }
@@ -28,86 +28,43 @@ class PurchasePaymentController extends Controller {
         $filterChain->run();
     }
     
-    public function loadModel($id) {
-        $model = PurchasePaymentHeader::model()->findByPk($id);
-        if ($model === null) {
-            throw new CHttpException(404, 'The requested page does not exist.');
-        }
-        
-        return $model;
-    }
-
-    public function loadState($model) {
-        if (isset($_POST['PurchasePaymentHeader'])) {
-            $model->header->attributes = $_POST['PurchasePaymentHeader'];
-        }
-        if (isset($_POST['PurchasePaymentDetail'])) {
-            foreach ($_POST['PurchasePaymentDetail'] as $i => $item) {
-                if (isset($model->details[$i])) {
-                    $model->details[$i]->attributes = $item;
-                } else {
-                    $detail = new PurchasePaymentDetail();
-                    $detail->attributes = $item;
-                    $model->details[] = $detail;
-                }
-            }
-            if (count($_POST['PurchasePaymentDetail']) < count($model->details)) {
-                array_splice($model->details, $i + 1);
-            }
-        } else {
-            $model->details = array();
-        }
-    }
-
-    public function instantiate($id) {
-        if (empty($id)) {
-            $model = new PurchasePaymentComponent(new PurchasePaymentHeader(), array());
-        } else {
-            $header = $this->loadModel($id);
-            $model = new PurchasePaymentComponent($header, $header->purchasePaymentDetails);
-        }
-
-        return $model;
-    }
-
     public function actionCreate() {
-        $model = $this->instantiate(null);
-        $model->header->date = date('Y-m-d');
-        $model->header->admin_id = Yii::app()->user->id;
-        $model->header->created_datetime = date('Y-m-d H:i:s');
+        $purchasePayment = $this->instantiate(null);
+        $purchasePayment->header->date = date('Y-m-d');
+        $purchasePayment->header->admin_id = Yii::app()->user->id;
+        $purchasePayment->header->created_datetime = date('Y-m-d H:i:s');
 
-        $purchaseReceiptHeader = Search::bind(new PurchaseReceiptHeader('search'), isset($_GET['PurchaseReceiptHeader']) ? $_GET['PurchaseReceiptHeader'] : '');
-        $purchaseReceiptHeaderDataProvider = $purchaseReceiptHeader->searchForPurchasePayment();
-        $purchaseReceiptHeaderDataProvider->criteria->with = array(
+        $purchaseInvoice = Search::bind(new PurchaseInvoice('search'), isset($_GET['PurchaseInvoice']) ? $_GET['PurchaseInvoice'] : '');
+        $purchaseInvoiceDataProvider = $purchaseInvoice->searchForPurchasePayment();
+        $purchaseInvoiceDataProvider->criteria->with = array(
             'supplier:resetScope',
         );
 
-        $supplierCompany = isset($_GET['SupplierCompany']) ? $_GET['SupplierCompany'] : '';
-        if (!empty($supplierCompany)) {
-            $purchaseReceiptHeaderDataProvider->criteria->addCondition('supplier.company LIKE :supplier_company');
-            $purchaseReceiptHeaderDataProvider->criteria->params[':supplier_company'] = "%{$supplierCompany}%";
+        $supplier = Search::bind(new Supplier('search'), isset($_GET['Supplier']) ? $_GET['Supplier'] : array());
+        $supplierDataProvider = $supplier->search();
+
+        $supplierId = isset($_GET['PurchasePaymentHeader']['supplier_id']) ? $_GET['PurchasePaymentHeader']['supplier_id'] : '';
+
+        if (!empty($supplierId)) {
+            $purchaseInvoiceDataProvider->criteria->addCondition("t.supplier_id = :supplier_id");
+            $purchaseInvoiceDataProvider->criteria->params[':supplier_id'] = $supplierId;
         }
-
-        $account = Search::bind(new Account('search'), isset($_GET['Account']) ? $_GET['Account'] : '');
-        $accountDataProvider = $account->search();
-        $accountDataProvider->criteria->addCondition('t.account_category_id IN (59)');
-
+        
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
-            $this->loadState($model);
-            $model->generateCodeNumber(Yii::app()->dateFormatter->format('M', strtotime($model->header->date)), Yii::app()->dateFormatter->format('yy', strtotime($model->header->date)));
+            $this->loadState($purchasePayment);
+            $purchasePayment->generateCodeNumber(Yii::app()->dateFormatter->format('M', strtotime($purchasePayment->header->date)), Yii::app()->dateFormatter->format('yy', strtotime($purchasePayment->header->date)));
             
-            if ($model->save(Yii::app()->db)) {
-                $this->redirect(array('view', 'id' => $model->header->id));
+            if ($purchasePayment->save(Yii::app()->db)) {
+                $this->redirect(array('view', 'id' => $purchasePayment->header->id));
             }
         }
 
         $this->render('create', array(
-            'model' => $model,
-            'purchaseReceiptHeader' => $purchaseReceiptHeader,
-            'purchaseReceiptHeaderDataProvider' => $purchaseReceiptHeaderDataProvider,
-            'supplierCompany' => $supplierCompany,
-            'account' => $account,
-            'accountDataProvider' => $accountDataProvider
+            'purchasePayment' => $purchasePayment,
+            'purchaseInvoice' => $purchaseInvoice,
+            'purchaseInvoiceDataProvider' => $purchaseInvoiceDataProvider,
+            'supplier' => $supplier,
+            'supplierDataProvider' => $supplierDataProvider,
         ));
     }
 
@@ -127,41 +84,38 @@ class PurchasePaymentController extends Controller {
     }
 
     public function actionUpdate($id) {
-        $model = $this->instantiate($id);
-        $model->header->admin_id_updated = Yii::app()->user->id;
-        $model->header->updated_datetime = date('Y-m-d H:i:s');
+        $purchasePayment = $this->instantiate($id);
+        $purchasePayment->header->admin_id_updated = Yii::app()->user->id;
+        $purchasePayment->header->updated_datetime = date('Y-m-d H:i:s');
 
-        $purchaseReceiptHeader = Search::bind(new PurchaseReceiptHeader('search'), isset($_GET['PurchaseReceiptHeader']) ? $_GET['PurchaseReceiptHeader'] : '');
-        $purchaseReceiptHeaderDataProvider = $purchaseReceiptHeader->searchForPurchasePayment();
-        $purchaseReceiptHeaderDataProvider->criteria->with = array(
+        $purchaseInvoice = Search::bind(new PurchaseInvoice('search'), isset($_GET['PurchaseInvoice']) ? $_GET['PurchaseInvoice'] : '');
+        $purchaseInvoiceDataProvider = $purchaseInvoice->searchForPurchasePayment();
+        $purchaseInvoiceDataProvider->criteria->with = array(
             'supplier:resetScope',
         );
 
-        $supplierCompany = isset($_GET['SupplierCompany']) ? $_GET['SupplierCompany'] : '';
-        if (!empty($supplierCompany)) {
-            $purchaseReceiptHeaderDataProvider->criteria->addCondition('supplier.company LIKE :supplier_company');
-            $purchaseReceiptHeaderDataProvider->criteria->params[':supplier_company'] = "%{$supplierCompany}%";
+        $supplier = Search::bind(new Supplier('search'), isset($_GET['Supplier']) ? $_GET['Supplier'] : array());
+        $supplierDataProvider = $supplier->search();
+
+        if (!empty($purchasePayment->header->supplier_id)) {
+            $purchaseInvoiceDataProvider->criteria->addCondition("t.supplier_id = :supplier_id");
+            $purchaseInvoiceDataProvider->criteria->params[':supplier_id'] = $purchasePayment->header->supplier_id;
         }
-
-        $account = Search::bind(new Account('search'), isset($_GET['Account']) ? $_GET['Account'] : '');
-        $accountDataProvider = $account->search();
-        $accountDataProvider->criteria->addCondition('t.account_category_id IN (59)');
-
+        
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
-            $this->loadState($model);
+            $this->loadState($purchasePayment);
             
-            if ($model->save(Yii::app()->db)) {
-                $this->redirect(array('view', 'id' => $model->header->id));
+            if ($purchasePayment->save(Yii::app()->db)) {
+                $this->redirect(array('view', 'id' => $purchasePayment->header->id));
             }
         }
 
         $this->render('update', array(
-            'model' => $model,
-            'purchaseReceiptHeader' => $purchaseReceiptHeader,
-            'purchaseReceiptHeaderDataProvider' => $purchaseReceiptHeaderDataProvider,
-            'account' => $account,
-            'accountDataProvider' => $accountDataProvider,
-            'supplierCompany' => $supplierCompany,
+            'purchasePayment' => $purchasePayment,
+            'purchaseInvoice' => $purchaseInvoice,
+            'purchaseInvoiceDataProvider' => $purchaseInvoiceDataProvider,
+            'supplier' => $supplier,
+            'supplierDataProvider' => $supplierDataProvider,
         ));
     }
 
@@ -173,13 +127,9 @@ class PurchasePaymentController extends Controller {
             unset($_GET['pageSize']);
         }
         
-        $dataProvider = $model->search();
+        $dataProvider = $model->searchWithPaging();
         $dataProvider->criteria->with = array(
-            'purchaseReceiptHeader' => array(
-                'with' => array(
-                    'supplier:resetScope',                    
-                ),
-            ),
+            'supplier:resetScope',                    
         );
         
         $supplierCompany = isset($_GET['SupplierCompany']) ? $_GET['SupplierCompany'] : '';
@@ -190,10 +140,8 @@ class PurchasePaymentController extends Controller {
 
         $startDate = (isset($_GET['StartDate'])) ? $_GET['StartDate'] : '';
         $endDate = (isset($_GET['EndDate'])) ? $_GET['EndDate'] : '';
-        if ($startDate != '' || $endDate != '') {
-            $startDate = (empty($startDate)) ? date('Y-m-d') : $startDate;
-            $endDate = (empty($endDate)) ? date('Y-m-d') : $endDate;
-
+        
+        if (!empty($startDate && $endDate)) {
             $dataProvider->criteria->addBetweenCondition('t.date', $startDate, $endDate);
         }
 
@@ -237,47 +185,133 @@ class PurchasePaymentController extends Controller {
         }
     }
 
-    public function actionAjaxJsonPurchaseReceipt() {
+    public function actionMemo($id) {
+        $model = $this->loadModel($id);
+
+        $this->render('memo', array(
+            'model' => $model,
+        ));
+    }
+
+    public function actionAjaxJsonSupplier($id) {
         if (Yii::app()->request->isAjaxRequest) {
-            $purchaseReceiptHeaderId = isset($_POST['PurchasePaymentHeader']['purchase_receipt_header_id']) ? $_POST['PurchasePaymentHeader']['purchase_receipt_header_id'] : '';
-            $purchaseReceiptHeader = PurchaseReceiptHeader::model()->findByPk($purchaseReceiptHeaderId);
+            $purchasePayment = $this->instantiate($id);
+            $this->loadState($purchasePayment);
+            $supplier = Supplier::model()->findByPk($purchasePayment->header->supplier_id);
 
             $object = array(
-                'purchaseReceiptNumber' => CHtml::encode($purchaseReceiptHeader->getCodeNumber(PurchaseReceiptHeader::CN_CONSTANT)),
-                'purchaseReceiptDate' => CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy", CHtml::value($purchaseReceiptHeader, 'date'))),
-                'purchaseReceiptSupplier' => CHtml::encode(CHtml::value($purchaseReceiptHeader, 'supplier.company')),
-                'purchaseReceiptTotal' => CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($purchaseReceiptHeader, 'grand_total'))),
+                'supplier_id' => CHtml::value($supplier, 'id'),
+                'supplier_name' => CHtml::value($supplier, 'name'),
+                'supplier_company' => CHtml::value($supplier, 'company'),
+                'supplier_address_main' => CHtml::value($supplier, 'address_main'),
+                'supplier_due_days' => CHtml::value($supplier, 'invoice_due_days'),
             );
-
             echo CJSON::encode($object);
         }
     }
 
-    public function actionAjaxHtmlAddDetail($id) {
+    public function actionAjaxHtmlAddInvoices($id) {
         if (Yii::app()->request->isAjaxRequest) {
-            $model = $this->instantiate($id);
-            $this->loadState($model);
-            
-            if (isset($_POST['AccountId'])) {
-                $model->addDetail($_POST['AccountId']);
+            $purchasePayment = $this->instantiate($id);
+            $this->loadState($purchasePayment);
+
+            if (isset($_POST['selectedIds'])) {
+                $invoices = array();
+                $invoices = $_POST['selectedIds'];
+
+                foreach ($invoices as $invoice) {
+                    $purchasePayment->addInvoice($invoice);
+                }
             }
 
             $this->renderPartial('_detail', array(
-                'model' => $model,
+                'purchasePayment' => $purchasePayment,
             ));
         }
     }
 
     public function actionAjaxHtmlRemoveDetail($id, $index) {
         if (Yii::app()->request->isAjaxRequest) {
-            $model = $this->instantiate($id);
-            $this->loadState($model);
+            $purchasePayment = $this->instantiate($id);
+            $this->loadState($purchasePayment);
 
-            $model->removeDetailAt($index);
+            $purchasePayment->removeDetailAt($index);
 
             $this->renderPartial('_detail', array(
-                'model' => $model,
+                'purchasePayment' => $purchasePayment,
             ));
+        }
+    }
+    
+    public function actionAjaxHtmlResetDetail($id) {
+        if (Yii::app()->request->isAjaxRequest) {
+            $purchasePayment = $this->instantiate($id);
+            $this->loadState($purchasePayment);
+
+            $purchasePayment->resetDetail();
+
+            $this->renderPartial('_detail', array(
+                'purchasePayment' => $purchasePayment,
+            ));
+        }
+    }
+
+    public function actionAjaxJsonTotal($id, $index) {
+        if (Yii::app()->request->isAjaxRequest) {
+            $purchasePayment = $this->instantiate($id);
+
+            $this->loadState($purchasePayment);
+
+            $object = array(
+                'amount' => CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($purchasePayment->details[$index], 'amount'))),
+                'payment' => CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($purchasePayment, 'totalPayment'))),
+                'payable' => CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($purchasePayment, 'totalPayable'))),
+                'remaining' => CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($purchasePayment, 'remaining'))),
+            );
+
+            echo CJSON::encode($object);
+        }
+    }
+
+    public function instantiate($id) {
+        if (empty($id)) {
+            $model = new PurchasePaymentComponent(new PurchasePaymentHeader(), array());
+        } else {
+            $header = $this->loadModel($id);
+            $model = new PurchasePaymentComponent($header, $header->purchasePaymentDetails);
+        }
+
+        return $model;
+    }
+    
+    public function loadModel($id) {
+        $model = PurchasePaymentHeader::model()->findByPk($id);
+        if ($model === null) {
+            throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
+        return $model;
+    }
+
+    public function loadState($model) {
+        if (isset($_POST['PurchasePaymentHeader'])) {
+            $model->header->attributes = $_POST['PurchasePaymentHeader'];
+        }
+        if (isset($_POST['PurchasePaymentDetail'])) {
+            foreach ($_POST['PurchasePaymentDetail'] as $i => $item) {
+                if (isset($model->details[$i])) {
+                    $model->details[$i]->attributes = $item;
+                } else {
+                    $detail = new PurchasePaymentDetail();
+                    $detail->attributes = $item;
+                    $model->details[] = $detail;
+                }
+            }
+            if (count($_POST['PurchasePaymentDetail']) < count($model->details)) {
+                array_splice($model->details, $i + 1);
+            }
+        } else {
+            $model->details = array();
         }
     }
 }

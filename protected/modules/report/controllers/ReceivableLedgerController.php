@@ -4,13 +4,13 @@ class ReceivableLedgerController extends Controller {
 
     public function filters() {
         return array(
-//            'access',
+            'access',
         );
     }
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('receivableJournalReport'))) {
+            if (!(Yii::app()->user->checkAccess('receivableCustomerReportView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

@@ -4,14 +4,15 @@ class MaterialPaymentController extends Controller {
 
     public function filters() {
         return array(
-//            'access',
+            'access',
         );
     }
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('materialPaymentReport')))
+            if (!(Yii::app()->user->checkAccess('salePaymentReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

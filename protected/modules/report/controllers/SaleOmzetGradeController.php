@@ -10,16 +10,17 @@ class SaleOmzetGradeController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('saleReport')))
+            if (!(Yii::app()->user->checkAccess('saleMarketingReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
     }
 
     public function actionSummary() {
-		set_time_limit(0);
-		ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        ini_set('memory_limit', '1024M');
 		
         $sql = SqlViewGenerator::materialMonthlySales();
         $resultSet = Yii::app()->db->createCommand($sql)->queryAll(true);

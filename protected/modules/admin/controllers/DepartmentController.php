@@ -12,18 +12,19 @@ class DepartmentController extends CrudController {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!Yii::app()->user->checkAccess('hrgaCreateMaster'))
+            if (!Yii::app()->user->checkAccess('masterEmployeeDepartmentCreate')) {
                 $this->redirect(array('/site/login'));
-        } 
+            }
+        }
         if ($filterChain->action->id === 'update' || $filterChain->action->id === 'delete') {
-            if (!Yii::app()->user->checkAccess('hrgaEditMaster'))
-                $this->redirect(array('/site/login'));            
-        } 
+            if (!Yii::app()->user->checkAccess('masterEmployeeDepartmentEdit')) {
+                $this->redirect(array('/site/login'));
+            }
+        }
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('hrgaCreateMaster') || 
-            Yii::app()->user->checkAccess('hrgaEditMaster') || 
-            Yii::app()->user->checkAccess('hrgaViewMaster')))
-                $this->redirect(array('/site/login'));            
+            if (!(Yii::app()->user->checkAccess('masterEmployeeDepartmentCreate') || Yii::app()->user->checkAccess('masterEmployeeDepartmentEdit') || Yii::app()->user->checkAccess('masterEmployeeDepartmentView'))) {
+                $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -40,8 +41,9 @@ class DepartmentController extends CrudController {
 
         if (isset($_POST['Department'])) {
             $model->attributes = $_POST['Department'];
-            if ($model->save())
+            if ($model->save()) {
                 $this->redirect(array('view', 'id' => $model->id));
+            }
         }
 
         $this->render('create', array(
@@ -54,8 +56,9 @@ class DepartmentController extends CrudController {
 
         if (isset($_POST['Department'])) {
             $model->attributes = $_POST['Department'];
-            if ($model->save())
+            if ($model->save()) {
                 $this->redirect(array('view', 'id' => $model->id));
+            }
         }
 
         $this->render('update', array(
@@ -67,11 +70,12 @@ class DepartmentController extends CrudController {
         if (Yii::app()->request->isPostRequest) {
             $this->loadModel($id)->delete();
 
-            if (!isset($_GET['ajax']))
+            if (!isset($_GET['ajax'])) {
                 $this->redirect(isset($_POST['returnUrl']) ? $_POST['returnUrl'] : array('admin'));
-        }
-        else
+            }
+        } else {
             throw new CHttpException(400, 'Invalid request. Please do not repeat this request again.');
+        }
     }
 
     public function actionIndex() {
@@ -84,8 +88,9 @@ class DepartmentController extends CrudController {
     public function actionAdmin() {
         $model = new Department('search');
         $model->unsetAttributes();
-        if (isset($_GET['Department']))
+        if (isset($_GET['Department'])) {
             $model->attributes = $_GET['Department'];
+        }
 
         $this->render('admin', array(
             'model' => $model,
@@ -94,8 +99,10 @@ class DepartmentController extends CrudController {
 
     public function loadModel($id) {
         $model = Department::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 

@@ -20,7 +20,7 @@ class ManualDeliveryController extends Controller {
             }
         }
         if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('deliveryCreate') || Yii::app()->user->checkAccess('deliveryEdit'))) {
+            if (!(Yii::app()->user->checkAccess('deliveryCreate') || Yii::app()->user->checkAccess('deliveryEdit') || Yii::app()->user->checkAccess('deliveryView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

@@ -10,18 +10,19 @@ class QualityControlCuttingController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('qcCuttingCreate')))
+            if (!(Yii::app()->user->checkAccess('qcCuttingCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('qcCuttingEdit')))
+            if (!(Yii::app()->user->checkAccess('qcCuttingEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'view'
-                || $filterChain->action->id === 'memo'
-                || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('qcCuttingCreate') || Yii::app()->user->checkAccess('qcCuttingEdit')))
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('qcCuttingCreate') || Yii::app()->user->checkAccess('qcCuttingEdit') || Yii::app()->user->checkAccess('qcCuttingView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

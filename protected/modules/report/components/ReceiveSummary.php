@@ -33,8 +33,7 @@ class ReceiveSummary extends CComponent {
     }
 
     public function setupFilter($startDate, $endDate, $supplierName) {
-        $startDate = (empty($startDate)) ? date('Y-m-d') : $startDate;
-        $endDate = (empty($endDate)) ? date('Y-m-d') : $endDate;
+        
         $this->dataProvider->criteria->addBetweenCondition('t.date', $startDate, $endDate);
         $this->dataProvider->criteria->compare('supplier.company', $supplierName, TRUE);
     }

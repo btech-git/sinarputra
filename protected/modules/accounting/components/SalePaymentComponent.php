@@ -43,9 +43,9 @@ class SalePaymentComponent extends CComponent {
                 $detail->income_tax = ((int)$saleInvoiceHeader->is_tax_income == 1) ? 2 : 0;
                 $this->details[] = $detail;
             }
-        }
-        else
+        } else {
             $this->header->addError('error', 'Invoice tidak ada di dalam detail');
+        }
     }
 
     public function removeDetailAt($index) {
@@ -60,10 +60,11 @@ class SalePaymentComponent extends CComponent {
         $dbTransaction = $dbConnection->beginTransaction();
         try {
             $valid = $this->validate() && IdempotentManager::build()->save() && $this->flush();
-            if ($valid)
+            if ($valid) {
                 $dbTransaction->commit();
-            else
+            } else {
                 $dbTransaction->rollback();
+            }
         } catch (Exception $e) {
             $dbTransaction->rollback();
             $valid = false;
@@ -78,15 +79,17 @@ class SalePaymentComponent extends CComponent {
         try {
             $valid = true;
 
-            foreach ($this->details as $detail)
+            foreach ($this->details as $detail) {
                 $valid = $valid && $detail->delete();
+            }
 
             $valid = $valid && $this->header->delete();
 
-            if ($valid)
+            if ($valid) {
                 $dbTransaction->commit();
-            else
+            } else {
                 $dbTransaction->rollback();
+            }
         } catch (Exception $e) {
             $dbTransaction->rollback();
             $valid = false;
@@ -106,9 +109,9 @@ class SalePaymentComponent extends CComponent {
                 $fields = array('memo', 'amount', 'income_tax');
                 $valid = $detail->validate($fields) && $valid;
             }
-        }
-        else
+        } else {
             $valid = false;
+        }
 
         return $valid;
     }
@@ -129,8 +132,9 @@ class SalePaymentComponent extends CComponent {
         $detailsCount = count($this->details);
         for ($i = 0; $i < $detailsCount; $i++) {
             for ($j = $i; $j < $detailsCount; $j++) {
-                if ($i === $j)
+                if ($i === $j) {
                     continue;
+                }
 
                 if ($this->details[$i]->sale_invoice_header_id === $this->details[$j]->sale_invoice_header_id) {
                     $valid = false;
@@ -168,10 +172,7 @@ class SalePaymentComponent extends CComponent {
 
             $valid = $detail->save(false) && $valid;
 
-            $saleInvoiceHeader = SaleInvoiceHeader::model()->findByPk($detail->sale_invoice_header_id);
             if ((int)$detail->is_inactive === 0) {
-                $saleInvoiceHeader->total_payment = $saleInvoiceHeader->getPayment();
-                
                 $accountingJournalDebitAccount = AccountingJournalHelper::make(
                     'debit', 
                     $this->header->getCodeNumber(SalePaymentHeader::CN_CONSTANT), 
@@ -222,10 +223,10 @@ class SalePaymentComponent extends CComponent {
                 $receivableLedger->admin_id = $this->header->admin_id;
                 $receivableLedger->posting_datetime = date('Y-m-d H:i:s');
                 $valid = $receivableLedger->save(false) && $valid;
-
-            } else {
-                $saleInvoiceHeader->total_payment = 0.00;
             }
+            
+            $saleInvoiceHeader = SaleInvoiceHeader::model()->findByPk($detail->sale_invoice_header_id);
+            $saleInvoiceHeader->total_payment = $saleInvoiceHeader->getPayment();
             $valid = $saleInvoiceHeader->update(array('total_payment')) && $valid;
         }
 

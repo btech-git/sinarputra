@@ -8,26 +8,24 @@
     <?php foreach ($expense->details as $i => $detail): ?>
         <tr style="background-color: azure">
             <!--Akun-->	
-            <td style="text-align: center">
+            <td>
                 <?php echo CHtml::activeHiddenField($detail, "[$i]account_id"); ?>
                 <?php echo CHtml::encode(CHtml::value($detail, 'account.name')); ?>
                 <?php echo CHtml::error($detail, 'account_id'); ?>
             </td>
             <!--amount-->
             <td style="text-align: center;">
-                <?php
-                echo CHtml::activeTextField($detail, "[$i]amount", array('size' => 10, 'maxlength' => 10,
+                <?php echo CHtml::activeTextField($detail, "[$i]amount", array('size' => 10, 'maxlength' => 10,
                     'onchange' => CHtml::ajax(array(
                         'type' => 'POST',
                         'dataType' => 'JSON',
                         'url' => CController::createUrl('ajaxJsonTotal', array('id' => $expense->header->id, 'index' => $i)),
                         'success' => 'function(data) {
-								$("#amount_' . $i . '").html(data.amount);
-								$("#grand_total").html(data.grandTotal);
-						}',
+                            $("#amount_' . $i . '").html(data.amount);
+                            $("#grand_total").html(data.grandTotal);
+                        }',
                     )),
-                ));
-                ?>
+                )); ?>
                 <div id="amount_<?php echo $i; ?>" style="text-align: right; font-size: smaller">
                     <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'amount'))); ?>
                 </div>

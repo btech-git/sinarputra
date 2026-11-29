@@ -10,17 +10,17 @@ class PurchaseItemController extends Controller {
     
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('purchaseCreate'))) {
+            if (!(Yii::app()->user->checkAccess('purchaseItemCreate'))) {
                 $this->redirect(array('/site/login'));
             }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('purchaseEdit'))) {
+            if (!(Yii::app()->user->checkAccess('purchaseItemEdit'))) {
                 $this->redirect(array('/site/login'));
             }
         }
         if ($filterChain->action->id === 'admin' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'view') {
-            if (!(Yii::app()->user->checkAccess('purchaseCreate') || Yii::app()->user->checkAccess('purchaseEdit'))) {
+            if (!(Yii::app()->user->checkAccess('purchaseItemCreate') || Yii::app()->user->checkAccess('purchaseItemEdit') || Yii::app()->user->checkAccess('purchaseItemView'))) {
                 $this->redirect(array('/site/login'));
             }
         }
@@ -39,8 +39,8 @@ class PurchaseItemController extends Controller {
         $purchaseItem->header->admin_accounting_id = 23;
         $purchaseItem->header->admin_finance_id = 16;
 
-        $item = Search::bind(new Item('search'), isset($_GET['Item']) ? $_GET['Item'] : array());
-        $itemDataProvider = $item->searchForPurchaseItem();
+        $requestItemDetail = Search::bind(new RequestItemDetail('search'), isset($_GET['RequestItemDetail']) ? $_GET['RequestItemDetail'] : array());
+        $requestItemDataProvider = $requestItemDetail->searchForPurchaseItem();
 
         $supplier = Search::bind(new Supplier('search'), isset($_GET['Supplier']) ? $_GET['Supplier'] : array());
         $supplierDataProvider = $supplier->search();
@@ -59,8 +59,8 @@ class PurchaseItemController extends Controller {
             'purchaseItem' => $purchaseItem,
             'supplier' => $supplier,
             'supplierDataProvider' => $supplierDataProvider,
-            'item' => $item,
-            'itemDataProvider' => $itemDataProvider,
+            'requestItemDetail' => $requestItemDetail,
+            'requestItemDataProvider' => $requestItemDataProvider,
         ));
     }
 
@@ -69,8 +69,8 @@ class PurchaseItemController extends Controller {
         $purchaseItem->header->admin_id_updated = Yii::app()->user->id;
         $purchaseItem->header->updated_datetime = date('Y-m-d H:i:s');
 
-        $item = Search::bind(new Item('search'), isset($_GET['Item']) ? $_GET['Item'] : array());
-        $itemDataProvider = $item->searchForPurchaseItem();
+        $requestItemDetail = Search::bind(new RequestItemDetail('search'), isset($_GET['RequestItemDetail']) ? $_GET['RequestItemDetail'] : array());
+        $requestItemDataProvider = $requestItemDetail->searchForPurchaseItem();
 
         $supplier = Search::bind(new Supplier('search'), isset($_GET['Supplier']) ? $_GET['Supplier'] : array());
         $supplierDataProvider = $supplier->search();
@@ -89,8 +89,8 @@ class PurchaseItemController extends Controller {
             'purchaseItem' => $purchaseItem,
             'supplier' => $supplier,
             'supplierDataProvider' => $supplierDataProvider,
-            'item' => $item,
-            'itemDataProvider' => $itemDataProvider,
+            'requestItemDetail' => $requestItemDetail,
+            'requestItemDataProvider' => $requestItemDataProvider,
         ));
     }
 
@@ -181,6 +181,7 @@ class PurchaseItemController extends Controller {
                 'supplier_name' => CHtml::value($supplier, 'name'),
                 'supplier_company' => CHtml::value($supplier, 'company'),
                 'supplier_address' => nl2br(CHtml::value($supplier, 'address_main')),
+                'supplier_payment_term' => CHtml::value($supplier, 'invoice_due_days'),
             );
             echo CJSON::encode($object);
         }
@@ -248,8 +249,8 @@ class PurchaseItemController extends Controller {
             $purchaseItem = $this->instantiate($id);
             $this->loadState($purchaseItem);
 
-            if (isset($_POST['ItemId'])) {
-                $purchaseItem->addDetail($_POST['ItemId']);
+            if (isset($_POST['RequestItemId'])) {
+                $purchaseItem->addDetail($_POST['RequestItemId']);
             }
 
             $this->renderPartial('_detail', array(

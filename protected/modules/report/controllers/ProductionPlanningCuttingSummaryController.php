@@ -10,8 +10,9 @@ class ProductionPlanningCuttingSummaryController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('ppcCuttingReport')))
+            if (!(Yii::app()->user->checkAccess('productionPlanningCuttingReportView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();

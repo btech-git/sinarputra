@@ -10,18 +10,19 @@ class ProductionPlanningCuttingController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'create') {
-            if (!(Yii::app()->user->checkAccess('ppcCuttingCreate')))
+            if (!(Yii::app()->user->checkAccess('ppcCuttingCreate'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
         if ($filterChain->action->id === 'delete' || $filterChain->action->id === 'update') {
-            if (!(Yii::app()->user->checkAccess('ppcCuttingEdit')))
+            if (!(Yii::app()->user->checkAccess('ppcCuttingEdit'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
-        if ($filterChain->action->id === 'view'
-                || $filterChain->action->id === 'memo'
-                || $filterChain->action->id === 'admin') {
-            if (!(Yii::app()->user->checkAccess('ppcCuttingCreate') || Yii::app()->user->checkAccess('ppcCuttingEdit')))
+        if ($filterChain->action->id === 'view' || $filterChain->action->id === 'memo' || $filterChain->action->id === 'admin') {
+            if (!(Yii::app()->user->checkAccess('ppcCuttingCreate') || Yii::app()->user->checkAccess('ppcCuttingEdit') || Yii::app()->user->checkAccess('ppcCuttingView'))) {
                 $this->redirect(array('/site/login'));
+            }
         }
 
         $filterChain->run();
@@ -29,36 +30,40 @@ class ProductionPlanningCuttingController extends Controller {
 
     public function loadModel($id) {
         $model = ProductionPlanningCuttingHeader::model()->findByPk($id);
-        if ($model === null)
+        if ($model === null) {
             throw new CHttpException(404, 'The requested page does not exist.');
+        }
+        
         return $model;
     }
 
     protected function loadState(&$model) {
-        if (isset($_POST['ProductionPlanningCuttingHeader']))
+        if (isset($_POST['ProductionPlanningCuttingHeader'])) {
             $model->header->attributes = $_POST['ProductionPlanningCuttingHeader'];
+        }
 
         if (isset($_POST['ProductionPlanningCuttingDetail'])) {
             foreach ($_POST['ProductionPlanningCuttingDetail'] as $i => $item) {
-                if (isset($model->details[$i]))
+                if (isset($model->details[$i])) {
                     $model->details[$i]->attributes = $item;
-                else {
+                } else {
                     $detail = new ProductionPlanningCuttingDetail();
                     $detail->attributes = $item;
                     $model->details[] = $detail;
                 }
             }
-            if (count($_POST['ProductionPlanningCuttingDetail']) < count($model->details))
+            if (count($_POST['ProductionPlanningCuttingDetail']) < count($model->details)) {
                 array_splice($model->details, $i + 1);
-        }
-        else
+            }
+        } else {
             $model->details = array();
+        }
     }
 
     public function instantiate($id) {
-        if (empty($id))
+        if (empty($id)) {
             $model = new ProductionPlanningCutting(new ProductionPlanningCuttingHeader(), array());
-        else {
+        } else {
             $header = $this->loadModel($id);
             $model = new ProductionPlanningCutting($header, $header->productionPlanningCuttingDetails);
         }
@@ -98,8 +103,8 @@ class ProductionPlanningCuttingController extends Controller {
             $workOrderCuttingHeaderDataProvider->criteria->params[':customer_company'] = "%{$customerCompanyCutting}%";
         }
 
-		$workOrderCuttingHeaderDataProvider->criteria->addCondition("saleHeader.customer_order_number LIKE :customer_order_number");
-		$workOrderCuttingHeaderDataProvider->criteria->params[':customer_order_number'] = "%{$customerPurchaseNumber}%";
+        $workOrderCuttingHeaderDataProvider->criteria->addCondition("saleHeader.customer_order_number LIKE :customer_order_number");
+        $workOrderCuttingHeaderDataProvider->criteria->params[':customer_order_number'] = "%{$customerPurchaseNumber}%";
 
         $workOrderReplacementHeader = Search::bind(new WorkOrderReplacementHeader('search'), isset($_GET['WorkOrderReplacementHeader']) ? $_GET['WorkOrderReplacementHeader'] : '');
         $workOrderReplacementHeaderDataProvider = $workOrderReplacementHeader->searchForProductionPlanningReplacement();

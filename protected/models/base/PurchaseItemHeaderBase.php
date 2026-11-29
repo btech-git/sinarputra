@@ -24,6 +24,7 @@
  * @property string $updated_datetime
  * @property string $expense_amount
  * @property integer $account_id_expense
+ * @property string $tax_income_percentage
  *
  * @property PurchaseItemDetail[] $purchaseItemDetails
  * @property Admin $admin
@@ -46,9 +47,10 @@ class PurchaseItemHeaderBase extends MonthlyTransactionActiveRecord {
             array('cn_ordinal, cn_month, cn_year, date, supplier_id, admin_id, admin_purchasing_id, admin_accounting_id, admin_finance_id', 'required'),
             array('cn_ordinal, cn_month, cn_year, payment_period, supplier_id, admin_id, is_tax, is_tax_income, is_inactive, tax_percentage, admin_purchasing_id, admin_accounting_id, admin_finance_id, admin_id_updated, account_id_expense', 'numerical', 'integerOnly' => true),
             array('discount, expense_amount', 'length', 'max' => 18),
+            array('tax_income_percentage', 'length', 'max' => 10),
             array('estimate_receive_date, note, created_datetime, updated_datetime', 'safe'),
             // The following rule is used by search().
-            array('id, cn_ordinal, cn_month, cn_year, date, estimate_receive_date, payment_period, discount, note, supplier_id, admin_id, is_tax, is_tax_income, is_inactive, tax_percentage, admin_purchasing_id, admin_accounting_id, admin_finance_id, created_datetime, admin_id_updated, updated_datetime, expense_amount, account_id_expense', 'safe', 'on' => 'search'),
+            array('id, cn_ordinal, cn_month, cn_year, date, estimate_receive_date, payment_period, discount, note, supplier_id, admin_id, is_tax, is_tax_income, is_inactive, tax_percentage, admin_purchasing_id, admin_accounting_id, admin_finance_id, created_datetime, admin_id_updated, updated_datetime, expense_amount, account_id_expense, tax_income_percentage', 'safe', 'on' => 'search'),
         );
     }
 
@@ -120,10 +122,10 @@ class PurchaseItemHeaderBase extends MonthlyTransactionActiveRecord {
         $criteria->compare('t.updated_datetime', $this->updated_datetime, true);
         $criteria->compare('t.expense_amount', $this->expense_amount, true);
         $criteria->compare('t.account_id_expense', $this->account_id_expense);
+        $criteria->compare('t.tax_income_percentage', $this->tax_income_percentage);
 
         return new CActiveDataProvider($this, array(
             'criteria' => $criteria,
         ));
     }
-
 }
