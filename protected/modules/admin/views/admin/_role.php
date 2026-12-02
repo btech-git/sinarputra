@@ -44,7 +44,7 @@
             <td>
                 <?php echo CHtml::checkBox("Admin[roles][accountingHead]", CHtml::resolveValue($model, "roles[accountingHead]"), array(
                     'id' => 'Admin_roles_' . $counter, 
-                    'value' => 'accounting'
+                    'value' => 'accountingHead'
                 )); ?>
                 <?php echo CHtml::label('All Accounting', 'Admin_roles_' . $counter++, array('style' => 'display: inline')); ?>
             </td>

@@ -59,8 +59,9 @@ class ReceiveController extends Controller {
             $this->loadState($receive);
             $receive->generateCodeNumber(Yii::app()->dateFormatter->format('M', strtotime($receive->header->date)), Yii::app()->dateFormatter->format('yy', strtotime($receive->header->date)));
             
-            if ($receive->save(Yii::app()->db))
+            if ($receive->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $receive->header->id));
+            }
         }
 
         $this->render('create', array(

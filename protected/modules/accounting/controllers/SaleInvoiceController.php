@@ -474,14 +474,21 @@ class SaleInvoiceController extends Controller {
         set_time_limit(0);
         ini_set('memory_limit', '1024M');
 
-        header('Content-type: text/xml');
-        header('Content-Disposition: attachment;filename="eFaktur Coretax.xml"');
-        header('Cache-Control: max-age=0');
-        
-        $this->renderPartial('exportXml', array(
+        // Render first (3rd param = true returns the output as a string)
+        $xml = $this->renderPartial('exportXml', array(
             'saleInvoiceHeaders' => $saleInvoiceHeaders,
-        ));
+        ), true);
 
+        // Drop any stray output (warnings, whitespace, BOM) before the XML
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+
+        header('Content-Type: text/xml; charset=utf-8');
+        header('Content-Disposition: attachment; filename="eFaktur Coretax.xml"');
+        header('Cache-Control: max-age=0');
+
+        echo $xml;
         Yii::app()->end();
     }
 

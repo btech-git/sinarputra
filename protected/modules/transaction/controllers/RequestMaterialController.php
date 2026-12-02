@@ -135,8 +135,26 @@ class RequestMaterialController extends Controller {
             $requestMaterial = $this->instantiate($id);
             $this->loadState($requestMaterial);
 
-            $requestMaterialDetail = new RequestMaterialDetail();
-            $requestMaterial->details[] = $requestMaterialDetail;
+            $quantity = isset($_POST['Quantity']) ? $_POST['Quantity'] : 0;
+            $materialName = isset($_POST['MaterialName']) ? $_POST['MaterialName'] : '';
+            $productCategoryId = isset($_POST['ProductCategoryId']) ? $_POST['ProductCategoryId'] : '';
+            $height = isset($_POST['Height']) ? $_POST['Height'] : '0.00';
+            $width = isset($_POST['Width']) ? $_POST['Width'] : '0.00';
+            $length = isset($_POST['Length']) ? $_POST['Length'] : '0.00';
+            
+            if (!empty($materialName) && !empty($productCategoryId) && !empty($height) && !empty($length)) {
+                for ($i = 0; $i < $quantity; $i++) {
+                    $requestMaterialDetail = new RequestMaterialDetail();
+                    $requestMaterialDetail->material_name = $materialName;
+                    $requestMaterialDetail->product_category_id = $productCategoryId;
+                    $requestMaterialDetail->quantity = 1;
+                    $requestMaterialDetail->height = $height;
+                    $requestMaterialDetail->width = $width;
+                    $requestMaterialDetail->length = $length;
+                    $requestMaterialDetail->weight = $requestMaterialDetail->getWeightForRequestMaterial();
+                    $requestMaterial->details[] = $requestMaterialDetail;
+                }
+            }
 
             $this->renderPartial('_detail', array(
                 'requestMaterial' => $requestMaterial,
@@ -165,6 +183,21 @@ class RequestMaterialController extends Controller {
             $object = array(
                 'totalQuantity' => CHtml::encode(Yii::app()->numberFormatter->format('#,##0', $requestMaterial->totalQuantity)),
                 'totalWeight' => CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $requestMaterial->totalWeight)),
+            );
+
+            echo CJSON::encode($object);
+        }
+    }
+
+    public function actionAjaxJsonGetProductWeight($id, $index) {
+        if (Yii::app()->request->isAjaxRequest) {
+            $requestMaterial = $this->instantiate($id);
+            $this->loadState($requestMaterial);
+
+            $requestMaterial->details[$index]->weight = $requestMaterial->details[$index]->weightForRequestMaterial;
+
+            $object = array(
+                'weight' => CHtml::encode(CHtml::value($requestMaterial->details[$index], 'weightForRequestMaterial')),
             );
 
             echo CJSON::encode($object);

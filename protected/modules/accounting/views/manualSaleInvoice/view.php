@@ -39,14 +39,6 @@
                 'label' => 'Jenis Invoice',
                 'value' => CHtml::encode($saleInvoice->getServiceType($saleInvoice->service_type)),
             ),
-//            array(
-//                'label' => 'SPK #',
-//                'value' => CHtml::encode($saleInvoice->workOrderCuttingHeader->getCodeNumber(WorkOrderCuttingHeader::CN_CONSTANT)),
-//            ),
-//            array(
-//                'label' => 'SPK Tanggal',
-//                'value' => Yii::app()->dateFormatter->format("d MMMM yyyy", $saleInvoice->workOrderCuttingHeader->date),
-//            ),
             array(
                 'label' => 'Customer PO #',
                 'value' => empty($saleInvoice->work_order_cutting_header_id) ? CHtml::encode(CHtml::value($saleInvoice, 'purchase_order_number')) : CHtml::encode(CHtml::value($saleInvoice, 'workOrderCuttingHeader.saleHeader.customer_order_number')),

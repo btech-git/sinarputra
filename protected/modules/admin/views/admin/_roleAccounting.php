@@ -11,19 +11,19 @@
             <?php //echo $counter; ?>
             <?php echo CHtml::checkBox("Admin[roles][purchaseRequestCreate]", CHtml::resolveValue($model, "roles[purchaseRequestCreate]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'requestItemCreate'
+                'value' => 'purchaseRequestCreate'
             )); ?>
         </td>
         <td style="text-align: center">
             <?php echo CHtml::checkBox("Admin[roles][purchaseRequestEdit]", CHtml::resolveValue($model, "roles[purchaseRequestEdit]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'requestItemEdit'
+                'value' => 'purchaseRequestEdit'
             )); ?>
         </td>
         <td style="text-align: center">
             <?php echo CHtml::checkBox("Admin[roles][purchaseRequestView]", CHtml::resolveValue($model, "roles[purchaseRequestView]"), array(
                 'id' => 'Admin_roles_' . $counter++, 
-                'value' => 'requestItemView'
+                'value' => 'purchaseRequestView'
             )); ?>
         </td>
     </tr>

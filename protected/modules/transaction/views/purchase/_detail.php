@@ -20,10 +20,10 @@
             <?php $tabIndex = $i * 8; ?>
             <tr>
                 <!--nama barang-->
-                <?php if ($detail->work_order_cutting_detail_id != NULL): ?>
+                <?php if ($detail->request_material_detail_id != NULL): ?>
                     <td>
                         <?php echo CHtml::encode(CHtml::value($detail, 'product_name')); ?>
-                        <?php echo CHtml::activeHiddenField($detail, "[$i]request_material_detail_id"); ?>
+                        <?php echo CHtml::activeTextField($detail, "[$i]request_material_detail_id"); ?>
                         <?php //echo CHtml::activeHiddenField($detail, "[$i]work_order_cutting_detail_id"); ?>
                         <?php echo CHtml::activeHiddenField($detail, "[$i]product_name"); ?>
                     </td>

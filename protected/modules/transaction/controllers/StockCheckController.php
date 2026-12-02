@@ -9,21 +9,15 @@ class StockCheckController extends Controller {
     }
 
     public function filterAccess($filterChain) {
-        if ($filterChain->action->id === 'summary') {
+        if (
+            $filterChain->action->id === 'summary' || $filterChain->action->id === 'adminReceive' || $filterChain->action->id === 'updateReceive' ||
+            $filterChain->action->id === 'adminCutting' || $filterChain->action->id === 'updateCutting'
+        ) {
             if (!(Yii::app()->user->checkAccess('stockCheckView'))) {
                 $this->redirect(array('/site/login'));
             }
         }
         
-        if ($filterChain->action->id === 'adminReceive' || 
-            $filterChain->action->id === 'updateReceive' ||
-            $filterChain->action->id === 'adminCutting' ||
-            $filterChain->action->id === 'updateCutting') {
-            if (!(Yii::app()->user->checkAccess('inventory'))) {
-                $this->redirect(array('/site/login'));
-            }
-        }
-
         $filterChain->run();
     }
 

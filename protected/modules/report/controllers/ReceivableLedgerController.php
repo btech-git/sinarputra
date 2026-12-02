@@ -10,7 +10,7 @@ class ReceivableLedgerController extends Controller {
 
     public function filterAccess($filterChain) {
         if ($filterChain->action->id === 'summary') {
-            if (!(Yii::app()->user->checkAccess('receivableCustomerReportView'))) {
+            if (!(Yii::app()->user->checkAccess('accountingLedgerReportView'))) {
                 $this->redirect(array('/site/login'));
             }
         }

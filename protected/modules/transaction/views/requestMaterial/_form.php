@@ -52,17 +52,35 @@
 
     <hr />
 
-    <?php echo CHtml::button('Tambah Material', array(
-        'id' => 'btn_product',
-        'onclick' => '$.ajax({
-            type: "POST",
-            data: $("form").serialize(),
-            url: "' . CController::createUrl('ajaxHtmlAddMaterial', array('id' => $requestMaterial->header->id)) . '",
-            success: function(html){
-                $("#detail_div").html(html);
-            }
-        })'
-    )); ?>
+    <div class="row">
+        <?php echo CHtml::textField('MaterialName', '', array('placeholder' => 'Nama Material', 'size' => 25)); ?>
+        <?php echo CHtml::dropDownList('ProductCategoryId', '', CHtml::listData(ProductCategory::model()->findAll(array(
+            'condition' => 'id IN (1, 2, 3, 5)'
+        )), 'id', 'name'), array(
+            'empty' => '-Select Category-',
+        )); ?>
+        <?php echo CHtml::textField('Quantity', '', array('placeholder' => 'Quantity', 'size' => 5, 'maxLength' => 10)); ?>
+        <?php echo CHtml::button('+ Material', array(
+            'id' => 'btn_material',
+            'onclick' => '
+                $.ajax({
+                    type: "POST",
+                    data: $("form").serialize(),
+                    url: "'. CController::createUrl('ajaxHtmlAddMaterial', array('id' => $requestMaterial->header->id)). '",
+                    success: function(html){
+                        $("#detail_div").html(html);
+                        $("#MaterialName").val("");
+                        $("#ProductCategoryId").val("");
+                        $("#Height").val("");
+                        $("#Width").val("");
+                        $("#Length").val("");
+                        $("#Weight").val("");
+                        $("#Quantity").val("");
+                    }
+                });
+            '
+        )); ?>
+    </div>
 
     <div id="detail_div">
         <?php $this->renderPartial('_detail', array('requestMaterial' => $requestMaterial)); ?>
