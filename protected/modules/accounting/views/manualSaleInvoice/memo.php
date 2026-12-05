@@ -14,7 +14,7 @@ Yii::app()->clientScript->registerCss('memo', '
         size:auto;
         margin: 5px 0px 0px 0px;
     }
-    .hcolumn1 { width: 50% }
+    .hcolumn1 { width:. 50% }
     .hcolumn2 { width: 50% }
 
     .hcolumn1header { width: 35% }
@@ -142,7 +142,7 @@ Yii::app()->clientScript->registerCss('memo', '
         </tr>
     </table>
 
-    <table class="memo" style="width:95%; font-size: 11px">
+    <table class="memo" style="width:98%; font-size: 11px">
         <tr id="theader">
             <th style="width: 3%; border-left: 2px solid; border-bottom: 2px solid">No.</th>
             <th style="border-bottom: 2px solid">N a m a &nbsp;&nbsp; B a r a n g</th>

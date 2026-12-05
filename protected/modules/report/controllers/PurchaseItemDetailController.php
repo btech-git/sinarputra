@@ -142,9 +142,9 @@ class PurchaseItemDetailController extends Controller {
                 $worksheet->setCellValue("K{$counter}", CHtml::value($detail, 'remainingQuantity'));
                 $worksheet->setCellValue("L{$counter}", CHtml::value($detail, 'item.unit.name'));
                 $worksheet->setCellValue("N{$counter}", CHtml::value($detail, 'unit_price'));
-                $worksheet->setCellValue("O{$counter}", CHtml::value($detail, 'total'));
+                $worksheet->setCellValue("O{$counter}", CHtml::value($detail, 'reportTotalBeforeDiscountItem'));
                 $worksheet->setCellValue("P{$counter}", CHtml::value($detail, 'discount_amount'));
-                $worksheet->setCellValue("Q{$counter}", CHtml::value($detail, 'reportTotalAfterDiscountItem'));
+                $worksheet->setCellValue("Q{$counter}", CHtml::value($detail, 'total'));
                 $worksheet->setCellValue("R{$counter}", CHtml::value($detail, 'reportTaxItem'));
                 $worksheet->setCellValue("S{$counter}", CHtml::value($detail, 'reportTaxService'));
                 $worksheet->setCellValue("T{$counter}", $totalPrice);

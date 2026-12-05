@@ -158,16 +158,18 @@ class ProductionPlanningMilingController extends Controller {
         $model->header->work_order_replacement_header_id = $workOrderReplacementId;
         $model->header->customer_id = empty($workOrderCuttingId) ? $workOrderReplacement->workOrderCuttingHeader->saleHeader->customer_id : $workOrderCutting->saleHeader->customer_id;
         
-        if (!empty($workOrderCuttingId))
+        if (!empty($workOrderCuttingId)) {
             $model->addCuttingDetails($workOrderCuttingId);
-        else
+        } else {
             $model->addReplacementDetails($workOrderReplacementId);
+        }
 
         if (isset($_POST['Submit']) && IdempotentManager::check()) {
             $this->loadState($model);
             
-            if ($model->save(Yii::app()->db))
+            if ($model->save(Yii::app()->db)) {
                 $this->redirect(array('view', 'id' => $model->header->id));
+            }
         }
 
         $this->render('create', array(

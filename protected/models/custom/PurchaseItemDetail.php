@@ -30,21 +30,21 @@ class PurchaseItemDetail extends PurchaseItemDetailBase {
         return ($this->purchaseItemHeader->discount > 0) ? $this->unit_price * $this->purchaseItemHeader->discount / 100 : 0.00;
     }
 
-    public function getReportTotalAfterDiscountItem() {
-        return ($this->quantity * $this->unit_price) - $this->discount_amount;
+    public function getReportTotalBeforeDiscountItem() {
+        return $this->quantity * $this->unit_price;
     }
 
     public function getReportTaxItem() {
-        return ((int) $this->purchaseItemHeader->is_tax == 1) ? $this->reportTotalAfterDiscountItem * $this->purchaseItemHeader->tax_percentage / 100 : 0.00;
+        return ((int) $this->purchaseItemHeader->is_tax == 1) ? $this->reportTotalBeforeDiscountItem * $this->purchaseItemHeader->tax_percentage / 100 : 0.00;
     }
 
     public function getReportTaxService() {
         
-        return ((int) $this->purchaseItemHeader->is_tax_income == 1 && $this->is_service_category == 1) ? $this->reportTotalAfterDiscountItem * 2 / 100 : 0.00;
+        return ((int) $this->purchaseItemHeader->is_tax_income == 1 && $this->is_service_category == 1) ? $this->reportTotalBeforeDiscountItem * 2 / 100 : 0.00;
     }
 
     public function getReportTotalAfterTaxItem() {
-        return $this->reportTotalAfterDiscountItem + $this->reportTaxItem - $this->discount_amount - $this->reportTaxService;
+        return $this->reportTotalBeforeDiscountItem + $this->reportTaxItem - $this->discount_amount - $this->reportTaxService;
     }
 
 }

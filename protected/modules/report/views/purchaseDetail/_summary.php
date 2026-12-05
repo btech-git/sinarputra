@@ -51,13 +51,27 @@ Yii::app()->clientScript->registerCss('_report', '
                         <td class="width1-4"><?php echo CHtml::encode(CHtml::value($header, 'importStatus')); ?></td>
                         <td class="width1-5"><?php echo CHtml::encode(CHtml::value($service, 'name')); ?></td>
                         <td class="width1-6">&nbsp;</td>
-                        <td class="width1-7" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'height'))); ?></td>
-                        <td class="width1-8" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'width'))); ?></td>
-                        <td class="width1-9" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'length'))); ?></td>
-                        <td class="width1-10" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($service, 'quantity'))); ?></td>
-                        <td class="width1-11" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'weight'))); ?></td>
-                        <td class="width1-12" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'unit_price'))); ?></td>
-                        <td class="width1-13" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'total'))); ?></td>
+                        <td class="width1-7" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'height'))); ?>
+                        </td>
+                        <td class="width1-8" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'width'))); ?>
+                        </td>
+                        <td class="width1-9" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'length'))); ?>
+                        </td>
+                        <td class="width1-10" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($service, 'quantity'))); ?>
+                        </td>
+                        <td class="width1-11" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'weight'))); ?>
+                        </td>
+                        <td class="width1-12" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'unit_price'))); ?>
+                        </td>
+                        <td class="width1-13" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($service, 'total'))); ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>   
             <?php else : ?>
@@ -69,13 +83,27 @@ Yii::app()->clientScript->registerCss('_report', '
                         <td class="width1-4"><?php echo CHtml::encode(CHtml::value($header, 'importStatus')); ?></td>
                         <td class="width1-5"><?php echo CHtml::encode(CHtml::value($detail, 'product_name')); ?></td>
                         <td class="width1-6"><?php echo CHtml::encode(CHtml::value($detail, 'productCategory.name')); ?></td>
-                        <td class="width1-7" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'height'))); ?></td>
-                        <td class="width1-8" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'width'))); ?></td>
-                        <td class="width1-9" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'length'))); ?></td>
-                        <td class="width1-10" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($detail, 'quantity'))); ?></td>
-                        <td class="width1-11" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'weight'))); ?></td>
-                        <td class="width1-12" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'unit_price'))); ?></td>
-                        <td class="width1-13" style="text-align: right"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'total'))); ?></td>
+                        <td class="width1-7" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'height'))); ?>
+                        </td>
+                        <td class="width1-8" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'width'))); ?>
+                        </td>
+                        <td class="width1-9" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'length'))); ?>
+                        </td>
+                        <td class="width1-10" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0', CHtml::value($detail, 'quantity'))); ?>
+                        </td>
+                        <td class="width1-11" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'weight'))); ?>
+                        </td>
+                        <td class="width1-12" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'unit_price'))); ?>
+                        </td>
+                        <td class="width1-13" style="text-align: right">
+                            <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($detail, 'total'))); ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             <?php endif; ?>

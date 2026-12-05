@@ -30,7 +30,7 @@ class ProductionPlanningMiling extends CComponent {
 
         if ($workOrderCuttingHeader !== null) {
             foreach ($workOrderCuttingHeader->workOrderCuttingDetails as $workOrderCuttingDetail) {
-                if ((int)$workOrderCuttingDetail->is_external_order === 0) {
+//                if ((int)$workOrderCuttingDetail->is_external_order === 0) {
                     $detail = new ProductionPlanningMilingDetail();
 
                     $detail->work_order_cutting_detail_id = $workOrderCuttingDetail->id;
@@ -44,7 +44,7 @@ class ProductionPlanningMiling extends CComponent {
                     $detail->quantity = $workOrderCuttingDetail->quantity;
                     $detail->weight = $workOrderCuttingDetail->weight;
                     $this->details[] = $detail;
-                }
+//                }
             }
         }
     }

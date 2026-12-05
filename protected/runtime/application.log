@@ -6315,3 +6315,60 @@ REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/purchase/update&id=18
 in /home/pmahendro/public_html/sinarputra/protected/modules/transaction/views/purchase/update.php (16)
 in /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/PurchaseController.php (161)
 in /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/PurchaseController.php (28)
+2026/12/04 19:18:16 [error] [system.db.CDbCommand] CDbCommand::execute() failed: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect date value: '' for column 'estimate_receive_date' at row 1. The SQL statement executed was: INSERT INTO `tblsp_purchase_header` (`discount`, `downpayment`, `exchange_rate`, `delivery_period`, `payment_period`, `valid_period`, `is_import`, `is_tax`, `is_tax_income`, `is_confirmed`, `is_service`, `is_inactive`, `tax_percentage`, `expense_amount`, `tax_income_percentage`, `date`, `admin_id`, `created_datetime`, `admin_purchasing_id`, `admin_accounting_id`, `admin_finance_id`, `estimate_receive_date`, `supplier_id`, `currency_id`, `note`, `account_id_expense`, `cn_ordinal`, `cn_month`, `cn_year`) VALUES (:yp0, :yp1, :yp2, :yp3, :yp4, :yp5, :yp6, :yp7, :yp8, :yp9, :yp10, :yp11, :yp12, :yp13, :yp14, :yp15, :yp16, :yp17, :yp18, :yp19, :yp20, :yp21, :yp22, :yp23, :yp24, :yp25, :yp26, :yp27, :yp28).
+in /home/pmahendro/public_html/sinarputra/protected/modules/transaction/components/Purchase.php (193)
+in /home/pmahendro/public_html/sinarputra/protected/modules/transaction/components/Purchase.php (116)
+in /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/PurchaseController.php (80)
+2026/12/05 21:15:31 [error] [exception.CException] exception 'CException' with message 'Property "PurchaseItemDetail.reportTotalAfterDiscountItem" is not defined.' in /home/pmahendro/public_html/yii/framework/base/CComponent.php:130
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/db/ar/CActiveRecord.php(145): CComponent->__get('reportTotalAfte...')
+#1 /home/pmahendro/public_html/sinarputra/protected/models/custom/PurchaseItemDetail.php(47): CActiveRecord->__get('reportTotalAfte...')
+#2 /home/pmahendro/public_html/yii/framework/base/CComponent.php(188): PurchaseItemDetail->getReportTotalAfterTaxItem()
+#3 /home/pmahendro/public_html/yii/framework/db/ar/CActiveRecord.php(183): CComponent->__isset('reportTotalAfte...')
+#4 /home/pmahendro/public_html/yii/framework/web/helpers/CHtml.php(2135): CActiveRecord->__isset('reportTotalAfte...')
+#5 /home/pmahendro/public_html/sinarputra/protected/modules/report/controllers/PurchaseItemDetailController.php(133): CHtml::value(Object(PurchaseItemDetail), 'reportTotalAfte...')
+#6 /home/pmahendro/public_html/sinarputra/protected/modules/report/controllers/PurchaseItemDetailController.php(46): PurchaseItemDetailController->saveToExcel(Object(PurchaseItemDetailSummary), '2026-01-01', '2026-12-05')
+#7 /home/pmahendro/public_html/yii/framework/web/actions/CInlineAction.php(49): PurchaseItemDetailController->actionSummary()
+#8 /home/pmahendro/public_html/yii/framework/web/CController.php(308): CInlineAction->runWithParams(Array)
+#9 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(133): CController->runAction(Object(CInlineAction))
+#10 /home/pmahendro/public_html/sinarputra/protected/modules/report/controllers/PurchaseItemDetailController.php(18): CFilterChain->run()
+#11 /home/pmahendro/public_html/yii/framework/web/filters/CInlineFilter.php(58): PurchaseItemDetailController->filterAccess(Object(CFilterChain))
+#12 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(130): CInlineFilter->filter(Object(CFilterChain))
+#13 /home/pmahendro/public_html/yii/framework/web/CController.php(291): CFilterChain->run()
+#14 /home/pmahendro/public_html/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#15 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('summary')
+#16 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('report/purchase...')
+#17 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#18 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#19 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=report%2FpurchaseItemDetail%2Fsummary&SupplierName=&PageSize=1000&page=1&StartDate=2026-01-01&EndDate=2026-12-05&sort=&yt0=Show
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=report%2FpurchaseItemDetail%2Fsummary&SupplierName=&PageSize=1000&page=1&StartDate=2026-01-01&EndDate=2026-12-05&sort=&yt0=Show
+---
+2026/12/05 21:17:33 [error] [exception.CException] exception 'CException' with message 'Property "PurchaseItemDetail.reportTotalAfterDiscountItem" is not defined.' in /home/pmahendro/public_html/yii/framework/base/CComponent.php:130
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/db/ar/CActiveRecord.php(145): CComponent->__get('reportTotalAfte...')
+#1 /home/pmahendro/public_html/sinarputra/protected/models/custom/PurchaseItemDetail.php(38): CActiveRecord->__get('reportTotalAfte...')
+#2 /home/pmahendro/public_html/yii/framework/base/CComponent.php(111): PurchaseItemDetail->getReportTaxItem()
+#3 /home/pmahendro/public_html/yii/framework/db/ar/CActiveRecord.php(145): CComponent->__get('reportTaxItem')
+#4 /home/pmahendro/public_html/sinarputra/protected/models/custom/PurchaseItemDetail.php(47): CActiveRecord->__get('reportTaxItem')
+#5 /home/pmahendro/public_html/yii/framework/base/CComponent.php(188): PurchaseItemDetail->getReportTotalAfterTaxItem()
+#6 /home/pmahendro/public_html/yii/framework/db/ar/CActiveRecord.php(183): CComponent->__isset('reportTotalAfte...')
+#7 /home/pmahendro/public_html/yii/framework/web/helpers/CHtml.php(2135): CActiveRecord->__isset('reportTotalAfte...')
+#8 /home/pmahendro/public_html/sinarputra/protected/modules/report/controllers/PurchaseItemDetailController.php(133): CHtml::value(Object(PurchaseItemDetail), 'reportTotalAfte...')
+#9 /home/pmahendro/public_html/sinarputra/protected/modules/report/controllers/PurchaseItemDetailController.php(46): PurchaseItemDetailController->saveToExcel(Object(PurchaseItemDetailSummary), '2026-01-01', '2026-12-05')
+#10 /home/pmahendro/public_html/yii/framework/web/actions/CInlineAction.php(49): PurchaseItemDetailController->actionSummary()
+#11 /home/pmahendro/public_html/yii/framework/web/CController.php(308): CInlineAction->runWithParams(Array)
+#12 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(133): CController->runAction(Object(CInlineAction))
+#13 /home/pmahendro/public_html/sinarputra/protected/modules/report/controllers/PurchaseItemDetailController.php(18): CFilterChain->run()
+#14 /home/pmahendro/public_html/yii/framework/web/filters/CInlineFilter.php(58): PurchaseItemDetailController->filterAccess(Object(CFilterChain))
+#15 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(130): CInlineFilter->filter(Object(CFilterChain))
+#16 /home/pmahendro/public_html/yii/framework/web/CController.php(291): CFilterChain->run()
+#17 /home/pmahendro/public_html/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#18 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('summary')
+#19 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('report/purchase...')
+#20 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#21 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#22 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=report%2FpurchaseItemDetail%2Fsummary&SupplierName=&PageSize=1000&page=1&StartDate=2026-01-01&EndDate=2026-12-05&sort=&yt0=Show
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=report%2FpurchaseItemDetail%2Fsummary&SupplierName=&PageSize=1000&page=1&StartDate=2026-01-01&EndDate=2026-12-05&sort=&yt0=Show
+---

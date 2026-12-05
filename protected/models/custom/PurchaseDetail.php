@@ -49,7 +49,7 @@ class PurchaseDetail extends PurchaseDetailBase {
     }
     
     public function getReportTaxItem() {
-        return ((int)$this->purchaseHeader->is_tax == 1) ? $this->reportTotalAfterDiscountItem * $this->purchaseHeader->tax_percentage / 100 : 0.00;
+        return ((int)$this->purchaseHeader->tax_percentage > 0) ? $this->reportTotalAfterDiscountItem * $this->purchaseHeader->tax_percentage / 100 : 0.00;
     }
 	
     public function getReportTaxService() {
