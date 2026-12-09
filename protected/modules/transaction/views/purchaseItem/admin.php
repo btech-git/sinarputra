@@ -79,12 +79,16 @@
             'filter' => CHtml::textField('SupplierCompany', $supplierCompany),
             'value' => '$data->supplier->company',
         ),
+        array(
+            'header' => 'Total (Rp)',
+            'value' => 'number_format($data->grandTotal, 2)',
+            'htmlOptions' => array('style' => 'text-align:right'),
+        ),
         'note', 
         array(
             'header' => 'Created By',
             'name' => 'admin_id',
-//            'filter' => CHtml::textField('SupplierCompany', $supplierCompany),
-            'value' => '$data->admin->username',
+            'value' => 'CHtml::encode(CHtml::value($data, "admin.username"))',
         ),
         array(
             'class' => 'CButtonColumn',

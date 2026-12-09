@@ -59,7 +59,7 @@
             '<div style="display: inline-block"> &nbsp; / &nbsp; </div>' .
             '<div style="display: inline-block">' . CHtml::activeTextField($purchase, 'cn_year', array('maxLength' => 2, 'size' => 2)) . '</div>',
             'value' => '$data->getCodeNumber(PurchaseHeader::CN_CONSTANT)',
-            'htmlOptions' => array('style' => 'width: 300px'),
+            'htmlOptions' => array('style' => 'width: 200px'),
         ),
         array(
             'header' => 'Tanggal',
@@ -75,6 +75,11 @@
             'value' => '$data->supplier->company',
         ),
         array(
+            'header' => 'Total (Rp)',
+            'value' => 'number_format($data->grandTotal, 2)',
+            'htmlOptions' => array('style' => 'text-align:right'),
+        ),
+        array(
             'header' => 'Impor / Lokal',
             'name' => 'is_import',
             'filter' => false,
@@ -86,6 +91,7 @@
             'filter' => false,
             'value' => '$data->productServiceStatus',
         ),
+        'note', 
         array(
             'class' => 'CButtonColumn',
             'updateButtonUrl' => 'CHtml::normalizeUrl(array("update", "id"=>$data->id))',

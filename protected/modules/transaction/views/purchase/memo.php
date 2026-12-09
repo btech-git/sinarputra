@@ -29,7 +29,7 @@ Yii::app()->clientScript->registerCss('memo', '
 
 <?php $count = count($purchase->purchaseDetails); ?>
 
-<?php $pageSize = 20; ?>
+<?php $pageSize = 30; ?>
 <?php $pageNumber = intval($count / $pageSize) + intval($count % $pageSize > 0); ?>
 <?php $pageNumber = ($pageNumber > 0) ? $pageNumber : 1; ?>
 

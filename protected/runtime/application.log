@@ -6372,3 +6372,143 @@ Stack trace:
 REQUEST_URI=/~pmahendro/sinarputra/index.php?r=report%2FpurchaseItemDetail%2Fsummary&SupplierName=&PageSize=1000&page=1&StartDate=2026-01-01&EndDate=2026-12-05&sort=&yt0=Show
 HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=report%2FpurchaseItemDetail%2Fsummary&SupplierName=&PageSize=1000&page=1&StartDate=2026-01-01&EndDate=2026-12-05&sort=&yt0=Show
 ---
+2026/12/09 08:14:35 [error] [exception.CHttpException.400] exception 'CHttpException' with message 'Your request is invalid.' in /home/pmahendro/public_html/yii/framework/web/CController.php:336
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/web/CController.php(309): CController->invalidActionParams(Object(CInlineAction))
+#1 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(133): CController->runAction(Object(CInlineAction))
+#2 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(28): CFilterChain->run()
+#3 /home/pmahendro/public_html/yii/framework/web/filters/CInlineFilter.php(58): RequestItemController->filterAccess(Object(CFilterChain))
+#4 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(130): CInlineFilter->filter(Object(CFilterChain))
+#5 /home/pmahendro/public_html/yii/framework/web/CController.php(291): CFilterChain->run()
+#6 /home/pmahendro/public_html/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#7 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('memo')
+#8 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#9 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#10 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#11 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestItem/memo
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=transaction/requestItem/view&id=34
+---
+2026/12/09 08:15:18 [error] [exception.CHttpException.400] exception 'CHttpException' with message 'Your request is invalid.' in /home/pmahendro/public_html/yii/framework/web/CController.php:336
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/web/CController.php(309): CController->invalidActionParams(Object(CInlineAction))
+#1 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(133): CController->runAction(Object(CInlineAction))
+#2 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(28): CFilterChain->run()
+#3 /home/pmahendro/public_html/yii/framework/web/filters/CInlineFilter.php(58): RequestItemController->filterAccess(Object(CFilterChain))
+#4 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(130): CInlineFilter->filter(Object(CFilterChain))
+#5 /home/pmahendro/public_html/yii/framework/web/CController.php(291): CFilterChain->run()
+#6 /home/pmahendro/public_html/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#7 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('memo')
+#8 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#9 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#10 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#11 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestItem/memo&0%5Bid%5D=34&1%5Btarget%5D=_blank
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=transaction/requestItem/view&id=34
+---
+2026/12/09 08:15:54 [error] [exception.CException] exception 'CException' with message 'Property "RequestItemHeader.purchaseItemDetails" is not defined.' in /home/pmahendro/public_html/yii/framework/base/CComponent.php:130
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/db/ar/CActiveRecord.php(145): CComponent->__get('purchaseItemDet...')
+#1 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/views/requestItem/memo.php(30): CActiveRecord->__get('purchaseItemDet...')
+#2 /home/pmahendro/public_html/yii/framework/web/CBaseController.php(126): require('/home/pmahendro...')
+#3 /home/pmahendro/public_html/yii/framework/web/CBaseController.php(95): CBaseController->renderInternal('/home/pmahendro...', Array, true)
+#4 /home/pmahendro/public_html/yii/framework/web/CController.php(869): CBaseController->renderFile('/home/pmahendro...', Array, true)
+#5 /home/pmahendro/public_html/yii/framework/web/CController.php(782): CController->renderPartial('memo', Array, true)
+#6 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(103): CController->render('memo', Array)
+#7 [internal function]: RequestItemController->actionMemo('34')
+#8 /home/pmahendro/public_html/yii/framework/web/actions/CAction.php(108): ReflectionMethod->invokeArgs(Object(RequestItemController), Array)
+#9 /home/pmahendro/public_html/yii/framework/web/actions/CInlineAction.php(47): CAction->runWithParamsInternal(Object(RequestItemController), Object(ReflectionMethod), Array)
+#10 /home/pmahendro/public_html/yii/framework/web/CController.php(308): CInlineAction->runWithParams(Array)
+#11 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(133): CController->runAction(Object(CInlineAction))
+#12 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(28): CFilterChain->run()
+#13 /home/pmahendro/public_html/yii/framework/web/filters/CInlineFilter.php(58): RequestItemController->filterAccess(Object(CFilterChain))
+#14 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(130): CInlineFilter->filter(Object(CFilterChain))
+#15 /home/pmahendro/public_html/yii/framework/web/CController.php(291): CFilterChain->run()
+#16 /home/pmahendro/public_html/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#17 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('memo')
+#18 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#19 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#20 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#21 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestItem/memo&id=34
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=transaction/requestItem/view&id=34
+---
+2026/12/09 08:16:33 [error] [exception.CException] exception 'CException' with message 'Property "RequestItemHeader.purchaseItemDetails" is not defined.' in /home/pmahendro/public_html/yii/framework/base/CComponent.php:130
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/db/ar/CActiveRecord.php(145): CComponent->__get('purchaseItemDet...')
+#1 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/views/requestItem/memo.php(30): CActiveRecord->__get('purchaseItemDet...')
+#2 /home/pmahendro/public_html/yii/framework/web/CBaseController.php(126): require('/home/pmahendro...')
+#3 /home/pmahendro/public_html/yii/framework/web/CBaseController.php(95): CBaseController->renderInternal('/home/pmahendro...', Array, true)
+#4 /home/pmahendro/public_html/yii/framework/web/CController.php(869): CBaseController->renderFile('/home/pmahendro...', Array, true)
+#5 /home/pmahendro/public_html/yii/framework/web/CController.php(782): CController->renderPartial('memo', Array, true)
+#6 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(103): CController->render('memo', Array)
+#7 [internal function]: RequestItemController->actionMemo('34')
+#8 /home/pmahendro/public_html/yii/framework/web/actions/CAction.php(108): ReflectionMethod->invokeArgs(Object(RequestItemController), Array)
+#9 /home/pmahendro/public_html/yii/framework/web/actions/CInlineAction.php(47): CAction->runWithParamsInternal(Object(RequestItemController), Object(ReflectionMethod), Array)
+#10 /home/pmahendro/public_html/yii/framework/web/CController.php(308): CInlineAction->runWithParams(Array)
+#11 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(133): CController->runAction(Object(CInlineAction))
+#12 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(28): CFilterChain->run()
+#13 /home/pmahendro/public_html/yii/framework/web/filters/CInlineFilter.php(58): RequestItemController->filterAccess(Object(CFilterChain))
+#14 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(130): CInlineFilter->filter(Object(CFilterChain))
+#15 /home/pmahendro/public_html/yii/framework/web/CController.php(291): CFilterChain->run()
+#16 /home/pmahendro/public_html/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#17 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('memo')
+#18 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#19 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#20 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#21 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestItem/memo&id=34
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=transaction/requestItem/view&id=34
+---
+2026/12/09 08:16:48 [error] [exception.CException] exception 'CException' with message 'Property "RequestItemHeader.purchaseItemDetails" is not defined.' in /home/pmahendro/public_html/yii/framework/base/CComponent.php:130
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/db/ar/CActiveRecord.php(145): CComponent->__get('purchaseItemDet...')
+#1 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/views/requestItem/memo.php(30): CActiveRecord->__get('purchaseItemDet...')
+#2 /home/pmahendro/public_html/yii/framework/web/CBaseController.php(126): require('/home/pmahendro...')
+#3 /home/pmahendro/public_html/yii/framework/web/CBaseController.php(95): CBaseController->renderInternal('/home/pmahendro...', Array, true)
+#4 /home/pmahendro/public_html/yii/framework/web/CController.php(869): CBaseController->renderFile('/home/pmahendro...', Array, true)
+#5 /home/pmahendro/public_html/yii/framework/web/CController.php(782): CController->renderPartial('memo', Array, true)
+#6 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(103): CController->render('memo', Array)
+#7 [internal function]: RequestItemController->actionMemo('34')
+#8 /home/pmahendro/public_html/yii/framework/web/actions/CAction.php(108): ReflectionMethod->invokeArgs(Object(RequestItemController), Array)
+#9 /home/pmahendro/public_html/yii/framework/web/actions/CInlineAction.php(47): CAction->runWithParamsInternal(Object(RequestItemController), Object(ReflectionMethod), Array)
+#10 /home/pmahendro/public_html/yii/framework/web/CController.php(308): CInlineAction->runWithParams(Array)
+#11 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(133): CController->runAction(Object(CInlineAction))
+#12 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(28): CFilterChain->run()
+#13 /home/pmahendro/public_html/yii/framework/web/filters/CInlineFilter.php(58): RequestItemController->filterAccess(Object(CFilterChain))
+#14 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(130): CInlineFilter->filter(Object(CFilterChain))
+#15 /home/pmahendro/public_html/yii/framework/web/CController.php(291): CFilterChain->run()
+#16 /home/pmahendro/public_html/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#17 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('memo')
+#18 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#19 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#20 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#21 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestItem/memo&id=34
+---
+2026/12/09 08:17:06 [error] [exception.CException] exception 'CException' with message 'Property "RequestItemHeader.grandTotal" is not defined.' in /home/pmahendro/public_html/yii/framework/base/CComponent.php:130
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/db/ar/CActiveRecord.php(145): CComponent->__get('grandTotal')
+#1 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/views/requestItem/memo.php(151): CActiveRecord->__get('grandTotal')
+#2 /home/pmahendro/public_html/yii/framework/web/CBaseController.php(126): require('/home/pmahendro...')
+#3 /home/pmahendro/public_html/yii/framework/web/CBaseController.php(95): CBaseController->renderInternal('/home/pmahendro...', Array, true)
+#4 /home/pmahendro/public_html/yii/framework/web/CController.php(869): CBaseController->renderFile('/home/pmahendro...', Array, true)
+#5 /home/pmahendro/public_html/yii/framework/web/CController.php(782): CController->renderPartial('memo', Array, true)
+#6 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(103): CController->render('memo', Array)
+#7 [internal function]: RequestItemController->actionMemo('34')
+#8 /home/pmahendro/public_html/yii/framework/web/actions/CAction.php(108): ReflectionMethod->invokeArgs(Object(RequestItemController), Array)
+#9 /home/pmahendro/public_html/yii/framework/web/actions/CInlineAction.php(47): CAction->runWithParamsInternal(Object(RequestItemController), Object(ReflectionMethod), Array)
+#10 /home/pmahendro/public_html/yii/framework/web/CController.php(308): CInlineAction->runWithParams(Array)
+#11 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(133): CController->runAction(Object(CInlineAction))
+#12 /home/pmahendro/public_html/sinarputra/protected/modules/transaction/controllers/RequestItemController.php(28): CFilterChain->run()
+#13 /home/pmahendro/public_html/yii/framework/web/filters/CInlineFilter.php(58): RequestItemController->filterAccess(Object(CFilterChain))
+#14 /home/pmahendro/public_html/yii/framework/web/filters/CFilterChain.php(130): CInlineFilter->filter(Object(CFilterChain))
+#15 /home/pmahendro/public_html/yii/framework/web/CController.php(291): CFilterChain->run()
+#16 /home/pmahendro/public_html/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#17 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('memo')
+#18 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#19 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#20 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#21 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestItem/memo&id=34
+---

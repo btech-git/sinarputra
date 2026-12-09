@@ -2,7 +2,7 @@
 //$purchase as a PurchaseHeader model
 
 $this->breadcrumbs = array(
-    'PurchaseItem' => array('/transaction/purchaseItem/create'),
+    'FPP Material' => array('create'),
     'View',
 );
 ?>
@@ -13,7 +13,7 @@ $this->breadcrumbs = array(
     }
 </style>
 
-<h1>Permintaan Bahan Penunjang #<?php echo $requestMaterial->id; ?></h1>
+<h1>Permintaan Material #<?php echo $requestMaterial->id; ?></h1>
 
 <?php $this->widget('zii.widgets.CDetailView', array(
     'data' => $requestMaterial,
@@ -160,6 +160,7 @@ $this->breadcrumbs = array(
 <div id="link">
     <?php echo CHtml::link('Create', array('create')); ?>
     <?php echo CHtml::link('Manage', array('admin')); ?>
+    <?php echo CHtml::link('Print', array('memo', 'id' => $requestMaterial->id), array('target' => '_blank')); ?>
 </div>
 
 <br /><hr />

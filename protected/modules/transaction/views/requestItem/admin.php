@@ -70,7 +70,7 @@
         array(
             'header' => 'Created By',
             'name' => 'admin_id',
-            'value' => '$data->admin->username',
+            'value' => 'CHtml::encode(CHtml::value($data, "admin.username"))',
         ),
         array(
             'class' => 'CButtonColumn',
