@@ -11,7 +11,7 @@ class ProductionPlanningMilingHeader extends ProductionPlanningMilingHeaderBase 
     public function searchForProductionMiling() {
         $criteria = new CDbCriteria;
 
-        $criteria->condition = "t.total_quantity_production_remaining > 0 AND t.work_order_cutting_header_id IS NOT NULL AND t.date > '2021-12-31'";
+        $criteria->condition = "t.total_quantity_production_remaining > 0 AND t.work_order_cutting_header_id IS NOT NULL AND t.date > '2023-12-31'";
 
         $criteria->compare('t.id', $this->id);
         $criteria->compare('t.cn_ordinal', $this->cn_ordinal);

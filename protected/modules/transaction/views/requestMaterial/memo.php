@@ -48,19 +48,19 @@ Yii::app()->clientScript->registerCss('memo', '
                 <div class="divtable">
                     <div class="divtablerow">
                         <div class="divtablecell info hcolumn1header">FPP # </div>
-                        <div class="divtablecell info hcolumn1value">: <?php echo CHtml::encode($requestMaterial->getCodeNumber(RequestMaterialHeader::CN_CONSTANT)); ?></div>
-                    </div>
-                    <div class="divtablerow">
-                        <div class="divtablecell info hcolumn1header">Tanggal</div>
-                        <div class="divtablecell info hcolumn1value">: <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($requestMaterial, 'date')))); ?></div>
+                        <div class="divtablecell info hcolumn1value">
+                            : <?php echo CHtml::encode($requestMaterial->getCodeNumber(RequestMaterialHeader::CN_CONSTANT)); ?>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="divtablecell hcolumn2">
                 <div class="divtable">
                     <div class="divtablerow">
-                        <div class="divtablecell info hcolumn1header">Catatan</div>
-                        <div class="divtablecell info hcolumn1value">: <?php echo nl2br(CHtml::encode(CHtml::value($requestMaterial, 'note'))); ?></div>
+                        <div class="divtablecell info hcolumn1header">Tanggal</div>
+                        <div class="divtablecell info hcolumn1value">
+                            : <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($requestMaterial, 'date')))); ?>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -148,6 +148,12 @@ Yii::app()->clientScript->registerCss('memo', '
     <?php endif; ?>
 <?php endforeach; ?>
         
+<div class="memo" style="width: 90%">
+    <p style="margin-left: 40px">
+        Catatan: <?php echo CHtml::encode(CHtml::value($requestMaterial, 'note')); ?><br />
+    </p>
+</div>
+
 <div class="memosig" style="width: 90%">
     <div style="font-style: italic;" class="divtable">
         <div class="divtablecell sig1">
