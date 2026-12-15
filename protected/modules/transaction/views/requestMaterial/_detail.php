@@ -7,6 +7,7 @@
         <th style="text-align: center; width: 10%;">Lbr/Dmtr</th>
         <th style="text-align: center; width: 10%;">Panjang</th>
         <th style="text-align: center; width: 10%;">Berat</th>
+        <th style="text-align: center; width: 10%;">Quantity</th>
         <th style="text-align: center; width: 5%"></th>
     </tr>
     <?php foreach ($requestMaterial->details as $i => $detail): ?>
@@ -73,12 +74,16 @@
                 </span>
                 <?php echo CHtml::error($detail, 'weight'); ?>
             </td>
+            <td style="text-align: right">
+                <?php echo CHtml::activeTextField($detail, "[$i]quantity"); ?>
+                <?php echo CHtml::error($detail, 'quantity'); ?>
+            </td>
             <td>
                 <?php if ($detail->isNewRecord): ?>
                     <?php echo CHtml::button('Delete', array(
                         'onclick' => CHtml::ajax(array(
                             'type' => 'POST',
-                            'url' => CController::createUrl('ajaxHtmlRemoveItem', array('id' => $requestMaterial->header->id, 'index' => $i)),
+                            'url' => CController::createUrl('ajaxHtmlRemoveMaterial', array('id' => $requestMaterial->header->id, 'index' => $i)),
                             'update' => '#detail_div',
                         )),
                     )); ?>

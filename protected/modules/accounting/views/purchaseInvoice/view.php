@@ -164,13 +164,17 @@ $this->breadcrumbs = array(
         </td>
     </tr>
     <tr style="background-color: skyblue">
-        <td style="font-weight: bold; width: 80%; text-align:right">PPN 11 %:</td>
+        <td style="font-weight: bold; width: 80%; text-align:right">
+            PPN <?php echo empty($model->receiveHeader) ? CHtml::encode($model->receiveItemHeader->purchaseItemHeader->tax_percentage) : CHtml::encode($model->receiveHeader->purchaseHeader->tax_percentage); ?>%:
+        </td>
         <td style="text-align: right; font-weight: bold">
             <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->calculatedTax)); ?>
         </td>
     </tr>
     <tr style="background-color: skyblue">
-        <td style="font-weight: bold; width: 80%; text-align:right">PPh 2 %:</td>
+        <td style="font-weight: bold; width: 80%; text-align:right">
+            PPh <?php echo empty($model->receiveHeader) ? CHtml::encode($model->receiveItemHeader->purchaseItemHeader->tax_income_percentage) : CHtml::encode($model->receiveHeader->purchaseHeader->tax_income_percentage); ?>%:
+        </td>
         <td style="text-align: right; font-weight: bold">
             <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->calculatedTaxIncome)); ?>
         </td>

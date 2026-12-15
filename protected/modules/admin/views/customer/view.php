@@ -75,7 +75,7 @@ $this->menu = array(
         ),
         array(
             'label' => 'User Updated',
-            'value' => empty($model->admin_id_updated) ? '' : $model->adminIdUpdated->name,
+            'value' => CHtml::encode(CHtml::value($model, 'adminIdUpdated.name')),
         ),
         array(
             'label' => 'Date Updated',

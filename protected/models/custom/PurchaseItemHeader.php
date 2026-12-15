@@ -100,7 +100,7 @@ class PurchaseItemHeader extends PurchaseItemHeaderBase {
         
         foreach ($this->purchaseItemDetails as $detail) {
             if ($detail->is_service_category == 1) {
-                $taxIncomeAmount += $detail->getTotalBeforeTax() * $this->tax_income_percentage / 100;
+                $taxIncomeAmount += $detail->getTotal() * $this->tax_income_percentage / 100;
             }
         }
         

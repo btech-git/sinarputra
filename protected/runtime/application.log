@@ -6512,3 +6512,58 @@ Stack trace:
 #21 {main}
 REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestItem/memo&id=34
 ---
+2026/12/14 17:50:10 [error] [exception.CHttpException.404] exception 'CHttpException' with message 'The system is unable to find the requested action "ajaxHtmlRemoveItem".' in /home/pmahendro/public_html/yii/framework/web/CController.php:483
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/web/CController.php(270): CController->missingAction('ajaxHtmlRemoveI...')
+#1 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('ajaxHtmlRemoveI...')
+#2 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#3 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#4 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#5 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestMaterial/ajaxHtmlRemoveItem&id=&index=3
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=transaction/requestMaterial/create
+---
+2026/12/14 17:50:11 [error] [exception.CHttpException.404] exception 'CHttpException' with message 'The system is unable to find the requested action "ajaxHtmlRemoveItem".' in /home/pmahendro/public_html/yii/framework/web/CController.php:483
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/web/CController.php(270): CController->missingAction('ajaxHtmlRemoveI...')
+#1 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('ajaxHtmlRemoveI...')
+#2 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#3 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#4 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#5 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestMaterial/ajaxHtmlRemoveItem&id=&index=3
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=transaction/requestMaterial/create
+---
+2026/12/14 17:50:11 [error] [exception.CHttpException.404] exception 'CHttpException' with message 'The system is unable to find the requested action "ajaxHtmlRemoveItem".' in /home/pmahendro/public_html/yii/framework/web/CController.php:483
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/web/CController.php(270): CController->missingAction('ajaxHtmlRemoveI...')
+#1 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('ajaxHtmlRemoveI...')
+#2 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#3 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#4 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#5 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestMaterial/ajaxHtmlRemoveItem&id=&index=3
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=transaction/requestMaterial/create
+---
+2026/12/14 17:50:15 [error] [exception.CHttpException.404] exception 'CHttpException' with message 'The system is unable to find the requested action "ajaxHtmlRemoveItem".' in /home/pmahendro/public_html/yii/framework/web/CController.php:483
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/web/CController.php(270): CController->missingAction('ajaxHtmlRemoveI...')
+#1 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('ajaxHtmlRemoveI...')
+#2 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/req...')
+#3 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#4 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#5 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/requestMaterial/ajaxHtmlRemoveItem&id=&index=3
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=transaction/requestMaterial/create
+---
+2026/12/14 17:52:21 [error] [exception.CHttpException.404] exception 'CHttpException' with message 'The system is unable to find the requested action "ajaxHtmlAddRequestMaterial".' in /home/pmahendro/public_html/yii/framework/web/CController.php:483
+Stack trace:
+#0 /home/pmahendro/public_html/yii/framework/web/CController.php(270): CController->missingAction('ajaxHtmlAddRequ...')
+#1 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(282): CController->run('ajaxHtmlAddRequ...')
+#2 /home/pmahendro/public_html/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('transaction/pur...')
+#3 /home/pmahendro/public_html/yii/framework/base/CApplication.php(180): CWebApplication->processRequest()
+#4 /home/pmahendro/public_html/sinarputra/index.php(13): CApplication->run()
+#5 {main}
+REQUEST_URI=/~pmahendro/sinarputra/index.php?r=transaction/purchase/ajaxHtmlAddRequestMaterial&id=
+HTTP_REFERER=http://localhost/~pmahendro/sinarputra/index.php?r=transaction/purchase/create
+---

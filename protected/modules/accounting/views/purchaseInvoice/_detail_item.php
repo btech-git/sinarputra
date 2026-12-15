@@ -64,7 +64,7 @@
         </td>
     </tr>
     <tr style="background-color: aquamarine">
-        <td style="text-align: right; font-weight: bold" colspan="5">PPN 11%</td>
+        <td style="text-align: right; font-weight: bold" colspan="5">PPN <?php echo CHtml::encode(CHtml::value($model, 'receiveItemHeader.purchaseItemHeader.tax_percentage')); ?>%</td>
         <td style="text-align: right; font-weight: bold">
             <span id="tax_item">
                 <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->calculatedTax)); ?>
@@ -72,7 +72,7 @@
         </td>
     </tr>
     <tr style="background-color: aquamarine">
-        <td style="text-align: right; font-weight: bold" colspan="5">PPh 2%</td>
+        <td style="text-align: right; font-weight: bold" colspan="5">PPh <?php echo CHtml::encode(CHtml::value($model, 'receiveItemHeader.purchaseItemHeader.tax_income_percentage')); ?>%</td>
         <td style="text-align: right; font-weight: bold">
             <span id="tax_income">
                 <?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', $model->calculatedTaxIncome)); ?>

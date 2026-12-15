@@ -90,7 +90,7 @@ class WorkOrderCuttingHeader extends WorkOrderCuttingHeaderBase {
             SELECT work_order_cutting_header_id
             FROM " . ProductionPlanningMilingHeader::model()->tableName() . "   
             WHERE t.id = work_order_cutting_header_id 
-        ) AND t.is_miling_additional = 1 AND t.is_inactive = 0 AND t.date > '2021-12-31'";
+        ) AND t.is_miling_additional = 1 AND t.is_inactive = 0 AND t.date > '2023-12-31'";
 
         $criteria->compare('t.id', $this->id);
         $criteria->compare('t.cn_ordinal', $this->cn_ordinal);

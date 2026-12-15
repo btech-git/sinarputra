@@ -40,9 +40,9 @@ class RequestMaterialDetail extends RequestMaterialDetailBase {
         $mass = CHtml::value($this, 'productCategory.mass');
         
         if ((int)$this->product_category_id === 2 || (int)$this->product_category_id === 5) {
-            $weight = $this->height * $this->height * $this->length * $mass;
+            $weight = $this->height * $this->height * $this->length * $this->quantity * $mass;
         } else {
-            $weight = $this->length * $this->width * $this->height * $mass;
+            $weight = $this->length * $this->width * $this->height * $this->quantity * $mass;
         }
 
         return round($weight, 2);

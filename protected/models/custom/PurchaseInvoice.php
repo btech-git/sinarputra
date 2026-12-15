@@ -87,8 +87,8 @@ class PurchaseInvoice extends PurchaseInvoiceBase {
 
     public function getCalculatedTaxIncome() {
 
-        $purchaseHeader = empty($this->receive_header_id) ? $this->receiveItemHeader->purchaseItemHeader : $this->receiveHeader->purchaseHeader;
-        $taxAmount = ((int) $purchaseHeader->is_tax_income === 1) ? $this->getTotalBeforeTax() * .02 : 0.00;
+        $taxIncomePercentage = empty($this->receive_header_id) ? $this->receiveItemHeader->purchaseItemHeader->tax_income_percentage : $this->receiveHeader->purchaseHeader->tax_income_percentage;
+        $taxAmount = $this->getTotalBeforeTax() * $taxIncomePercentage / 100;
 
         return $taxAmount;
     }
