@@ -239,6 +239,7 @@
                                     <?php endif; ?>
                                     <?php if (Yii::app()->user->checkAccess('journalVoucherCreate') || Yii::app()->user->checkAccess('journalVoucherEdit') || Yii::app()->user->checkAccess('journalVoucherView')): ?>
                                         <li><?php echo CHtml::link('Jurnal Umum', array('/accounting/journalVoucher/create')); ?></li>
+                                        <li><?php echo CHtml::link('Import Jurnal Accurate', array('/accurate/default/index')); ?></li>
                                     <?php endif; ?>
                                 </ul>
                             </li>
