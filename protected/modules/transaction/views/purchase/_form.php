@@ -401,16 +401,6 @@
     'id' => 'request-material-grid',
     'dataProvider' => $requestMaterialDetailDataProvider,
     'filter' => $requestMaterialDetail,
-    'selectionChanged' => 'js:function(id) {
-        $("#RequestMaterialDetailId").val($.fn.yiiGridView.getSelection(id));
-        $("#request-material-dialog").dialog("close");
-        $.ajax({
-            type: "POST",
-            url: "' . CController::createUrl('ajaxHtmlAddRequestMaterial', array('id' => $purchase->header->id,)) . '",
-            data: $("form").serialize(),
-            success: function(html) { $("#detail_div").html(html); },
-        });
-    }',
     'columns' => array(
         array(
             'id' => 'selectedIds',

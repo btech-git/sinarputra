@@ -191,8 +191,7 @@ $this->breadcrumbs = array(
                             <br class="clear" />
                             <li><?php echo CHtml::link('Laporan Faktur Penjualan Detail', array('/report/saleInvoiceDetail/summary')); ?></li>
                             <br class="clear" />
-                            <li><?php echo CHtml::link('Laporan Faktur Penjualan Manual Detail', array('/report/manualInvoiceDetail/summary')); ?></li>
-                            <br class="clear" />
+                            <?php /* Removed: link to /report/manualInvoiceDetail/summary, a report that does not exist. */ ?>
                             <li><?php echo CHtml::link('Laporan Faktur Penjualan Manual 2 Detail', array('/report/materialInvoiceDetail/summary')); ?></li>
                             <br class="clear" />
                             <li><?php echo CHtml::link('Laporan Faktur Penjualan (Sample)', array('/report/saleInvoiceSample/summary')); ?></li>

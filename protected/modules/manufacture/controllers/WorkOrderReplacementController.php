@@ -244,7 +244,7 @@ class WorkOrderReplacementController extends Controller {
             if ($index > 0) {
                 $this->redirect(array('loop', 'index' => --$index));
             } else {
-                $this->redirect(array('workOrderCuttingList'));
+                $this->redirect(array('qualityControlList'));
             }
         }
 

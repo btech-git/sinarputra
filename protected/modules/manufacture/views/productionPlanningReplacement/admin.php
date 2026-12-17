@@ -1,6 +1,6 @@
 <h1>Production and Planning Control (PPC) Cutting Admin</h1>
 <div id="link">
-    <?php echo CHtml::link('Create', array('workOrderList'), array('target' => '_blank')); ?>
+    <?php echo CHtml::link('Create', array('workOrderReplacementList'), array('target' => '_blank')); ?>
 </div>
 <center>
     <?php echo CHtml::beginForm(array(''), 'get'); ?>
