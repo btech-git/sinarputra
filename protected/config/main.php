@@ -25,6 +25,7 @@ return array(
         'report',
         'manufacture',
         'accounting',
+        'accurate',
         
         'gii' => array(
             'class' => 'system.gii.GiiModule',
@@ -105,5 +106,9 @@ return array(
     'params' => array(
         // this is used in contact page
         'adminEmail' => 'webmaster@example.com',
+        // Accurate Online API settings (see protected/config/accurate.sample.php)
+        'accurate' => file_exists(dirname(__FILE__) . '/accurate.php')
+            ? require(dirname(__FILE__) . '/accurate.php')
+            : require(dirname(__FILE__) . '/accurate.sample.php'),
     ),
 );
