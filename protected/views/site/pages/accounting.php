@@ -19,13 +19,13 @@ $this->breadcrumbs = array(
             <legend>Sales</legend>
             <ul style="display: table-cell; width: 800px">
                 <?php if (Yii::app()->user->checkAccess('deliveryCreate')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Delivery Note', array('/transaction/delivery/workOrderList')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Delivery Note', array('/transaction/delivery/qualityControlList')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('saleInvoiceCreate')): ?>
                     <li style="width: 50%"><?php echo CHtml::link('Invoice', array('/accounting/saleInvoice/workOrderList')); ?></li>
                     <br class="clear" />
-                    <li style="width: 50%"><?php echo CHtml::link('Invoice Penunjang', array('/transaction/materialInvoice/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Invoice Penunjang', array('/accounting/materialInvoice/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('saleReceiptCreate')): ?>
@@ -34,7 +34,7 @@ $this->breadcrumbs = array(
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('salePaymentCreate')): ?>
                     <li style="width: 50%"><?php echo CHtml::link('Pelunasan', array('/accounting/salePayment/create')); ?></li>
-                    <li style="width: 50%"><?php echo CHtml::link('Pelunasan Penunjang', array('/transaction/materialPayment/create')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Pelunasan Penunjang', array('/accounting/materialPayment/create')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
 
@@ -82,7 +82,7 @@ $this->breadcrumbs = array(
                 <?php if (Yii::app()->user->checkAccess('purchaseCreateMaster')): ?>
                     <li style="width: 50%"><?php echo CHtml::link('Item', array('/admin/item/admin')); ?></li>
                     <br class="clear" />
-                    <li style="width: 50%"><?php echo CHtml::link('Supplier Non Material', array('*')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Supplier Non Material', '#'); ?></li>
                     <br class="clear" />
                     <li style="width: 50%"><?php echo CHtml::link('Item Category', array('/admin/itemCategory/admin')); ?></li>
                     <br class="clear" />

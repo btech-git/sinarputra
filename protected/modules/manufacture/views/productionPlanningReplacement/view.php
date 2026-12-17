@@ -2,7 +2,7 @@
 //$model as a WorkOrderMachiningHeader model
 
 $this->breadcrumbs = array(
-    'PPC' => array('workOrderList'),
+    'PPC' => array('workOrderReplacementList'),
     'View',
 );
 ?>
@@ -98,7 +98,7 @@ $this->widget('zii.widgets.CDetailView', array(
 <br />
 
 <div id="link">
-    <?php echo CHtml::link('Create', array('workOrderList')); ?>
+    <?php echo CHtml::link('Create', array('workOrderReplacementList')); ?>
     <?php echo CHtml::link('Manage', array('admin')); ?>
     <?php echo CHtml::link('Print SPK', array('memo', 'id' => $model->id), array('target' => '_blank')); ?>
 </div>

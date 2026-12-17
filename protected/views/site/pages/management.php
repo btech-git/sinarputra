@@ -70,8 +70,7 @@ $this->breadcrumbs = array(
                 <?php if (Yii::app()->user->checkAccess('deliveryEdit')): ?>
                     <li style="width: 50%"><?php echo CHtml::link('Pengiriman Barang', array('/transaction/delivery/admin')); ?></li>
                     <br class="clear" />
-                    <li style="width: 50%"><?php echo CHtml::link('Pengiriman Barang (Partial)', array('/transaction/deliveryPartial/admin')); ?></li>
-                    <br class="clear" />
+                    <?php /* Removed: link to /transaction/deliveryPartial/admin, a page that does not exist. */ ?>
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('quotationReturnEdit')): ?>
                     <li style="width: 50%"><?php echo CHtml::link('Quotation Return', array('/transaction/quotationReturn/admin')); ?></li>
@@ -97,27 +96,27 @@ $this->breadcrumbs = array(
             <legend>Finance</legend>
             <ul style="display: table-cell; width: 800px">
                 <?php if (Yii::app()->user->checkAccess('purchaseInvoiceEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Invoice Pembelian', array('/transaction/purchaseInvoice/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Invoice Pembelian', array('/accounting/purchaseInvoice/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('purchaseReceiptEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Tanda Terima Pembelian', array('/transaction/purchaseReceipt/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Tanda Terima Pembelian', array('/accounting/purchaseReceipt/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('purchasePaymentEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Pembayaran Pembelian', array('/transaction/purchasePayment/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Pembayaran Pembelian', array('/accounting/purchasePayment/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('saleInvoiceEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Faktur Penjualan', array('/transaction/saleInvoice/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Faktur Penjualan', array('/accounting/saleInvoice/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('saleReceiptEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Tanda Terima Penjualan', array('/transaction/saleReceipt/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Tanda Terima Penjualan', array('/accounting/saleReceipt/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('salePaymentEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Pelunasan Penjualan', array('/transaction/salePayment/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Pelunasan Penjualan', array('/accounting/salePayment/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
             </ul>
@@ -136,15 +135,15 @@ $this->breadcrumbs = array(
             <legend>Accounting</legend>
             <ul style="display: table-cell; width: 800px">
                 <?php if (Yii::app()->user->checkAccess('expenseEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Pengeluaran Kas / Bank', array('/transaction/expense/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Pengeluaran Kas / Bank', array('/accounting/expense/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('depositEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Pemasukan Kas / Bank', array('/transaction/deposit/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Pemasukan Kas / Bank', array('/accounting/deposit/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('adjustmentEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Jurnal Penyesuaian', array('/transaction/journalVoucher/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Jurnal Penyesuaian', array('/accounting/journalVoucher/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
             </ul>
@@ -165,15 +164,15 @@ $this->breadcrumbs = array(
             <legend>Potong</legend>
             <ul style="display: table-cell; width: 800px">
                 <?php if (Yii::app()->user->checkAccess('workOrderEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('SPK Potong', array('/transaction/workOrderCutting/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('SPK Potong', array('/manufacture/workOrderCutting/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('jobOrderEdit')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Job Order PPIC', array('/transaction/jobOrder/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Job Order PPIC', array('/manufacture/productionPlanningCutting/admin')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
                
-                    <li style="width: 50%"><?php echo CHtml::link('Hasil Potong', array('/transaction/cutting/admin')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Hasil Potong', array('/manufacture/productionCutting/admin')); ?></li>
                     <br class="clear" />
 
             </ul>

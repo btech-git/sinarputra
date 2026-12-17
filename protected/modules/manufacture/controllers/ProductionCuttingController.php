@@ -188,7 +188,7 @@ class ProductionCuttingController extends Controller {
     }
 
     public function actionMemo($id) {
-        $this->render('memoMain', array(
+        $this->render('memo', array(
             'model' => $this->loadModel($id)
         ));
     }

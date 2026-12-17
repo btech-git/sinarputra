@@ -20,7 +20,7 @@ $this->breadcrumbs = array(
                     <br class="clear" />
                 <?php endif; ?>
                 <?php if (Yii::app()->user->checkAccess('qcCuttingCreate')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Quality Control', array('/manufacture/qualityControlCutting/workOrderList')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Quality Control', array('/manufacture/qualityControlCutting/productionCuttingList')); ?></li>
                     <br class="clear" />
                 <?php endif; ?>
             </ul>
@@ -49,7 +49,7 @@ $this->breadcrumbs = array(
             <legend>Production</legend>
             <ul style="display: table-cell; width: 800px">
                 <?php if (Yii::app()->user->checkAccess('productionCreateMaster')): ?>
-                    <li style="width: 50%"><?php echo CHtml::link('Employee Production', array('*')); ?></li>
+                    <li style="width: 50%"><?php echo CHtml::link('Employee Production', '#'); ?></li>
                     <br class="clear" />
                     <li style="width: 50%"><?php echo CHtml::link('Machine', array('/admin/machine/admin')); ?></li>
                     <br class="clear" />
