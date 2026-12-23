@@ -57,24 +57,24 @@ Yii::app()->clientScript->registerCss('memo', '
         <div class="memo-title">
             <table style="font-size: 11px">
                 <tr>
-                    <td style="text-align: left;">Workshop</td>
+                    <td>Workshop</td>
                     <td>:</td>
-                    <td style="text-align: left;">Jl. Johar Blok F6 No. 3A-B Delta Silicon II Industrial Park </td>
+                    <td>Jl. Johar Blok F6 No. 3A-B Delta Silicon II Industrial Park </td>
                 </tr>
                 <tr>
                     <td>&nbsp;</td>
                     <td>&nbsp;</td>
-                    <td style="text-align: left;">Lippo Cikarang - Bekasi 17530 </td>
+                    <td>Lippo Cikarang - Bekasi 17530 </td>
                 </tr>
                 <tr>
-                    <td style="text-align: left;">Telp</td>
+                    <td>Telp</td>
                     <td>:</td>
-                    <td style="text-align: left;">(021) 89904100, 29577585-6 Fax : (021) 89904145, 29577583 </td>
+                    <td>(021) 89904100, 29577585-6 Fax : (021) 89904145, 29577583 </td>
                 </tr>
                 <tr>
-                    <td style="text-align: left;">Email</td>
+                    <td>Email</td>
                     <td>:</td>
-                    <td style="text-align: left;">sales@sinarputrametalindo.com </td>
+                    <td>sales@sinarputrametalindo.com </td>
                 </tr>
             </table>
         </div>
@@ -85,16 +85,16 @@ Yii::app()->clientScript->registerCss('memo', '
         <h5>INVOICE NO: <?php echo $saleInvoice->getCodeNumber(SaleInvoiceHeader::CN_CONSTANT); ?></h5>
     </div>
 
-    <table style="width:97%; padding-left: 20px">
+        <table style="width:98%; padding-left: 20px">
         <tr>
             <td style="border-left: 2px solid;border-top: 2px solid;width:13%;">Kepada Yth</td>
             <td style="border-top: 2px solid;width:2%;">:</td>
             <td style="border-top: 2px solid; width:43%;">
                 <?php echo CHtml::encode(CHtml::value($saleInvoice, 'workOrderCuttingHeader.saleHeader.customer.company')); ?>
             </td>
-            <td style="border-left: 2px solid;border-top: 2px solid; width:15%">Tanggal</td>
+            <td style="border-left: 2px solid;border-top: 2px solid; width:10%; font-size: 10px">Tanggal</td>
             <td style="border-top: 2px solid;width:2%">:</td>
-            <td style="border-right: 2px solid;border-top: 2px solid; width:25%;">
+            <td style="border-right: 2px solid;border-top: 2px solid; width:15%; font-size: 10px;">
                 <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($saleInvoice, 'date')))); ?>
             </td>
         </tr>
@@ -102,43 +102,43 @@ Yii::app()->clientScript->registerCss('memo', '
             <td style="border-left: 2px solid; font-size: 10px;" colspan="3">
                 <?php echo nl2br(CHtml::encode(CHtml::value($saleInvoice, 'workOrderCuttingHeader.saleHeader.customer.completeTaxAddress'))); ?>
             </td>
-            <td style="border-left: 2px solid;">PO #</td>
+            <td style="border-left: 2px solid; font-size: 10px">PO #</td>
             <td>:</td>
-            <td style="border-right: 2px solid;">
+            <td style="border-right: 2px solid; font-size: 10px;">
                 <?php echo CHtml::encode(CHtml::value($saleInvoice, 'workOrderCuttingHeader.saleHeader.customer_order_number')); ?>
             </td>
         </tr>
         <tr>
-            <td style="border-left: 2px solid;" colspan="3"> Telepon <?php echo CHtml::encode(CHtml::value($saleInvoice, 'workOrderCuttingHeader.saleHeader.customer.phone')); ?></td>
-            <td style="border-left: 2px solid;">No. SPK</td>
+            <td style="border-left: 2px solid; font-size: 10px;" colspan="3"> Telepon <?php echo CHtml::encode(CHtml::value($saleInvoice, 'workOrderCuttingHeader.saleHeader.customer.phone')); ?></td>
+            <td style="border-left: 2px solid; font-size: 10px;">No. SPK</td>
             <td>:</td>
-            <td style="border-right: 2px solid;">
+            <td style="border-right: 2px solid; font-size: 10px;">
                 <?php echo $saleInvoice->workOrderCuttingHeader->getCodeNumber(WorkOrderCuttingHeader::CN_CONSTANT); ?>
             </td>
         </tr>
         <tr>
-            <td style="border-left: 2px solid" colspan="3">
+            <td style="border-left: 2px solid; font-size: 10px" colspan="3">
                 Fax <?php echo CHtml::encode(CHtml::value($saleInvoice, 'workOrderCuttingHeader.saleHeader.customer.fax')); ?>
             </td>
-            <td style="border-left: 2px solid">Jatuh Tempo</td>
+            <td style="border-left: 2px solid; font-size: 10px">Jatuh Tempo</td>
             <td>:</td>
-            <td style="border-right: 2px solid">
+            <td style="border-right: 2px solid; font-size: 10px">
                 <?php echo CHtml::encode(Yii::app()->dateFormatter->format('d MMMM yyyy', strtotime(CHtml::value($saleInvoice, 'due_date')))); ?>
             </td>
         </tr>
         <tr>
-            <td style="border-left: 2px solid;border-bottom: 2px solid;" colspan="3">
+            <td style="border-left: 2px solid;border-bottom: 2px solid; font-size: 10px" colspan="3">
                 Catatan: <?php echo nl2br(CHtml::encode(CHtml::value($saleInvoice, 'note'))); ?>
             </td>
-            <td style="border-left: 2px solid;border-bottom: 2px solid;">F. Pajak</td>
+            <td style="border-left: 2px solid;border-bottom: 2px solid; font-size: 10px;">F. Pajak</td>
             <td style="border-bottom: 2px solid;">:</td>
-            <td style="border-right: 2px solid;border-bottom: 2px solid;">
+            <td style="border-right: 2px solid;border-bottom: 2px solid; font-size: 10px;">
                 <?php echo CHtml::encode(CHtml::value($saleInvoice, 'tax_number')); ?>
             </td>
         </tr>
     </table>
 
-    <table class="memo" style="width:97%; font-size: 11px">
+    <table class="memo" style="width:95%; font-size: 11px">
         <tr id="theader">
             <th style="width: 3%; border-left: 2px solid; border-bottom: 2px solid">No.</th>
             <th style="border-bottom: 2px solid">N a m a &nbsp;&nbsp; B a r a n g</th>
@@ -152,9 +152,9 @@ Yii::app()->clientScript->registerCss('memo', '
         <?php foreach ($saleInvoice->saleInvoiceDetails as $i => $detail): ?>
             <?php if ($detail->is_inactive == 0): ?>
                 <?php if ($i <= $num * $pageSize - 1 && $i >= ($num - 1) * $pageSize): ?>
-                    <tr class="titems">
+                    <tr class="titems" style="font-size: 12px;">
                         <td style="border-left: 2px solid; text-align: center"><?php echo $i + 1; ?></td>
-                        <td style="font-size: 11px;">
+                        <td>
                             <?php echo CHtml::encode(CHtml::value($detail, 'workOrderCuttingDetail.job_number')); ?> - 
                             <?php echo CHtml::encode(CHtml::value($detail, 'grade_name')); ?>
 
@@ -226,7 +226,7 @@ Yii::app()->clientScript->registerCss('memo', '
     <?php endif; ?>
 <?php endforeach; ?>
         
-<table class="memo" style="width:95%; font-size: 11px;">
+<table class="memo" style="width:96%; font-size: 10px;">
     <tr class="titems">
         <td style="border-bottom: 1px solid;" rowspan="4">
             Keterangan
@@ -243,7 +243,7 @@ Yii::app()->clientScript->registerCss('memo', '
             </ul>
         </td>
         <td style=" border-bottom: 1px solid; vertical-align: top; padding: 0; width: 25%" colspan="2">
-            <table style="width: 100%">
+            <table style="width: 100%; font-size: 12px;"">
                 <tr>
                     <td style="border: 0px solid;">Sub Total</td>
                     <td style="text-align: right; border: 0px solid">

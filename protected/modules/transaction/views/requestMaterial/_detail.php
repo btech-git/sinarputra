@@ -75,7 +75,17 @@
                 <?php echo CHtml::error($detail, 'weight'); ?>
             </td>
             <td style="text-align: right">
-                <?php echo CHtml::activeTextField($detail, "[$i]quantity"); ?>
+                <?php echo CHtml::activeTextField($detail, "[$i]quantity", array(
+                    'onchange' => CHtml::ajax(array(
+                        'type' => 'POST',
+                        'dataType' => 'JSON',
+                        'url' => CController::createUrl('ajaxJsonGetProductWeight', array('id' => $requestMaterial->header->id, 'index' => $i)),
+                        'success' => 'function(data) {
+                            $("#weight_span_' . $i . '").html(data.weight);
+                            $("#' . CHtml::activeId($detail, "[$i]weight") . '").val(data.weight);
+                        }',
+                    )),
+                )); ?>
                 <?php echo CHtml::error($detail, 'quantity'); ?>
             </td>
             <td>

@@ -10,7 +10,7 @@ Yii::app()->clientScript->registerScript('memo', '
 Yii::app()->clientScript->registerCssFile(Yii::app()->request->baseUrl . '/css/transaction/memo.css');
 Yii::app()->clientScript->registerCss('memo', '
 body {
-    font-size:10px;
+    font-size:11px;
 }  
 
 @page {
@@ -64,14 +64,14 @@ body {
     
     <br /><br />
 
-    <div class="memonote" style="width: 100%;">
+    <div class="memonote" style="width: 100%; font-size: 14px;">
         <span>Dengan Hormat,</span><br />
         <span>Sesuai permintaan dari bapak / ibu , maka kami tawarkan material sebagai berikut :</span>
     </div>
     
     <br />
     
-    <div class="memonote">
+    <div class="memonote" style="font-size: 14px;">
         <div class="divtable">
             <div class="divtablecell hcolumn1">
                 <div class="divtable">
